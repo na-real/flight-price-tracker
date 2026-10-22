@@ -19,8 +19,14 @@ from security import (
     check_bot_honeypot,
     get_client_ip,
     SECRET_KEY,
+    generate_csrf_token,
+    verify_csrf_token,
+    require_csrf,
+    validate_request_csrf,
 )
+
 import math
+import hmac
 import hashlib
 import csv
 import os
@@ -84,9 +90,21 @@ app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=0, x_prefix=0)
 # - Ephemeral fallback key is strictly restricted to local development / testing
 app.config["SECRET_KEY"] = SECRET_KEY
 app.config["MAX_CONTENT_LENGTH"] = 1 * 1024 * 1024  # 1 MB max request size
+def _is_production_env():
+    """Consistent environment check across application, database, and security layers."""
+    return bool(
+        os.getenv("FLASK_ENV") == "production"
+        or os.getenv("RENDER")
+        or os.getenv("ENV") == "production"
+        or os.getenv("ENVIRONMENT") == "production"
+    )
+
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-app.config["SESSION_COOKIE_SECURE"] = (os.getenv("FLASK_ENV") == "production" or bool(os.getenv("RENDER")))
+app.config["SESSION_COOKIE_SECURE"] = (
+    os.getenv("SESSION_COOKIE_SECURE", "").lower() in ("1", "true")
+    or _is_production_env()
+)
 
 
 # ============================================================
@@ -130,7 +148,9 @@ def inject_global_template_context():
         "user_name": session.get("user_name"),
         "support_email": (os.getenv("SUPPORT_EMAIL") or "").strip(),
         "asset_version": "2.2.0",
+        "csrf_token": generate_csrf_token,
     }
+
 
 
 # ============================================================
@@ -140,6 +160,12 @@ def inject_global_template_context():
 @app.get("/")
 def index():
     return render_template("index.html", active_page="home")
+
+
+@app.get("/landing")
+@app.get("/index.html")
+def standalone_landing_page():
+    return send_from_directory(".", "index.html")
 
 
 @app.get("/flights")
@@ -177,8 +203,19 @@ def settings_page():
     return redirect(url_for("appearance_settings_page"))
 
 
+@app.get("/privacy")
+def privacy_page():
+    return render_template("privacy.html", active_page="privacy")
+
+
+@app.get("/terms")
+def terms_page():
+    return render_template("terms.html", active_page="terms")
+
+
 @app.post("/api/contact")
 @rate_limit(limit=10, window=60)
+@require_csrf
 def api_contact():
     data = request.get_json(silent=True) or {}
     hp = data.get("hp_username")
@@ -241,15 +278,18 @@ def is_safe_redirect_url(target):
     """Ensure redirect URL is a relative local destination to prevent Open Redirects (CWE-601)."""
     if not target or not isinstance(target, str):
         return False
+    if "\r" in target or "\n" in target or "\x00" in target:
+        return False
     target = target.strip()
-    if not target.startswith("/") or target.startswith("//") or target.startswith("/\\"):
+    if not target.startswith("/") or target.startswith(("//", "/\\")):
         return False
     parsed = urlsplit(target)
-    return parsed.scheme in ("", "http", "https") and not parsed.netloc
+    return not parsed.scheme and not parsed.netloc
 
 
 @app.route("/login", methods=["GET", "POST"])
 @rate_limit(limit=10, window=60, methods=("POST",))
+@require_csrf
 def login_page():
     if request.method == "POST":
         data = request.get_json(silent=True) if request.is_json else request.form
@@ -294,6 +334,7 @@ def login_page():
         session.clear()
         session["user_email"] = user["email"]
         session["user_name"] = user["name"]
+        generate_csrf_token()
 
         if request.is_json:
             return jsonify({"success": True, "redirect": next_url}), 200
@@ -307,6 +348,7 @@ def login_page():
 
 @app.route("/signup", methods=["GET", "POST"])
 @rate_limit(limit=5, window=60, methods=("POST",))
+@require_csrf
 def signup_page():
     if request.method == "POST":
         data = request.get_json(silent=True) if request.is_json else request.form
@@ -370,6 +412,7 @@ def signup_page():
         session.clear()
         session["user_email"] = email
         session["user_name"] = name
+        generate_csrf_token()
 
         if request.is_json:
             return jsonify({"success": True, "redirect": url_for("dashboard_page")}), 200
@@ -382,6 +425,7 @@ def signup_page():
 
 
 @app.post("/logout")
+@require_csrf
 def logout_page():
     session.clear()
     if request.is_json:
@@ -395,11 +439,6 @@ def dashboard_page():
     if not session.get("user_email"):
         return redirect(url_for("login_page", next=request.path))
     return render_template("dashboard.html", active_page="dashboard")
-
-
-@app.get("/terms")
-def terms_page():
-    return render_template("terms.html", active_page="terms")
 
 
 # ============================================================
@@ -499,7 +538,7 @@ def api_search():
                         f["flight_number"] = f["segments"][0].get("flight_number", "")
                     if not f.get("itinerary_id"):
                         itin_raw = f"{f.get('departure_airport')}_{f.get('arrival_airport')}_{f.get('airline')}_{f.get('flight_number')}_{f.get('departure_time')}_{f.get('arrival_time')}_{f.get('stops')}"
-                        f["itinerary_id"] = hashlib.md5(itin_raw.encode("utf-8")).hexdigest()[:12]
+                        f["itinerary_id"] = hashlib.md5(itin_raw.encode("utf-8"), usedforsecurity=False).hexdigest()[:12]
                     f_key = FlightOffer.build_itinerary_key(
                         f.get("departure_airport", cleaned_legs[0]["departure"]),
                         f.get("arrival_airport", cleaned_legs[-1]["arrival"]),
@@ -773,7 +812,7 @@ def api_search():
                         f["flight_number"] = f["segments"][0].get("flight_number", "")
                     if not f.get("itinerary_id"):
                         itin_raw = f"{f.get('departure_airport')}_{f.get('arrival_airport')}_{f.get('airline')}_{f.get('flight_number')}_{f.get('departure_time')}_{f.get('arrival_time')}_{f.get('stops')}"
-                        f["itinerary_id"] = hashlib.md5(itin_raw.encode("utf-8")).hexdigest()[:12]
+                        f["itinerary_id"] = hashlib.md5(itin_raw.encode("utf-8"), usedforsecurity=False).hexdigest()[:12]
                     f_key = FlightOffer.build_itinerary_key(
                         f.get("departure_airport", departure),
                         f.get("arrival_airport", arrival),
@@ -983,6 +1022,7 @@ def api_providers():
 # ============================================================
 @app.post("/api/track")
 @rate_limit(limit=15, window=60)
+@require_csrf
 def track():
 
     data = request.get_json() or {}
@@ -1510,6 +1550,7 @@ def service_worker():
 # APPEARANCE PREFERENCES API
 # ============================================================
 @app.route("/api/appearance/preferences", methods=["GET", "POST"])
+@require_csrf
 def api_appearance_preferences():
     """Get or save client appearance preferences."""
     allowed_themes = ["signature", "dark", "monochrome", "high-contrast", "midnight", "custom", "light"]
@@ -1572,16 +1613,21 @@ def _verify_admin_access():
         token = request.headers.get("X-Admin-Key", "").strip() or request.headers.get("X-Admin-Diagnostics-Token", "").strip()
 
     if admin_token:
-        if token != admin_token:
+        if not hmac.compare_digest(token, admin_token):
             return False, None, (jsonify({"error": "Unauthorized access to diagnostics endpoint."}), 401)
         return True, "admin_token", None
 
     # In production or on Render, if no admin_token is configured, block diagnostics
-    if os.getenv("FLASK_ENV") == "production" or bool(os.getenv("RENDER")):
+    if _is_production_env():
         return False, None, (jsonify({"error": "Admin diagnostics access is not configured."}), 403)
 
     user_email = session.get("user_email")
     if user_email:
+        if request.method in ("POST", "PUT", "PATCH", "DELETE"):
+            try:
+                validate_request_csrf()
+            except ValueError as err:
+                return False, None, (jsonify({"error": str(err)}), 400)
         return True, user_email, None
     if token:
         return True, "dev_token", None
@@ -1918,7 +1964,7 @@ init_db()
 
 if __name__ == "__main__":
     app.run(
-        host="0.0.0.0",
+        host=os.getenv("HOST", "127.0.0.1"),
         port=int(os.environ.get("PORT", 5000)),
         debug=False
     )
