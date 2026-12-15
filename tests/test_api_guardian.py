@@ -530,3 +530,61 @@ def test_diagnostics_endpoint_security_and_metrics(client, monkeypatch):
     assert "cache_ttls" in data
     assert data["metrics"]["measurement_type"] == "measured"
     assert data["budgets"]["serpapi"]["budget_type"] == "configured"
+
+
+def test_init_db_commits_tables_under_postgres_transaction_abort_rules(monkeypatch):
+    """init_db must commit core CREATE TABLE statements even if later DDL/migrations fail on PostgreSQL."""
+    import db as db_mod
+
+    class FakeStrictPgConn:
+        def __init__(self):
+            self.in_tx_abort = False
+            self.pending_tables = []
+            self.committed_tables = []
+            self.executed = []
+            self.closed = False
+
+        def execute(self, sql, params=()):
+            self.executed.append(sql.strip())
+            if self.in_tx_abort:
+                raise RuntimeError("current transaction is aborted, commands ignored until end of transaction block")
+            upper = sql.strip().upper()
+            if upper.startswith("CREATE TABLE IF NOT EXISTS "):
+                tbl = sql.strip().split()[5].rstrip("(")
+                self.pending_tables.append(tbl)
+            elif upper.startswith("CREATE INDEX"):
+                # Simulate an index failure during migration
+                self.in_tx_abort = True
+                raise RuntimeError("simulated index error")
+            elif upper.startswith("ALTER TABLE") and "IF NOT EXISTS" not in upper:
+                self.in_tx_abort = True
+                raise RuntimeError("DuplicateColumn without IF NOT EXISTS")
+            return self
+
+        def commit(self):
+            if self.in_tx_abort:
+                # PostgreSQL commit on aborted tx discards uncommitted work
+                self.pending_tables.clear()
+                self.in_tx_abort = False
+                return
+            self.committed_tables.extend(self.pending_tables)
+            self.pending_tables.clear()
+
+        def rollback(self):
+            self.pending_tables.clear()
+            self.in_tx_abort = False
+
+        def close(self):
+            self.closed = True
+
+    fake_conn = FakeStrictPgConn()
+    with monkeypatch.context() as mp:
+        mp.setenv("DATABASE_URL", "postgresql://user:pass@localhost:5432/db")
+        mp.setattr(db_mod, "db", lambda: fake_conn)
+        db_mod.init_db()
+
+    assert fake_conn.closed is True
+    assert "api_reservations" in fake_conn.committed_tables
+    assert "api_quota_logs" in fake_conn.committed_tables
+    assert any("ADD COLUMN IF NOT EXISTS last_interrupted_at" in s for s in fake_conn.executed)
+

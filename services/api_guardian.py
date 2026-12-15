@@ -491,8 +491,11 @@ class ApiGuardian:
             conn = db()
             close_after = True
 
+        is_pg = bool(DATABASE_URL)
+        use_savepoint = bool(is_pg and not close_after)
         try:
-            is_pg = bool(DATABASE_URL)
+            if use_savepoint:
+                conn.execute("SAVEPOINT guardian_reconcile_sp")
             sel_sql = (
                 "SELECT reservation_id, provider_id, endpoint, caller_type, cost_units FROM api_reservations WHERE state = 'reserved' AND expires_at < %s"
                 if is_pg else
@@ -530,10 +533,18 @@ class ApiGuardian:
 
             if close_after:
                 conn.commit()
+            elif use_savepoint:
+                conn.execute("RELEASE SAVEPOINT guardian_reconcile_sp")
         except Exception:
             if close_after:
                 try:
                     conn.rollback()
+                except Exception:
+                    pass
+            elif use_savepoint:
+                try:
+                    conn.execute("ROLLBACK TO SAVEPOINT guardian_reconcile_sp")
+                    conn.execute("RELEASE SAVEPOINT guardian_reconcile_sp")
                 except Exception:
                     pass
         finally:

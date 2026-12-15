@@ -477,28 +477,45 @@ def init_db():
             )
         """)
 
-    # Indices for high-frequency quota, reservation, and incident lookups
-    for idx_stmt in (
-        "CREATE INDEX IF NOT EXISTS idx_res_prov_state ON api_reservations(provider_id, state)",
-        "CREATE INDEX IF NOT EXISTS idx_res_idemp ON api_reservations(idempotency_key)",
-        "CREATE INDEX IF NOT EXISTS idx_quota_logs_prov_time ON api_quota_logs(provider_id, created_at)",
-        "CREATE INDEX IF NOT EXISTS idx_incidents_fp_status ON incidents(fingerprint, status)",
-        "CREATE INDEX IF NOT EXISTS idx_incidents_status ON incidents(status)",
-        "CREATE INDEX IF NOT EXISTS idx_inc_trans_inc_id ON incident_transitions(incident_id)",
-        "CREATE INDEX IF NOT EXISTS idx_inc_repairs_inc_id ON incident_repairs(incident_id)",
-        "CREATE INDEX IF NOT EXISTS idx_inc_esc_inc_time ON incident_escalations(incident_id, sent_at)",
-    ):
-        try:
-            conn.execute(idx_stmt)
-        except Exception:
-            pass
+    # Commit core tables before running idempotent index/column migrations so any
+    # pre-existing column or DDL error on PostgreSQL cannot roll back CREATE TABLE statements.
+    try:
+        conn.commit()
 
-    # Backward-compatible migrations for tracked_flights columns
-    for col in ("last_attempted_at", "last_successful_at", "last_interrupted_at"):
-        try:
-            conn.execute(f"ALTER TABLE tracked_flights ADD COLUMN {col} TEXT")
-        except Exception:
-            pass
+        # Indices for high-frequency quota, reservation, and incident lookups
+        for idx_stmt in (
+            "CREATE INDEX IF NOT EXISTS idx_res_prov_state ON api_reservations(provider_id, state)",
+            "CREATE INDEX IF NOT EXISTS idx_res_idemp ON api_reservations(idempotency_key)",
+            "CREATE INDEX IF NOT EXISTS idx_quota_logs_prov_time ON api_quota_logs(provider_id, created_at)",
+            "CREATE INDEX IF NOT EXISTS idx_incidents_fp_status ON incidents(fingerprint, status)",
+            "CREATE INDEX IF NOT EXISTS idx_incidents_status ON incidents(status)",
+            "CREATE INDEX IF NOT EXISTS idx_inc_trans_inc_id ON incident_transitions(incident_id)",
+            "CREATE INDEX IF NOT EXISTS idx_inc_repairs_inc_id ON incident_repairs(incident_id)",
+            "CREATE INDEX IF NOT EXISTS idx_inc_esc_inc_time ON incident_escalations(incident_id, sent_at)",
+        ):
+            try:
+                conn.execute(idx_stmt)
+                conn.commit()
+            except Exception:
+                try:
+                    conn.rollback()
+                except Exception:
+                    pass
 
-    conn.commit()
-    conn.close()
+        # Backward-compatible migrations for tracked_flights columns
+        for col in ("last_attempted_at", "last_successful_at", "last_interrupted_at"):
+            try:
+                alter_sql = (
+                    f"ALTER TABLE tracked_flights ADD COLUMN IF NOT EXISTS {col} TEXT"
+                    if database_url
+                    else f"ALTER TABLE tracked_flights ADD COLUMN {col} TEXT"
+                )
+                conn.execute(alter_sql)
+                conn.commit()
+            except Exception:
+                try:
+                    conn.rollback()
+                except Exception:
+                    pass
+    finally:
+        conn.close()
