@@ -38,7 +38,7 @@ jobs:
           python -m bandit -c bandit.yaml -r app.py db.py security.py validation.py services/ -f screen
 
       - name: Upload Bandit SAST Report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: bandit-sast-report
@@ -71,7 +71,7 @@ jobs:
           semgrep scan --config .semgrep.yml --disable-version-check --metrics=off --error app.py db.py security.py validation.py services/ static/
 
       - name: Upload Semgrep SAST Report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: semgrep-sast-report
@@ -124,7 +124,7 @@ jobs:
           pip-audit -r requirements-dev.txt
 
       - name: Upload pip-audit Vulnerability Report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: pip-audit-report
@@ -213,7 +213,7 @@ jobs:
           "
 
       - name: Upload OWASP ZAP Baseline Report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: owasp-zap-baseline-report
