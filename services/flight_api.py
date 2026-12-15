@@ -15,6 +15,7 @@ from services.api_guardian import (
     STATE_QUOTA_EXHAUSTED,
     is_quota_exhausted_error,
     get_guardian_config,
+    sanitize_flightapi_url,
 )
 from services.providers.base import (
     ProviderQuotaExhaustedError,
@@ -1436,6 +1437,25 @@ def _raw_serpapi_fetch(params):
     return data
 
 
+def _raise_provider_search_error(err):
+    """Map provider/Guardian exception to a truthful, key-sanitized ProviderError."""
+    sanitized = sanitize_flightapi_url(str(err))
+    guardian_prefix = "Request blocked by API Quota Guardian: "
+    reason_text = sanitized.replace(guardian_prefix, "", 1).strip() if sanitized.startswith(guardian_prefix) else sanitized.strip()
+    reason_lower = reason_text.lower()
+
+    if "database error" in reason_lower:
+        raise ProviderUnavailableError(f"Fresh flight search temporarily unavailable: {reason_text}")
+
+    if is_quota_exhausted_error(0, reason_text) or (sanitized.startswith(guardian_prefix) and reason_text):
+        detail = f" ({reason_text})" if reason_text else ""
+        raise ProviderQuotaExhaustedError(
+            f"Fresh flight searches are temporarily unavailable because the upstream provider quota has been exhausted{detail}. Please check back later."
+        )
+
+    raise ProviderUnavailableError(f"Fresh flight search unavailable: {reason_text}")
+
+
 def _serpapi_request(params, caller_type=CALLER_USER_SEARCH):
     resp = guardian.execute_request(
         provider_id=PROVIDER_SERPAPI,
@@ -1898,12 +1918,7 @@ def _search_amadeus_flights(
         if os.getenv("ALLOW_SIMULATED_FALLBACK", "").lower() in ("true", "1", "yes"):
             return _get_demo_flights(dep, arr, ret_date, provider_name="Amadeus GDS")
 
-        err_str = str(exc)
-        if is_quota_exhausted_error(0, err_str):
-            raise ProviderQuotaExhaustedError(
-                "Fresh flight searches are temporarily unavailable because the upstream provider quota has been exhausted. Please check back later."
-            )
-        raise ProviderUnavailableError(f"Fresh flight search unavailable: {err_str}")
+        _raise_provider_search_error(exc)
 
     if not offers:
         if provider.last_status in ("rate_limited", "quota_exhausted"):
@@ -2093,12 +2108,7 @@ def _search_flightapi_flights(
         if os.getenv("ALLOW_SIMULATED_FALLBACK", "").lower() in ("true", "1", "yes"):
             return _get_demo_flights(dep, arr, ret_date, provider_name="FlightAPI")
 
-        err_str = str(exc)
-        if is_quota_exhausted_error(0, err_str):
-            raise ProviderQuotaExhaustedError(
-                "Fresh flight searches are temporarily unavailable because the upstream provider quota has been exhausted. Please check back later."
-            )
-        raise ProviderUnavailableError(f"Fresh flight search unavailable: {err_str}")
+        _raise_provider_search_error(exc)
 
     if not offers:
         if provider.last_status in ("rate_limited", "quota_exhausted"):
@@ -2252,12 +2262,7 @@ def _search_serpapi_flights(
         if os.getenv("ALLOW_SIMULATED_FALLBACK", "").lower() in ("true", "1", "yes"):
             return _get_demo_flights(dep, arr, ret_date, provider_name="SerpAPI")
 
-        err_str = str(err)
-        if is_quota_exhausted_error(0, err_str):
-            raise ProviderQuotaExhaustedError(
-                "Fresh flight searches are temporarily unavailable because the upstream provider quota has been exhausted. Please check back later."
-            )
-        raise ProviderUnavailableError(f"Fresh flight search unavailable: {err_str}")
+        _raise_provider_search_error(err)
 
     itineraries = _collect_itineraries(data)
 

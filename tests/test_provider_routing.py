@@ -610,3 +610,29 @@ def test_compare_endpoint_returns_503_on_provider_unavailable(client, monkeypatc
     data = res.get_json()
     assert data["status"] == "quota_exhausted"
     assert "error" in data
+
+
+def test_serpapi_status_reports_budget_exhaustion(monkeypatch):
+    """SerpApiFlightsProvider.get_status reports quota_exhausted with reason when local Guardian budget blocks calls."""
+    monkeypatch.setenv("SERPAPI_KEY", "mock_serp_key")
+    monkeypatch.setenv("SERPAPI_DAILY_BUDGET", "0")
+    provider = SerpApiFlightsProvider()
+    status = provider.get_status()
+    assert status.status == "quota_exhausted"
+    assert status.is_live is False
+    assert "daily budget exhausted" in status.message.lower()
+
+
+def test_guardian_database_error_not_classified_as_quota_exhausted():
+    """Guardian DB failures raise ProviderUnavailableError rather than misleading quota-exhausted errors."""
+    from services.flight_api import _raise_provider_search_error
+
+    with pytest.raises(ProviderUnavailableError, match="Budget check failed on database error"):
+        _raise_provider_search_error(
+            Exception("Request blocked by API Quota Guardian: Budget check failed on database error: connection refused")
+        )
+
+    with pytest.raises(ProviderQuotaExhaustedError, match="daily budget exhausted"):
+        _raise_provider_search_error(
+            Exception("Request blocked by API Quota Guardian: Provider serpapi daily budget exhausted (25/25 req/day)")
+        )

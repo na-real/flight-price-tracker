@@ -194,8 +194,8 @@ def get_guardian_config() -> Dict[str, Any]:
     """Return runtime configuration for API Guardian budgets and thresholds."""
     return {
         # SerpAPI limits & budgets
-        "serpapi_monthly_budget": _get_int_env("SERPAPI_MONTHLY_BUDGET", 100),
-        "serpapi_daily_budget": _get_int_env("SERPAPI_DAILY_BUDGET", 25),
+        "serpapi_monthly_budget": _get_int_env("SERPAPI_MONTHLY_BUDGET", 250),
+        "serpapi_daily_budget": _get_int_env("SERPAPI_DAILY_BUDGET", 100),
         "serpapi_minute_budget": _get_int_env("SERPAPI_MINUTE_BUDGET", 10),
         "serpapi_reserved_search_quota": _get_int_env("SERPAPI_RESERVED_SEARCH_QUOTA", 15),
         "serpapi_safety_margin": _get_int_env("SERPAPI_SAFETY_MARGIN", 5),

@@ -69,6 +69,19 @@ class SerpApiFlightsProvider(BaseFlightProvider):
                 offers_count=0,
             )
 
+        allowed, reason, _stats = guardian.check_budget(self.provider_id, CALLER_USER_SEARCH)
+        if not allowed:
+            status_kind = "error" if "database error" in (reason or "").lower() else "quota_exhausted"
+            return ProviderStatus(
+                provider_id=self.provider_id,
+                provider_name=self.provider_name,
+                provider_type=self.provider_type,
+                status=status_kind,
+                is_live=False,
+                message=reason,
+                offers_count=0,
+            )
+
         return ProviderStatus(
             provider_id=self.provider_id,
             provider_name=self.provider_name,
