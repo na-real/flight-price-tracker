@@ -1,0 +1,226 @@
+name: SkyTrack DevSecOps — Application Security
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bandit-sast:
+    name: Bandit SAST (Python AST Security)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Bandit
+        run: |
+          python -m pip install --upgrade pip
+          pip install bandit
+
+      - name: Run Bandit security scan (JSON & Console)
+        run: |
+          python -m bandit -c bandit.yaml -r app.py db.py security.py validation.py services/ -f json -o bandit_report.json || true
+          python -m bandit -c bandit.yaml -r app.py db.py security.py validation.py services/ -f screen
+
+      - name: Upload Bandit SAST Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bandit-sast-report
+          path: bandit_report.json
+          retention-days: 14
+          if-no-files-found: ignore
+
+  semgrep-sast:
+    name: Semgrep SAST (Custom Rules)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Semgrep
+        run: |
+          python -m pip install --upgrade pip
+          pip install semgrep
+
+      - name: Run Semgrep scan
+        run: |
+          semgrep scan --config .semgrep.yml --disable-version-check --metrics=off --json --output=semgrep_report.json app.py db.py security.py validation.py services/ static/ || true
+          semgrep scan --config .semgrep.yml --disable-version-check --metrics=off --error app.py db.py security.py validation.py services/ static/
+
+      - name: Upload Semgrep SAST Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: semgrep-sast-report
+          path: semgrep_report.json
+          retention-days: 14
+          if-no-files-found: ignore
+
+  gitleaks-secrets:
+    name: Gitleaks (Secret Detection)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout full Git history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks secret scanner
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  pip-audit:
+    name: pip-audit (Software Supply Chain Security)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install pip-audit
+        run: |
+          python -m pip install --upgrade pip
+          pip install pip-audit
+
+      - name: Audit production dependencies
+        run: |
+          pip-audit -r requirements.txt --format json --output pip_audit_report.json || true
+          pip-audit -r requirements.txt
+
+      - name: Audit development dependencies
+        run: |
+          pip-audit -r requirements-dev.txt
+
+      - name: Upload pip-audit Vulnerability Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pip-audit-report
+          path: pip_audit_report.json
+          retention-days: 14
+          if-no-files-found: ignore
+
+  zap-baseline-scan:
+    name: OWASP ZAP Baseline (Isolated Local Instance)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+
+      - name: Start isolated SkyTrack test instance
+        run: |
+          python -c "
+          import os, subprocess, time, urllib.request, sys
+
+          env = os.environ.copy()
+          env['FLASK_ENV'] = 'testing'
+          env['MOCK_FLIGHT_API'] = '1'
+          env['DISABLE_EMAIL_SEND'] = '1'
+          env['DB_PATH'] = 'zap_isolated_test.db'
+          env['HOST'] = '127.0.0.1'
+          env['PORT'] = '5000'
+          env['SECRET_KEY'] = 'skytrack-ci-zap-baseline-secret-key-64-character-length-hex-entropy'
+          env.pop('DATABASE_URL', None)
+
+          p = subprocess.Popen([sys.executable, 'app.py'], env=env)
+          with open('zap_server.pid', 'w') as f:
+              f.write(str(p.pid))
+
+          for _ in range(30):
+              time.sleep(1)
+              try:
+                  with urllib.request.urlopen('http://127.0.0.1:5000/', timeout=2) as r:
+                      if r.status == 200:
+                          print('Isolated test instance ready on http://127.0.0.1:5000')
+                          sys.exit(0)
+              except Exception:
+                  continue
+          sys.exit(1)
+          "
+
+      - name: Run OWASP ZAP Baseline Scan (Localhost Only)
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          target: "http://127.0.0.1:5000"
+          network_name: "host"
+          rules_file_name: ".zap/rules.tsv"
+          allow_issue_writing: false
+          cmd_options: "-I -r zap_report.html -J zap_report.json"
+
+      - name: Teardown isolated SkyTrack test instance
+        if: always()
+        run: |
+          python -c "
+          import os, signal, shutil
+          if os.path.exists('zap_server.pid'):
+              with open('zap_server.pid') as f:
+                  pid = int(f.read().strip())
+              try:
+                  os.kill(pid, signal.SIGTERM)
+              except Exception:
+                  pass
+          if os.path.exists('zap_isolated_test.db'):
+              try:
+                  os.remove('zap_isolated_test.db')
+              except Exception:
+                  pass
+          "
+
+      - name: Upload OWASP ZAP Baseline Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owasp-zap-baseline-report
+          path: |
+            report_html.html
+            report_json.json
+            zap_report.html
+            zap_report.json
+          retention-days: 14
+          if-no-files-found: ignore

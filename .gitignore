@@ -14,6 +14,9 @@ __pycache__/
 *.pyo
 *.pyd
 .pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
 
 # Virtual environments
 .venv/
@@ -29,3 +32,14 @@ ENV/
 artifacts_visual_inspection/
 .cursor/
 .cursorrules
+.claude/
+
+
+# Security & Scan Artifacts
+zap_report.*
+report_html.html
+report_json.json
+zap_server.pid
+bandit_report.json
+semgrep_report.json
+pip_audit_report.json

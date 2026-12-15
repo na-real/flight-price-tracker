@@ -25,6 +25,9 @@ from services.airports import search_airports
 from validation import resolve_airport_code, clean_iata
 
 
+FUTURE_DATE = (datetime.date.today() + datetime.timedelta(days=30)).isoformat()
+
+
 @pytest.fixture
 def client():
     app.config["TESTING"] = True
@@ -291,7 +294,7 @@ def test_search_with_mocked_provider_results(client, monkeypatch):
             json={
                 "departure": "DEL",
                 "arrival": "BOM",
-                "outbound_date": "2026-11-20",
+                "outbound_date": FUTURE_DATE,
                 "adults": 1,
             },
         )
@@ -340,7 +343,7 @@ def test_search_with_zero_results(client, monkeypatch):
             json={
                 "departure": "DEL",
                 "arrival": "BOM",
-                "outbound_date": "2026-11-20",
+                "outbound_date": FUTURE_DATE,
             },
         )
 
@@ -365,7 +368,7 @@ def test_provider_timeout_handled_gracefully(client, monkeypatch):
             json={
                 "departure": "DEL",
                 "arrival": "BOM",
-                "outbound_date": "2026-11-20",
+                "outbound_date": FUTURE_DATE,
             },
         )
 
@@ -396,7 +399,7 @@ def test_provider_http_error_handled_gracefully(client, monkeypatch):
             json={
                 "departure": "DEL",
                 "arrival": "BOM",
-                "outbound_date": "2026-11-20",
+                "outbound_date": FUTURE_DATE,
             },
         )
 
@@ -417,7 +420,7 @@ def test_fatal_unhandled_exception_returns_500(client):
             json={
                 "departure": "DEL",
                 "arrival": "BOM",
-                "outbound_date": "2026-11-20",
+                "outbound_date": FUTURE_DATE,
             },
         )
         assert res.status_code == 500
@@ -451,7 +454,7 @@ def test_malformed_provider_payload(client, monkeypatch):
             json={
                 "departure": "DEL",
                 "arrival": "BOM",
-                "outbound_date": "2026-11-20",
+                "outbound_date": FUTURE_DATE,
             },
         )
 

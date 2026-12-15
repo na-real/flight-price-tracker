@@ -381,11 +381,14 @@ def test_major_airport_records_resolve(client, iata_code):
 # 6. DIRECT SERVICE UNIT TESTS
 # =====================================================================
 
-def test_search_multi_city_flights_service():
+def test_search_multi_city_flights_service(monkeypatch):
     """Directly test search_multi_city_flights service function."""
+    monkeypatch.delenv("SERPAPI_KEY", raising=False)
+    d1 = (datetime.date.today() + datetime.timedelta(days=20)).isoformat()
+    d2 = (datetime.date.today() + datetime.timedelta(days=24)).isoformat()
     legs = [
-        {"departure": "DEL", "arrival": "BOM", "outbound_date": "2026-11-10"},
-        {"departure": "BOM", "arrival": "DXB", "outbound_date": "2026-11-14"},
+        {"departure": "DEL", "arrival": "BOM", "outbound_date": d1},
+        {"departure": "BOM", "arrival": "DXB", "outbound_date": d2},
     ]
     results = search_multi_city_flights(legs=legs, travel_class=1, adults=2, children=1, infants=0)
     assert len(results) > 0

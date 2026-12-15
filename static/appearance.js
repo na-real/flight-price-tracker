@@ -124,9 +124,14 @@
 
         // Asynchronously synchronize with server if user is authenticated
         if (window.fetch) {
+            const headers = { 'Content-Type': 'application/json' };
+            const csrfMeta = document.querySelector('meta[name="csrf-token"]');
+            if (csrfMeta && csrfMeta.content) {
+                headers['X-CSRF-Token'] = csrfMeta.content;
+            }
             fetch('/api/appearance/preferences', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: headers,
                 body: JSON.stringify(currentPrefs)
             }).catch(() => {}); // Non-blocking fire-and-forget
         }

@@ -1,5 +1,8 @@
+import datetime
 import pytest
 import json
+
+FUTURE_DATE = (datetime.date.today() + datetime.timedelta(days=30)).isoformat()
 from app import app
 from db import init_db
 from services.providers.base import FlightOffer
@@ -193,7 +196,7 @@ def test_4_cached_results_labeled_as_cached(client, monkeypatch):
     res = client.post("/api/search", json={
         "departure": "DEL",
         "arrival": "BOM",
-        "outbound_date": "2026-11-20",
+        "outbound_date": FUTURE_DATE,
         "trip_type": "one_way"
     })
     assert res.status_code == 200
@@ -215,7 +218,7 @@ def test_5_simulated_results_labeled_demonstration(client, monkeypatch):
     res = client.post("/api/search", json={
         "departure": "DEL",
         "arrival": "BLR",
-        "outbound_date": "2026-11-25",
+        "outbound_date": FUTURE_DATE,
         "trip_type": "one_way"
     })
     assert res.status_code == 200
@@ -297,7 +300,7 @@ def test_8_compare_and_track_reference_intended_itinerary(client, monkeypatch):
         "flight_number": "6E 5025",
         "departure_time": "10:20",
         "arrival_time": "13:10",
-        "departure_date": "2026-11-18",
+        "departure_date": FUTURE_DATE,
         "price": 9944,
         "currency": "INR",
         "stops": 0,

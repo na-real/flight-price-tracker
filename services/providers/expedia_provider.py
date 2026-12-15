@@ -67,7 +67,7 @@ class ExpediaFlightProvider(BaseFlightProvider):
             # Expedia convenience pricing (+110 INR estimated differential)
             offer_price = max(1000, int(base_price) + 110)
 
-            offer_id = hashlib.md5(f"expedia_{flight_number}_{offer_price}".encode("utf-8")).hexdigest()[:12]
+            offer_id = hashlib.md5(f"expedia_{flight_number}_{offer_price}".encode("utf-8"), usedforsecurity=False).hexdigest()[:12]
             offer = FlightOffer(
                 offer_id=offer_id,
                 provider_id="expedia",

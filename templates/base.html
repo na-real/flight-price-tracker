@@ -8,6 +8,7 @@
     <meta name="description" content="{% block meta_description %}An immersive, surreal digital flight experience. Precision multi-provider fare intelligence, quiet luxury route curation, and real-time radar price tracking.{% endblock %}">
     <meta name="robots" content="{% block meta_robots %}index, follow{% endblock %}">
     <link rel="canonical" href="{% block canonical_url %}https://skytrack-flights.onrender.com/{% endblock %}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- Favicon & Brand Icons -->
     <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
@@ -52,7 +53,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
     <!-- Master Stylesheet -->
-    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/style.css?v=2.4.1">
 
     <!-- PWA Web App Manifest -->
     <link rel="manifest" href="/manifest.webmanifest">
@@ -144,49 +145,30 @@
                 <!-- Nav Links: Genuine Multipage Routing -->
                 <div class="nav-links">
                     <a href="/" class="nav-link {% if active_page == 'home' %}active{% endif %}">
-                        <span class="nav-index">01</span>
                         <span>Home</span>
                     </a>
                     <a href="/flights" class="nav-link {% if active_page == 'flights' %}active{% endif %}">
-                        <span class="nav-index">02</span>
                         <span>Flights</span>
                     </a>
                     <a href="/compare" class="nav-link {% if active_page == 'compare' %}active{% endif %}">
-                        <span class="nav-index">03</span>
                         <span>Compare</span>
                     </a>
                     <a href="/tracking" class="nav-link {% if active_page == 'tracking' %}active{% endif %}">
-                        <span class="nav-index">04</span>
                         <span>Tracking</span>
                     </a>
                     <a href="/about" class="nav-link {% if active_page == 'about' %}active{% endif %}">
-                        <span class="nav-index">05</span>
                         <span>About</span>
                     </a>
                     <a href="/contact" class="nav-link {% if active_page == 'contact' %}active{% endif %}">
-                        <span class="nav-index">06</span>
                         <span>Contact</span>
                     </a>
                     <a href="/settings/appearance" class="nav-link {% if active_page == 'settings' %}active{% endif %}" title="Appearance & Themes">
-                        <span class="nav-index">07</span>
                         <span>Settings</span>
                     </a>
                 </div>
 
-                <!-- Nav Actions: Soundscape, Theme, Auth, & Mobile Toggle -->
+                <!-- Nav Actions: Theme, Auth, & Mobile Toggle -->
                 <div class="nav-actions">
-                    <!-- Web Audio Procedural Atmospheric Drone Toggle -->
-                    <button type="button" id="audioAtmosphereToggle" class="nav-audio-btn"
-                        aria-label="Toggle ethereal ambient soundscape" title="Atmospheric soundscape">
-                        <span class="audio-wave-icon" aria-hidden="true">
-                            <span class="wave-bar bar-1"></span>
-                            <span class="wave-bar bar-2"></span>
-                            <span class="wave-bar bar-3"></span>
-                        </span>
-                        <span class="audio-label">ATMOSPHERE:</span>
-                        <span class="audio-state-tag" id="audioStateTag">MUTE</span>
-                    </button>
-
                     <!-- Theme Toggle (Obsidian Noir / Warm Alabaster) -->
                     <button type="button" id="themeToggle" class="theme-toggle-btn"
                         aria-label="Toggle Obsidian / Alabaster Theme" title="Toggle theme">
@@ -218,6 +200,7 @@
                         <span>Dashboard</span>
                     </a>
                     <form method="POST" action="/logout" style="display: inline; margin: 0; padding: 0;">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <button type="submit" class="nav-logout-action" title="Sign Out" aria-label="Sign Out" style="background: none; border: none; cursor: pointer; padding: 0;">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
@@ -263,17 +246,18 @@
                     {% if logged_in_user %}
                     <a href="/dashboard" class="mobile-nav-link {% if active_page == 'dashboard' %}active{% endif %}">08 // Member Dashboard</a>
                     <form method="POST" action="/logout" style="display: block; margin: 0; padding: 0;">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <button type="submit" class="mobile-nav-link" style="background: none; border: none; width: 100%; text-align: left; cursor: pointer; font: inherit; padding: 14px 0;">09 // Sign Out</button>
                     </form>
                     {% else %}
                     <a href="/login" class="mobile-nav-link {% if active_page == 'login' %}active{% endif %}">08 // Member Sign In</a>
-                    <a href="/signup" class="mobile-nav-link {% if active_page == 'signup' %}active{% endif %}">09 // Register Sovereign Account</a>
+                    <a href="/signup" class="mobile-nav-link {% if active_page == 'signup' %}active{% endif %}">09 // Create an Account</a>
                     {% endif %}
                     <a href="/privacy" class="mobile-nav-link {% if active_page == 'privacy' %}active{% endif %}">10 // Privacy Manifesto</a>
                     <a href="/terms" class="mobile-nav-link {% if active_page == 'terms' %}active{% endif %}">11 // Terms of Service</a>
                     <div class="mobile-drawer-footer">
                         <span class="drawer-status-dot"></span>
-                        <span class="drawer-status-text">RADAR SURVEILLANCE ACTIVE</span>
+                        <span class="drawer-status-text">FLIGHT RADAR ACTIVE</span>
                     </div>
                 </div>
             </div>
@@ -472,7 +456,7 @@
                 </a>
                 {% else %}
                 <a href="/login" class="sheet-nav-link {% if active_page == 'login' %}active{% endif %}">
-                    <span>Sign In / Sovereign Access</span>
+                    <span>Sign In</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </a>
                 {% endif %}
@@ -486,6 +470,7 @@
     <script src="/static/atmosphere.js?v={{ asset_version }}"></script>
     <script src="/static/backdrops.js?v={{ asset_version }}"></script>
     <script src="/static/appearance.js?v={{ asset_version }}"></script>
+    <script src="/static/scroll_cinema.js?v={{ asset_version }}"></script>
     <script src="/static/app.js?v={{ asset_version }}"></script>
     {% block extra_scripts %}{% endblock %}
 </body>

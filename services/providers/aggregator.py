@@ -116,7 +116,7 @@ class FlightComparisonAggregator:
                     offer.price_diff = offer.price - lowest_price
 
             representative = group_offers[0]
-            group_id = hashlib.md5(itinerary_key.encode("utf-8")).hexdigest()[:10]
+            group_id = hashlib.md5(itinerary_key.encode("utf-8"), usedforsecurity=False).hexdigest()[:10]
 
             itinerary_group = ItineraryGroup(
                 group_id=group_id,

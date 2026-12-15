@@ -14,7 +14,11 @@ Covers:
 
 import json
 import time
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone, timedelta, date
+
+FUTURE_DATE_1 = (date.today() + timedelta(days=30)).isoformat()
+FUTURE_DATE_2 = (date.today() + timedelta(days=35)).isoformat()
+FUTURE_DATE_3 = (date.today() + timedelta(days=40)).isoformat()
 from unittest.mock import patch, MagicMock
 import pytest
 import requests
@@ -135,7 +139,7 @@ def test_website_and_features_accessible_during_quota_exhaustion(client, monkeyp
     res_track = client.post("/api/track", json={
         "departure": "DEL",
         "arrival": "BOM",
-        "outbound_date": "2026-12-01",
+        "outbound_date": FUTURE_DATE_1,
         "target_price": 5000,
         "email": "traveler@example.com"
     })
@@ -223,7 +227,7 @@ def test_no_cache_displays_helpful_unavailability_message_without_fake_fares(cli
     res = client.post("/api/search", json={
         "departure": "DEL",
         "arrival": "GOI",
-        "outbound_date": "2026-11-30"
+        "outbound_date": FUTURE_DATE_3
     })
 
     assert res.status_code == 503
@@ -249,7 +253,7 @@ def test_background_checker_does_not_create_fake_observations_or_alerts_on_quota
     cur.execute(
         "INSERT INTO tracked_flights (email, departure, arrival, outbound_date, target_price, created_at) "
         "VALUES (?, ?, ?, ?, ?, ?)",
-        ("alert_test@example.com", "DEL", "BOM", "2026-12-10", 6000, now_iso)
+        ("alert_test@example.com", "DEL", "BOM", FUTURE_DATE_1, 6000, now_iso)
     )
     flight_id = cur.lastrowid
     conn.commit()

@@ -4,6 +4,7 @@ Tests price normalization, deduplication, equivalent itinerary grouping,
 lowest-price selection, currency handling, provider failures, and API routes.
 """
 
+import datetime
 from services.providers.base import FlightOffer, BaseFlightProvider, ProviderStatus
 from services.providers.aggregator import FlightComparisonAggregator
 from services.providers.amadeus_provider import AmadeusFlightProvider
@@ -354,7 +355,7 @@ def test_api_search_includes_multi_provider_comparison():
     payload = {
         "departure": "DEL",
         "arrival": "BOM",
-        "outbound_date": "2026-11-20",
+        "outbound_date": (datetime.date.today() + datetime.timedelta(days=30)).isoformat(),
         "travel_class": 1
     }
     res = client.post("/api/search", json=payload)

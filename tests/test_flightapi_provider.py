@@ -7,6 +7,7 @@ ZERO real network requests are made. Mocked HTTP responses are used throughout.
 """
 
 import os
+import datetime
 from unittest.mock import MagicMock, patch
 import pytest
 import requests
@@ -591,9 +592,9 @@ def test_checker_skips_alerts_on_simulated_or_cached_flightapi(monkeypatch):
         """
         INSERT INTO tracked_flights
         (departure, arrival, outbound_date, target_price, lowest_price, target_alert_sent, created_at, email)
-        VALUES ('DEL', 'BOM', '2026-11-20', 9000, NULL, 0, '2026-01-01T00:00:00Z', ?)
+        VALUES ('DEL', 'BOM', ?, 9000, NULL, 0, '2026-01-01T00:00:00Z', ?)
         """,
-        (test_email,)
+        ((datetime.date.today() + datetime.timedelta(days=30)).isoformat(), test_email)
     )
     conn.commit()
     flight_id = cur.lastrowid

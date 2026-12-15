@@ -10,7 +10,10 @@ Verifies that:
 """
 
 import os
+import datetime
 import pytest
+
+FUTURE_DATE = (datetime.date.today() + datetime.timedelta(days=30)).isoformat()
 from unittest.mock import patch, MagicMock
 
 from services.providers import (
@@ -429,7 +432,7 @@ def test_api_search_endpoint_with_amadeus_primary(client, monkeypatch):
         res = client.post("/api/search", json={
             "departure": "DEL",
             "arrival": "BOM",
-            "outbound_date": "2026-11-20",
+            "outbound_date": FUTURE_DATE,
             "trip_type": "one_way"
         })
 
@@ -487,7 +490,7 @@ def test_search_endpoint_routes_through_flightapi(client, monkeypatch):
         res = client.post("/api/search", json={
             "departure": "DEL",
             "arrival": "BOM",
-            "outbound_date": "2026-11-20",
+            "outbound_date": FUTURE_DATE,
             "trip_type": "one_way"
         })
 
@@ -514,7 +517,7 @@ def test_flightapi_failure_returns_honest_error_no_fake_fares(client, monkeypatc
         res = client.post("/api/search", json={
             "departure": "DEL",
             "arrival": "BOM",
-            "outbound_date": "2026-11-20",
+            "outbound_date": FUTURE_DATE,
             "trip_type": "one_way"
         })
 
@@ -523,3 +526,87 @@ def test_flightapi_failure_returns_honest_error_no_fake_fares(client, monkeypatc
     assert "error" in data
     assert "quota" in data["error"].lower() or "unavailable" in data["error"].lower()
     assert data["results"] == []
+
+
+def test_explicit_fallback_flight_provider_activates_on_primary_failure(monkeypatch):
+    """When FALLBACK_FLIGHT_PROVIDER is explicitly set and primary fails, search falls back cleanly."""
+    monkeypatch.setenv("PRIMARY_FLIGHT_PROVIDER", "flightapi")
+    monkeypatch.setenv("FALLBACK_FLIGHT_PROVIDER", "serpapi")
+    monkeypatch.setenv("FLIGHTAPI_API_KEY", "disabled_key")
+    monkeypatch.setenv("SERPAPI_KEY", "mock_serp_key")
+    monkeypatch.delenv("ALLOW_SIMULATED_FALLBACK", raising=False)
+
+    mock_flightapi_403 = MagicMock(status_code=403, text="Account disabled")
+    mock_serp_data = {
+        "best_flights": [{
+            "flights": [{
+                "airline": "IndiGo",
+                "flight_number": "6E 395",
+                "departure_airport": {"id": "DEL", "name": "Indira Gandhi", "time": f"{FUTURE_DATE} 22:00"},
+                "arrival_airport": {"id": "BOM", "name": "Chhatrapati Shivaji", "time": f"{FUTURE_DATE} 00:25"},
+                "duration": 145
+            }],
+            "price": 7339,
+            "total_duration": 145
+        }]
+    }
+
+    with patch("services.providers.flightapi_provider.requests.get", return_value=mock_flightapi_403), \
+         patch("services.flight_api._raw_serpapi_fetch", return_value=mock_serp_data):
+        results = search_flights("DEL", "BOM", FUTURE_DATE, force_refresh=True)
+
+    assert len(results) == 1
+    assert results[0]["source"] == "SerpAPI"
+    assert results[0]["price"] == 7339
+
+
+def test_serpapi_comparison_reuses_reference_itineraries_without_duplicate_call(monkeypatch):
+    """SerpApiFlightsProvider reuses SerpAPI reference_itineraries without burning a second API call."""
+    monkeypatch.setenv("SERPAPI_KEY", "mock_serp_key")
+    provider = SerpApiFlightsProvider()
+
+    ref_flights = [{
+        "airline": "IndiGo",
+        "flight_number": "6E 395",
+        "departure_airport": "DEL",
+        "arrival_airport": "BOM",
+        "departure_time": "22:00",
+        "arrival_time": "00:25",
+        "duration": 145,
+        "stops": 0,
+        "price": 7339,
+        "currency": "INR",
+        "is_live": True,
+        "is_simulated": False,
+        "source": "SerpAPI",
+        "segments": []
+    }]
+
+    network_spy = MagicMock()
+    with patch("services.providers.serpapi_provider.requests.get", network_spy):
+        offers = provider.search("DEL", "BOM", FUTURE_DATE, reference_itineraries=ref_flights)
+
+    assert network_spy.call_count == 0
+    assert len(offers) == 1
+    assert offers[0].price == 7339
+    assert offers[0].source == "SerpAPI"
+
+
+def test_compare_endpoint_returns_503_on_provider_unavailable(client, monkeypatch):
+    """/api/flight/compare returns clean HTTP 503 JSON instead of 500 when provider is unavailable."""
+    monkeypatch.setenv("PRIMARY_FLIGHT_PROVIDER", "flightapi")
+    monkeypatch.setenv("FLIGHTAPI_API_KEY", "disabled_key")
+    monkeypatch.delenv("ALLOW_SIMULATED_FALLBACK", raising=False)
+
+    mock_403 = MagicMock(status_code=403, text="Account disabled")
+    with patch("services.providers.flightapi_provider.requests.get", return_value=mock_403):
+        res = client.post("/api/flight/compare", json={
+            "departure": "DEL",
+            "arrival": "BOM",
+            "outbound_date": FUTURE_DATE,
+        })
+
+    assert res.status_code == 503
+    data = res.get_json()
+    assert data["status"] == "quota_exhausted"
+    assert "error" in data

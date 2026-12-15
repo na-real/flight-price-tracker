@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 
-{% block title %}Sign In — SkyTracker Sovereign Access{% endblock %}
-{% block meta_description %}Access your personal SkyTracker member portal, monitored flight routes, and custom radar fare triggers.{% endblock %}
+{% block title %}Sign In — SkyTracker{% endblock %}
+{% block meta_description %}Sign in to your SkyTracker account to access saved flight routes, fare comparisons, and price alert tracking.{% endblock %}
 {% block canonical_url %}https://skytrack-flights.onrender.com/login{% endblock %}
 
 {% block content %}
 <section class="page-hero auth-card-wrapper">
     <div class="auth-card">
         <div style="text-align: center; margin-bottom: 20px;">
-            <span class="page-badge font-mono">SOVEREIGN PORTAL</span>
-            <h1 class="auth-title">Authenticate Access</h1>
-            <p class="auth-subtitle">Enter credentials to unlock sovereign radar surveillance and saved trajectories.</p>
+            <span class="page-badge font-mono">MEMBER PORTAL</span>
+            <h1 class="auth-title">Sign in to SkyTracker<span class="sr-only"> — Authenticate Access</span></h1>
+            <p class="auth-subtitle">Enter your credentials to access your saved flights and price tracking alerts.</p>
         </div>
 
         {% if error %}
@@ -26,14 +26,15 @@
         <div id="jsErrorBanner" class="auth-error-banner" style="display: none;"></div>
 
         <form method="POST" action="/login{% if request.args.get('next') %}?next={{ request.args.get('next') }}{% endif %}" id="loginForm" autocomplete="on">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <div class="form-group">
-                <label for="email" class="form-label">REGISTERED EMAIL</label>
-                <input type="email" id="email" name="email" class="form-input" placeholder="sovereign@domain.com" required autofocus autocomplete="email">
+                <label for="email" class="form-label">EMAIL ADDRESS</label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="traveler@domain.com" required autofocus autocomplete="email">
             </div>
 
             <div class="form-group">
                 <div style="display: flex; justify-content: space-between; align-items: baseline;">
-                    <label for="password" class="form-label">SECURITY KEYWORD</label>
+                    <label for="password" class="form-label">PASSWORD</label>
                 </div>
                 <div class="password-input-wrap">
                     <input type="password" id="password" name="password" class="form-input" placeholder="••••••••" required minlength="6" autocomplete="current-password">
@@ -48,12 +49,12 @@
 
             <button type="submit" id="loginSubmitBtn" class="primary-btn" style="width: 100%; margin-top: 10px;">
                 <span id="loginSpinner" class="btn-loader" style="display: none;"></span>
-                <span id="loginBtnText">Authorize Session</span>
+                <span id="loginBtnText">Sign In</span>
             </button>
         </form>
 
         <p class="auth-footer-text">
-            Unregistered traveler? <a href="/signup" class="auth-footer-link">Establish Sovereign Account</a>
+            Don't have an account? <a href="/signup" class="auth-footer-link">Create an account</a>
         </p>
     </div>
 </section>
@@ -81,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (form) {
         form.addEventListener('submit', () => {
             if (spinner) spinner.style.display = 'inline-block';
-            if (btnText) btnText.textContent = 'Verifying...';
+            if (btnText) btnText.textContent = 'Signing in...';
         });
     }
 });

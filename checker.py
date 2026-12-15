@@ -78,9 +78,17 @@ def run():
             return
 
         conn = db()
-        tracked = conn.execute(
-            "SELECT * FROM tracked_flights"
-        ).fetchall()
+        today_iso = datetime.now(timezone.utc).date().isoformat()
+        if DATABASE_URL:
+            tracked = conn.execute(
+                "SELECT * FROM tracked_flights WHERE outbound_date >= %s",
+                (today_iso,)
+            ).fetchall()
+        else:
+            tracked = conn.execute(
+                "SELECT * FROM tracked_flights WHERE outbound_date >= ?",
+                (today_iso,)
+            ).fetchall()
 
         if not tracked:
             print("No tracked flights in database.")

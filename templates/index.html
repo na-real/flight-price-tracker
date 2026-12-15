@@ -9,6 +9,7 @@
         content="An immersive, surreal digital flight experience. Precision multi-provider fare intelligence, quiet luxury route curation, and real-time radar price tracking.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://skytrack-flights.onrender.com/">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
@@ -56,7 +57,7 @@
         rel="stylesheet">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/style.css?v=2.4.1">
 
     <!-- PWA Web App Manifest -->
     <link rel="manifest" href="/manifest.webmanifest">
@@ -147,49 +148,30 @@
                 <!-- Nav Links: Genuine Multipage Routing -->
                 <div class="nav-links">
                     <a href="/" class="nav-link active">
-                        <span class="nav-index">01</span>
                         <span>Home</span>
                     </a>
                     <a href="/flights" class="nav-link">
-                        <span class="nav-index">02</span>
                         <span>Flights</span>
                     </a>
                     <a href="/compare" class="nav-link">
-                        <span class="nav-index">03</span>
                         <span>Compare</span>
                     </a>
                     <a href="/tracking" class="nav-link">
-                        <span class="nav-index">04</span>
                         <span>Tracking</span>
                     </a>
                     <a href="/about" class="nav-link">
-                        <span class="nav-index">05</span>
                         <span>About</span>
                     </a>
                     <a href="/contact" class="nav-link">
-                        <span class="nav-index">06</span>
                         <span>Contact</span>
                     </a>
                     <a href="/settings/appearance" class="nav-link" title="Appearance & Themes">
-                        <span class="nav-index">07</span>
                         <span>Settings</span>
                     </a>
                 </div>
 
-                <!-- Nav Actions: Sound, Theme, Auth, & Mobile Toggle -->
+                <!-- Nav Actions: Theme, Auth, & Mobile Toggle -->
                 <div class="nav-actions">
-                    <!-- Web Audio Procedural Atmospheric Drone Toggle -->
-                    <button type="button" id="audioAtmosphereToggle" class="nav-audio-btn"
-                        aria-label="Toggle ethereal ambient soundscape" title="Atmospheric soundscape">
-                        <span class="audio-wave-icon" aria-hidden="true">
-                            <span class="wave-bar bar-1"></span>
-                            <span class="wave-bar bar-2"></span>
-                            <span class="wave-bar bar-3"></span>
-                        </span>
-                        <span class="audio-label">ATMOSPHERE:</span>
-                        <span class="audio-state-tag" id="audioStateTag">MUTE</span>
-                    </button>
-
                     <!-- Theme Toggle (Obsidian / Warm Alabaster) -->
                     <button type="button" id="themeToggle" class="theme-toggle-btn"
                         aria-label="Toggle Obsidian / Alabaster Theme" title="Toggle theme">
@@ -221,6 +203,7 @@
                         <span>Dashboard</span>
                     </a>
                     <form method="POST" action="/logout" style="display: inline; margin: 0; padding: 0;">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <button type="submit" class="nav-logout-action" title="Sign Out" aria-label="Sign Out" style="background: none; border: none; cursor: pointer; padding: 0;">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
@@ -266,17 +249,18 @@
                     {% if logged_in_user %}
                     <a href="/dashboard" class="mobile-nav-link">08 // Member Dashboard</a>
                     <form method="POST" action="/logout" style="display: block; margin: 0; padding: 0;">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <button type="submit" class="mobile-nav-link" style="background: none; border: none; width: 100%; text-align: left; cursor: pointer; font: inherit; padding: 14px 0;">09 // Sign Out</button>
                     </form>
                     {% else %}
                     <a href="/login" class="mobile-nav-link">08 // Member Sign In</a>
-                    <a href="/signup" class="mobile-nav-link">09 // Register Sovereign Account</a>
+                    <a href="/signup" class="mobile-nav-link">09 // Create an Account</a>
                     {% endif %}
                     <a href="/privacy" class="mobile-nav-link">10 // Privacy Manifesto</a>
                     <a href="/terms" class="mobile-nav-link">11 // Terms of Service</a>
                     <div class="mobile-drawer-footer">
                         <span class="drawer-status-dot"></span>
-                        <span class="drawer-status-text">RADAR SURVEILLANCE ACTIVE</span>
+                        <span class="drawer-status-text">FLIGHT RADAR ACTIVE</span>
                     </div>
                 </div>
             </div>
@@ -284,97 +268,248 @@
 
 
         <!-- =====================================================
-             HERO SECTION — THE SIGNATURE EXPERIENCE
+             CINEMATIC SCROLL VIEWPORT & VIRTUAL CAMERA STAGE
         ====================================================== -->
-        <section class="hero-signature" id="hero">
-            <div class="hero-inner">
-                <!-- Small Uppercase Telemetry Metadata -->
-                <div class="hero-telemetry-bar">
-                    <div class="telemetry-pill">
-                        <span class="status-pulse-dot"></span>
-                        <span class="telemetry-text">GLOBAL FLIGHT RADAR // SYNCHRONIZED</span>
-                    </div>
-                    <div class="telemetry-coords font-mono">
-                        <span>LAT 48°51'N</span>
-                        <span class="coord-sep">·</span>
-                        <span>LON 2°20'E</span>
-                        <span class="coord-sep">·</span>
-                        <span id="heroUtcClock">18:42:00 UTC</span>
-                    </div>
-                </div>
-
-                <!-- Oversized Editorial Typography Headline -->
-                <div class="hero-headline-wrapper">
-                    <h1 class="hero-editorial-title">
-                        <span class="title-line"><span class="serif-display">THE WORLD,</span></span>
-                        <span class="title-line">
-                            <span class="serif-display font-italic accent-gold">WITHOUT</span>
-                            <span class="serif-display">THE NOISE.</span>
-                        </span>
-                    </h1>
-
-                    <!-- Supporting Statement -->
-                    <p class="hero-supporting-statement">
-                        Find your next destination in a different light.
-                    </p>
-                </div>
-
-                <!-- Minimal Primary & Secondary CTAs -->
-                <div class="hero-action-cluster">
-                    <a href="/flights" class="cta-primary" id="ctaExploreDestinations">
-                        <span class="cta-label">Explore Flights</span>
-                        <span class="cta-icon-wrap" aria-hidden="true">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
-                                <polyline points="12 5 19 12 12 19"></polyline>
-                            </svg>
-                        </span>
-                    </a>
-
-                    <a href="/compare" class="cta-secondary" id="ctaDiscoverSkyTracker">
-                        <span class="cta-label">Compare Providers</span>
-                    </a>
-
-                    <a href="/tracking" class="cta-secondary">
-                        <span class="cta-label">Radar Tracking</span>
-                    </a>
-                </div>
-
-                <!-- Bottom Telemetry & Scroll Indicator -->
-                <div class="hero-bottom-status">
-                    <div class="status-col">
-                        <span class="status-label">AIRPORT TELEMETRY</span>
-                        <span class="status-value font-mono">5,820+ VERIFIED HUBS</span>
-                    </div>
-                    <a href="#search" class="scroll-beacon" aria-label="Scroll to search flight intelligence">
-                        <span class="beacon-label">SCROLL TO ENTER</span>
-                        <span class="beacon-line"></span>
-                    </a>
-                    <div class="status-col text-right">
-                        <span class="status-label">CLEARINGHOUSE</span>
-                        <span class="status-value font-mono">ZERO MARKUP · REAL-TIME</span>
-                    </div>
-                </div>
+        <div class="cinema-viewport-container" id="cinemaViewport">
+            <!-- Dynamic Shared Panoramic Backdrop Stage -->
+            <div class="cinema-backdrop-stage" id="cinemaBackdropStage" aria-hidden="true">
+                <div class="cinema-backdrop-image" id="cinemaBackdropImage" style="background-image: url('/static/images/kyoto.jpg');" data-active-src="/static/images/kyoto.jpg"></div>
+                <div class="cinema-backdrop-veil"></div>
+                <div class="cinema-horizon-glow"></div>
             </div>
-        </section>
+
+            <!-- Virtual 3D Camera Rig -->
+            <div class="cinema-camera-rig" id="cinemaCamera">
+
+                <!-- CHAPTER 01: THE PORTAL -->
+                <div class="cinema-layer" data-chapter="0">
+                    <!-- Remove redundant inner backdrop — cinemaBackdropImage owns the dawn horizon -->
+
+                    <section class="hero-signature" id="chapter-portal">
+                        <div class="hero-inner hero-cinematic-center">
+                            <div class="hero-content-cluster">
+                                <div class="hero-editorial-badge font-mono">
+                                    <span class="badge-dot" aria-hidden="true"></span>
+                                    <span>HAUTE FLIGHT INTELLIGENCE // GLOBAL TRAVEL CORRIDORS</span>
+                                </div>
+
+                                <h1 class="hero-editorial-title">
+                                    <span class="serif-display">Find your flight.</span>
+                                    <span class="serif-display font-italic accent-gold">Follow the sky.</span>
+                                </h1>
+
+                                <p class="hero-supporting-statement">
+                                    Discover world routes, compare verified fares across global airlines and booking channels, and track flight prices with effortless clarity.
+                                </p>
+
+                                <div class="hero-action-cluster">
+                                    <a href="/flights" class="cta-primary" id="ctaExploreDestinations">
+                                        <span class="cta-label">Explore Flights</span>
+                                        <span class="cta-icon-wrap" aria-hidden="true">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                                <polyline points="12 5 19 12 12 19"></polyline>
+                                            </svg>
+                                        </span>
+                                    </a>
+
+                                    <a href="/compare" class="cta-secondary" id="ctaDiscoverSkyTracker">
+                                        <span class="cta-label">Compare Fares</span>
+                                    </a>
+                                </div>
+
+                                <!-- Curated Flight Corridors Strip (Discovery only, no fake prices) -->
+                                <div class="hero-sanctuary-strip" role="region" aria-label="Curated Travel Corridors">
+                                    <span class="sanctuary-label font-mono">FEATURED FLIGHT CORRIDORS</span>
+                                    <div class="sanctuary-corridors">
+                                        <button type="button" class="sanctuary-item" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(1) : null">
+                                            <span class="sanctuary-city">Kyoto</span>
+                                            <span class="sanctuary-code font-mono">ITM · Japan</span>
+                                        </button>
+                                        <span class="sanctuary-divider" aria-hidden="true">/</span>
+                                        <button type="button" class="sanctuary-item" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(1) : null">
+                                            <span class="sanctuary-city">Reykjavík</span>
+                                            <span class="sanctuary-code font-mono">KEF · Iceland</span>
+                                        </button>
+                                        <span class="sanctuary-divider" aria-hidden="true">/</span>
+                                        <button type="button" class="sanctuary-item" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(1) : null">
+                                            <span class="sanctuary-city">Engadin</span>
+                                            <span class="sanctuary-code font-mono">ZRH · Swiss Alps</span>
+                                        </button>
+                                        <span class="sanctuary-divider" aria-hidden="true">/</span>
+                                        <button type="button" class="sanctuary-item" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(1) : null">
+                                            <span class="sanctuary-city">Amalfi</span>
+                                            <span class="sanctuary-code font-mono">NAP · Italy</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Scroll to Discover Destinations Indicator -->
+                        <div class="scroll-cinema-indicator" id="scrollIndicator" role="button" tabindex="0" aria-label="Scroll to discover destinations">
+                            <span class="font-mono">Scroll to Discover Destinations</span>
+                            <div class="scroll-indicator-line" aria-hidden="true"></div>
+                        </div>
+                    </section>
+                </div>
 
 
-        <!-- =====================================================
-             CHAPTER I: THE SEARCH SANCTUM (FLIGHT CONSOLE)
-        ====================================================== -->
-        <section class="spatial-chapter search-chapter" id="search">
-            <div class="chapter-watermark" aria-hidden="true">CH. 01 // SANCTUM</div>
+                <!-- =====================================================
+                     CHAPTER 02: THE WORLD OPENS (CURATED HORIZONS)
+                ====================================================== -->
+                <!-- CHAPTER 02: THE WORLD OPENS (CURATED HORIZONS) -->
+                <div class="cinema-layer" data-chapter="1">
+                    <span id="destinations" class="sr-only">Destinations Anchor</span>
+                    <div class="chapter-watermark" aria-hidden="true">CH. 02 // HORIZONS</div>
+
+                    <div class="chapter-header-editorial">
+                        <div class="section-badge-minimal">
+                            <span class="badge-index">02</span>
+                            <span class="badge-title">CURATED HORIZONS</span>
+                        </div>
+                        <h2 class="chapter-heading">Voyages in silence.</h2>
+                        <p class="chapter-desc">
+                            Sanctuaries chosen for architectural stillness, poetic light, and singular travel experiences.
+                        </p>
+                    </div>
+
+                    <div class="destinations-editorial-grid">
+                        <!-- Destination 1: Kyoto -->
+                        <article class="destination-card" data-tilt="true" tabindex="0">
+                            <div class="destination-image-box">
+                                <img src="/static/images/kyoto.jpg" alt="Kyoto floating pavilion sanctuary"
+                                    loading="lazy" class="dest-img">
+                                <div class="dest-gradient-veil"></div>
+                                <span class="dest-code-badge font-mono">KYOTO // 35°01'N</span>
+                            </div>
+                            <div class="destination-body">
+                                <div class="dest-meta-row">
+                                    <span class="dest-country font-mono">JAPAN · ITM CORRIDOR</span>
+                                    <span class="dest-indicative-fare font-mono"><span class="status-dot status-active" aria-hidden="true"></span>Active Corridor</span>
+                                </div>
+                                <h3 class="dest-title">Kyoto Sanctuary</h3>
+                                <p class="dest-narrative">
+                                    A pavilion floating over tranquil mist. Bamboo whispers, timber joinery, and dawn reflections.
+                                </p>
+                                <div class="dest-footer">
+                                    <span class="dest-flight-time font-mono">11H 40M · FLIGHT</span>
+                                    <button type="button" class="btn-select-route" data-to-city="Kyoto" data-to-iata="ITM">
+                                        <span>Select Route</span>
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Destination 2: Reykjavik -->
+                        <article class="destination-card" data-tilt="true" tabindex="0">
+                            <div class="destination-image-box">
+                                <img src="/static/images/reykjavik.jpg" alt="Reykjavik basalt stone and aurora borealis"
+                                    loading="lazy" class="dest-img">
+                                <div class="dest-gradient-veil"></div>
+                                <span class="dest-code-badge font-mono">KEF // 64°08'N</span>
+                            </div>
+                            <div class="destination-body">
+                                <div class="dest-meta-row">
+                                    <span class="dest-country font-mono">ICELAND · KEF CORRIDOR</span>
+                                    <span class="dest-indicative-fare font-mono"><span class="status-dot status-active" aria-hidden="true"></span>Active Corridor</span>
+                                </div>
+                                <h3 class="dest-title">Basalt & Aurora</h3>
+                                <p class="dest-narrative">
+                                    Sculpted volcanic towers rising into emerald magnetic skies over mirror glacial lagoons.
+                                </p>
+                                <div class="dest-footer">
+                                    <span class="dest-flight-time font-mono">03H 10M · DIRECT</span>
+                                    <button type="button" class="btn-select-route" data-to-city="Reykjavik" data-to-iata="KEF">
+                                        <span>Select Route</span>
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Destination 3: St. Moritz -->
+                        <article class="destination-card" data-tilt="true" tabindex="0">
+                            <div class="destination-image-box">
+                                <img src="/static/images/stmoritz.jpg" alt="St Moritz high alpine glass pavilion"
+                                    loading="lazy" class="dest-img">
+                                <div class="dest-gradient-veil"></div>
+                                <span class="dest-code-badge font-mono">ZRH // 46°30'N</span>
+                            </div>
+                            <div class="destination-body">
+                                <div class="dest-meta-row">
+                                    <span class="dest-country font-mono">SWITZERLAND · ZRH CORRIDOR</span>
+                                    <span class="dest-indicative-fare font-mono"><span class="status-dot status-active" aria-hidden="true"></span>Active Corridor</span>
+                                </div>
+                                <h3 class="dest-title">Alpine Solitude</h3>
+                                <p class="dest-narrative">
+                                    A glass pavilion perched above powder-covered granite peaks under cold diamond constellations.
+                                </p>
+                                <div class="dest-footer">
+                                    <span class="dest-flight-time font-mono">01H 45M · FLIGHT</span>
+                                    <button type="button" class="btn-select-route" data-to-city="Zurich" data-to-iata="ZRH">
+                                        <span>Select Route</span>
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Destination 4: Amalfi -->
+                        <article class="destination-card" data-tilt="true" tabindex="0">
+                            <div class="destination-image-box">
+                                <img src="/static/images/amalfi.jpg" alt="Amalfi brutalist cliff sanctuary"
+                                    loading="lazy" class="dest-img">
+                                <div class="dest-gradient-veil"></div>
+                                <span class="dest-code-badge font-mono">NAP // 40°38'N</span>
+                            </div>
+                            <div class="destination-body">
+                                <div class="dest-meta-row">
+                                    <span class="dest-country font-mono">ITALY · NAP CORRIDOR</span>
+                                    <span class="dest-indicative-fare font-mono"><span class="status-dot status-active" aria-hidden="true"></span>Active Corridor</span>
+                                </div>
+                                <h3 class="dest-title">Cobalt Terraces</h3>
+                                <p class="dest-narrative">
+                                    Brutalist travertine carved into vertical cliffs plunging into deep indigo Mediterranean water.
+                                </p>
+                                <div class="dest-footer">
+                                    <span class="dest-flight-time font-mono">02H 35M · DIRECT</span>
+                                    <button type="button" class="btn-select-route" data-to-city="Naples" data-to-iata="NAP">
+                                        <span>Select Route</span>
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+
+                <!-- =====================================================
+                     CHAPTER 03: FLIGHT SEARCH AS AN INTERACTIVE INSTRUMENT
+                ====================================================== -->
+                <!-- CHAPTER 03: FLIGHT SEARCH AS AN INTERACTIVE INSTRUMENT -->
+                <div class="cinema-layer" data-chapter="2">
+                    <span id="search" class="sr-only">Search Anchor</span>
+                    <div class="chapter-watermark" aria-hidden="true">CH. 03 // FLIGHT SEARCH</div>
 
             <div class="search-card spatial-glass-panel">
                 <div class="search-card-header">
                     <div class="header-left">
-                        <div class="section-badge-minimal">
-                            <span class="badge-index">01</span>
-                            <span class="badge-title">PRECISION FLIGHT CONSOLE</span>
+                        <div class="hero-editorial-badge font-mono" style="margin-bottom: 8px;">
+                            <span>03 // FLIGHT SEARCH INSTRUMENT</span>
                         </div>
-                        <h2 class="chapter-heading">Search flights</h2>
-                        <p class="chapter-desc">Find the best available fares with real-time route intelligence.</p>
+                        <h2 class="chapter-heading font-serif" style="font-size: clamp(2.2rem, 3.8vw, 3.2rem); font-weight: 300; letter-spacing: -0.02em;">
+                            <span>Search</span>
+                            <span class="accent-gold font-italic">Flights.</span>
+                        </h2>
+                        <p class="chapter-desc">Search verified airline inventory, real-time airfares, and direct flight routes.</p>
                     </div>
 
                     <!-- Trip Type, Passengers & Cabin Class Controls -->
@@ -549,8 +684,12 @@
                                 </div>
                             </div>
 
-                            <!-- SWAP BUTTON -->
+                            <!-- SWAP BUTTON WITH INTERACTIVE ROUTE CONNECTOR -->
                             <div class="swap-action-wrapper">
+                                <svg class="interactive-route-connector" viewBox="0 0 60 20" fill="none" aria-hidden="true">
+                                    <path class="route-line-track" d="M 5 10 Q 30 2 55 10" />
+                                    <path class="route-line-pulse" d="M 5 10 Q 30 2 55 10" />
+                                </svg>
                                 <button type="button" id="swapAirports" class="swap-btn"
                                     title="Swap origin and destination" aria-label="Swap origin and destination">
                                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
@@ -686,18 +825,21 @@
                     <p id="status" class="status" role="status" aria-live="polite"></p>
                 </div>
             </div>
-        </section>
+        </div>
 
 
         <!-- =====================================================
-             FLIGHT RESULTS SECTION
+             CHAPTER 04: FLIGHT RESULTS IN MOTION
         ====================================================== -->
-        <section class="results-section spatial-chapter" id="results-section">
+                <!-- CHAPTER 04: FLIGHT RESULTS IN MOTION -->
+                <div class="cinema-layer" data-chapter="3">
+                    <span id="results-section" class="sr-only">Results Anchor</span>
+            <div class="chapter-watermark" aria-hidden="true">CH. 04 // FLIGHT RESULTS</div>
             <div class="results-header">
                 <div>
                     <div class="section-badge-minimal">
-                        <span class="badge-index">LIVE</span>
-                        <span class="badge-title">OFFERS ARCHIVE</span>
+                        <span class="badge-index">04</span>
+                        <span class="badge-title">REAL-TIME FLIGHT OFFERS</span>
                     </div>
                     <h2 class="chapter-heading">Available flights</h2>
                     <p id="resultSummary" class="chapter-desc">Search to see available flights and intelligent route comparisons.</p>
@@ -791,276 +933,184 @@
                 </div>
             </div>
 
-            <!-- RESULTS LIST -->
-            <div id="results" class="results-container"></div>
-        </section>
-
-
-        <!-- =====================================================
-             MULTI-PROVIDER PRICE COMPARISON SECTION
-        ====================================================== -->
-        <section class="comparison-section spatial-chapter" id="comparison-section" style="display: none;">
-            <!-- BACK NAVIGATION BAR -->
-            <div class="comparison-nav-bar" id="comparisonNavBar">
-                <button type="button" id="btnBackToResults" class="back-to-results-btn" title="Back to flight results">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="19" y1="12" x2="5" y2="12"></line>
-                        <polyline points="12 19 5 12 12 5"></polyline>
+            <!-- RESULTS AWAITING SEARCH IDLE PROMPT -->
+            <div id="resultsIdlePrompt" class="results-idle-prompt spatial-glass-panel" style="text-align: center; max-width: 620px; margin: 32px auto 0; padding: 40px 28px;">
+                <div class="section-badge-minimal" style="margin: 0 auto 14px;">
+                    <span class="badge-index">04</span>
+                    <span class="badge-title">REAL-TIME INVENTORY SEARCH</span>
+                </div>
+                <h3 class="font-serif" style="font-size: clamp(1.6rem, 2.8vw, 2.2rem); font-weight: 300; margin-bottom: 12px; color: var(--text-primary);">
+                    No flight route queried yet
+                </h3>
+                <p class="chapter-desc" style="max-width: 500px; margin: 0 auto 24px; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6;">
+                    Configure your journey in the flight search instrument to inspect live airline inventories, non-stop schedules, and comprehensive fare comparisons.
+                </p>
+                <button type="button" class="cta-primary" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 auto;" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(2) : null">
+                    <span>Configure Flight Search</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
-                    <span>Back to all flight results</span>
                 </button>
             </div>
 
-            <!-- SELECTED FLIGHT SUMMARY HERO -->
-            <div class="selected-flight-summary-card" id="selectedFlightSummaryCard" style="display: none;">
-                <!-- Populated dynamically with exact itinerary -->
-            </div>
+            <!-- RESULTS LIST -->
+            <div id="results" class="results-container"></div>
+        </div>
 
-            <!-- EXACT FLIGHT OFFERS HEADER -->
-            <div class="exact-offers-header" id="exactOffersHeader" style="display: none;">
-                <div class="section-badge-minimal">
-                    <span class="badge-index">ARBITRAGE</span>
-                    <span class="badge-title">BOOKING PROVIDER COMPARISON</span>
+
+        <!-- =====================================================
+             CHAPTER 05: THE FARE COMPARISON CHAMBER
+        ====================================================== -->
+                <!-- CHAPTER 05: THE FARE COMPARISON CHAMBER -->
+                <div class="cinema-layer" data-chapter="4">
+                    <div class="chapter-watermark" aria-hidden="true">CH. 05 // FARE COMPARISON</div>
+
+            <!-- Idle Chamber Intro (visible until active flight comparison) -->
+            <div id="comparisonIdlePrompt" class="comparison-idle-prompt" style="text-align: center; padding: 48px 24px;">
+                <div class="section-badge-minimal" style="margin: 0 auto 16px;">
+                    <span class="badge-index">05</span>
+                    <span class="badge-title">MULTI-AIRLINE FARE COMPARISON</span>
                 </div>
-                <h2 class="chapter-heading">Compare booking prices</h2>
-                <p id="exactOffersSubhead" class="chapter-desc">Live verified offers for this exact itinerary across authorized booking channels.</p>
+                <h2 class="chapter-heading" style="margin-bottom: 12px;">Compare Airline Fares</h2>
+                <p class="chapter-desc" style="max-width: 540px; margin: 0 auto 24px;">Select any flight from your search results to compare verified booking channels, seat classes, and baggage inclusions side by side.</p>
+                <button type="button" class="cta-secondary" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(2) : null">Search Flights to Compare</button>
             </div>
 
-            <!-- EXACT FLIGHT OFFERS TABLE / CARDS -->
-            <div id="exactFlightOffersContainer" class="exact-flight-offers-container" style="display: none;"></div>
+            <!-- Active Comparison Chamber Container -->
+            <div id="comparison-section" class="comparison-active-wrap" style="display: none;">
+                <!-- BACK NAVIGATION BAR -->
+                <div class="comparison-nav-bar" id="comparisonNavBar">
+                    <button type="button" id="btnBackToResults" class="back-to-results-btn" title="Back to flight results">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                        <span>Back to all flight results</span>
+                    </button>
+                </div>
 
-            <div class="comparison-header" id="allComparisonsHeader">
-                <div class="comparison-header-content">
+                <!-- SELECTED FLIGHT SUMMARY HERO -->
+                <div class="selected-flight-summary-card" id="selectedFlightSummaryCard" style="display: none;">
+                    <!-- Populated dynamically with exact itinerary -->
+                </div>
+
+                <!-- EXACT FLIGHT OFFERS HEADER -->
+                <div class="exact-offers-header" id="exactOffersHeader" style="display: none;">
                     <div class="section-badge-minimal">
-                        <span class="badge-index">DISCRETION</span>
-                        <span class="badge-title">MULTI-PROVIDER INTELLIGENCE</span>
+                        <span class="badge-index">ARBITRAGE</span>
+                        <span class="badge-title">BOOKING PROVIDER COMPARISON</span>
                     </div>
-                    <h2 id="comparisonSectionTitle" class="chapter-heading">Compare prices across providers</h2>
-                    <p id="comparisonSummary" class="chapter-desc">Compare real offers for equivalent flight schedules across airlines and booking platforms.</p>
+                    <h2 class="chapter-heading">Compare booking prices</h2>
+                    <p id="exactOffersSubhead" class="chapter-desc">Live verified offers for this exact itinerary across authorized booking channels.</p>
                 </div>
 
-                <!-- Comparison View Segmented Controls & Sort -->
-                <div class="comparison-controls-bar">
-                    <div class="segmented-control" id="comparisonViewControl" role="radiogroup"
-                        aria-label="Comparison view mode">
-                        <button type="button" class="segment-btn active" data-view="grouped" id="btnViewGrouped">
-                            Grouped by flight
-                        </button>
-                        <button type="button" class="segment-btn" data-view="table" id="btnViewTable">
-                            Comparison table
-                        </button>
+                <!-- EXACT FLIGHT OFFERS TABLE / CARDS -->
+                <div id="exactFlightOffersContainer" class="exact-flight-offers-container" style="display: none;"></div>
+
+                <div class="comparison-header" id="allComparisonsHeader">
+                    <div class="comparison-header-content">
+                        <div class="section-badge-minimal">
+                            <span class="badge-index">DISCRETION</span>
+                            <span class="badge-title">MULTI-PROVIDER INTELLIGENCE</span>
+                        </div>
+                        <h2 id="comparisonSectionTitle" class="chapter-heading">Compare prices across providers</h2>
+                        <p id="comparisonSummary" class="chapter-desc">Compare real offers for equivalent flight schedules across airlines and booking platforms.</p>
                     </div>
 
-                    <div class="comparison-sort-wrapper">
-                        <label for="sortComparison" class="sr-only">Sort comparison</label>
-                        <div class="select-styled compact-select">
-                            <select id="sortComparison" aria-label="Sort comparison">
-                                <option value="cheapest">Price: Low to High</option>
-                                <option value="fastest">Duration: Short to Long</option>
-                            </select>
-                            <span class="select-arrow">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="6 9 12 15 18 9"></polyline>
-                                </svg>
-                            </span>
+                    <!-- Comparison View Segmented Controls & Sort -->
+                    <div class="comparison-controls-bar">
+                        <div class="segmented-control" id="comparisonViewControl" role="radiogroup"
+                            aria-label="Comparison view mode">
+                            <button type="button" class="segment-btn active" data-view="grouped" id="btnViewGrouped">
+                                Grouped by flight
+                            </button>
+                            <button type="button" class="segment-btn" data-view="table" id="btnViewTable">
+                                Comparison table
+                            </button>
+                        </div>
+
+                        <div class="comparison-sort-wrapper">
+                            <label for="sortComparison" class="sr-only">Sort comparison</label>
+                            <div class="select-styled compact-select">
+                                <select id="sortComparison" aria-label="Sort comparison">
+                                    <option value="cheapest">Price: Low to High</option>
+                                    <option value="fastest">Duration: Short to Long</option>
+                                </select>
+                                <span class="select-arrow">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </span>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- PROVIDER TRANSPARENCY CARD -->
-            <div class="provider-transparency-card" id="providerTransparencyCard">
-                <div class="transparency-header">
-                    <div class="transparency-title">
-                        <span class="live-dot pulse"></span>
-                        <span id="providerCountSummary">Comparing booking providers</span>
+                <!-- PROVIDER TRANSPARENCY CARD -->
+                <div class="provider-transparency-card" id="providerTransparencyCard">
+                    <div class="transparency-header">
+                        <div class="transparency-title">
+                            <span class="live-dot pulse"></span>
+                            <span id="providerCountSummary">Comparing booking providers</span>
+                        </div>
+                        <div class="provider-stats-pill" id="providerSavingsPill">
+                            <span class="savings-amount" id="savingsAmountText">Potential savings available</span>
+                        </div>
                     </div>
-                    <div class="provider-stats-pill" id="providerSavingsPill">
-                        <span class="savings-amount" id="savingsAmountText">Potential savings available</span>
+                    <div class="provider-status-chips" id="providerStatusChips"></div>
+                    <div class="provider-notice-message" id="providerNoticeMessage" style="display: none;"></div>
+                </div>
+
+                <!-- PROVIDER FILTER CHIPS -->
+                <div class="provider-filter-wrapper">
+                    <span class="filter-label font-mono">FILTER CHANNEL:</span>
+                    <div class="provider-chips-scroll" id="providerFilterChips">
+                        <button type="button" class="provider-chip active" data-provider="all">All providers</button>
                     </div>
                 </div>
-                <div class="provider-status-chips" id="providerStatusChips"></div>
-                <div class="provider-notice-message" id="providerNoticeMessage" style="display: none;"></div>
-            </div>
 
-            <!-- PROVIDER FILTER CHIPS -->
-            <div class="provider-filter-wrapper">
-                <span class="filter-label font-mono">FILTER CHANNEL:</span>
-                <div class="provider-chips-scroll" id="providerFilterChips">
-                    <button type="button" class="provider-chip active" data-provider="all">All providers</button>
+                <!-- COMPARISON GROUPED FLIGHTS VIEW -->
+                <div id="comparisonGroupedContainer" class="comparison-grouped-container"></div>
+
+                <!-- COMPARISON ALL OFFERS TABLE -->
+                <div id="comparisonTableContainer" class="comparison-table-wrapper" style="display: none;">
+                    <table class="comparison-table" id="comparisonTable">
+                        <thead>
+                            <tr>
+                                <th>Airline & Flight</th>
+                                <th>Schedule & Route</th>
+                                <th>Stops</th>
+                                <th>Provider</th>
+                                <th>Baggage</th>
+                                <th>Total Price</th>
+                                <th>Booking</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparisonTableBody"></tbody>
+                    </table>
                 </div>
-            </div>
-
-            <!-- COMPARISON GROUPED FLIGHTS VIEW -->
-            <div id="comparisonGroupedContainer" class="comparison-grouped-container"></div>
-
-            <!-- COMPARISON ALL OFFERS TABLE -->
-            <div id="comparisonTableContainer" class="comparison-table-wrapper" style="display: none;">
-                <table class="comparison-table" id="comparisonTable">
-                    <thead>
-                        <tr>
-                            <th>Airline & Flight</th>
-                            <th>Schedule & Route</th>
-                            <th>Stops</th>
-                            <th>Provider</th>
-                            <th>Baggage</th>
-                            <th>Total Price</th>
-                            <th>Booking</th>
-                        </tr>
-                    </thead>
-                    <tbody id="comparisonTableBody"></tbody>
-                </table>
-            </div>
-        </section>
+            </div><!-- /#comparison-section -->
+        </div>
 
 
         <!-- =====================================================
-             CHAPTER II: CURATED HORIZONS (SURREAL DESTINATIONS)
+             CHAPTER 06: THE PRICE TRACKING OBSERVATORY
         ====================================================== -->
-        <section class="spatial-chapter destinations-chapter" id="destinations">
-            <div class="chapter-watermark" aria-hidden="true">CH. 02 // HORIZONS</div>
-
-            <div class="chapter-header-editorial">
-                <div class="section-badge-minimal">
-                    <span class="badge-index">02</span>
-                    <span class="badge-title">CURATED HORIZONS</span>
-                </div>
-                <h2 class="chapter-heading">Voyages in silence.</h2>
-                <p class="chapter-desc">
-                    Sanctuaries chosen for architectural stillness, poetic light, and singular travel experiences.
-                </p>
-            </div>
-
-            <div class="destinations-editorial-grid">
-                <!-- Destination 1: Kyoto -->
-                <article class="destination-card" data-tilt="true" tabindex="0">
-                    <div class="destination-image-box">
-                        <img src="/static/images/kyoto.jpg" alt="Kyoto floating pavilion sanctuary"
-                            loading="lazy" class="dest-img">
-                        <div class="dest-gradient-veil"></div>
-                        <span class="dest-code-badge font-mono">KYOTO // 35°01'N</span>
-                    </div>
-                    <div class="destination-body">
-                        <div class="dest-meta-row">
-                            <span class="dest-country font-mono">JAPAN</span>
-                            <span class="dest-indicative-fare font-mono">Demo data — not bookable</span>
-                        </div>
-                        <h3 class="dest-title">Kyoto Sanctuary</h3>
-                        <p class="dest-narrative">
-                            A pavilion floating over tranquil mist. Bamboo whispers, timber joinery, and dawn reflections.
-                        </p>
-                        <div class="dest-footer">
-                            <span class="dest-flight-time font-mono">11H 40M · FLIGHT</span>
-                            <button type="button" class="btn-select-route" data-to-city="Kyoto" data-to-iata="ITM">
-                                <span>Select Route</span>
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                            </button>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Destination 2: Reykjavik -->
-                <article class="destination-card" data-tilt="true" tabindex="0">
-                    <div class="destination-image-box">
-                        <img src="/static/images/reykjavik.jpg" alt="Reykjavik basalt stone and aurora borealis"
-                            loading="lazy" class="dest-img">
-                        <div class="dest-gradient-veil"></div>
-                        <span class="dest-code-badge font-mono">KEF // 64°08'N</span>
-                    </div>
-                    <div class="destination-body">
-                        <div class="dest-meta-row">
-                            <span class="dest-country font-mono">ICELAND</span>
-                            <span class="dest-indicative-fare font-mono">Demo data — not bookable</span>
-                        </div>
-                        <h3 class="dest-title">Basalt & Aurora</h3>
-                        <p class="dest-narrative">
-                            Sculpted volcanic towers rising into emerald magnetic skies over mirror glacial lagoons.
-                        </p>
-                        <div class="dest-footer">
-                            <span class="dest-flight-time font-mono">03H 10M · DIRECT</span>
-                            <button type="button" class="btn-select-route" data-to-city="Reykjavik" data-to-iata="KEF">
-                                <span>Select Route</span>
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                            </button>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Destination 3: St. Moritz -->
-                <article class="destination-card" data-tilt="true" tabindex="0">
-                    <div class="destination-image-box">
-                        <img src="/static/images/stmoritz.jpg" alt="St Moritz high alpine glass pavilion"
-                            loading="lazy" class="dest-img">
-                        <div class="dest-gradient-veil"></div>
-                        <span class="dest-code-badge font-mono">ZRH // 46°30'N</span>
-                    </div>
-                    <div class="destination-body">
-                        <div class="dest-meta-row">
-                            <span class="dest-country font-mono">SWITZERLAND</span>
-                            <span class="dest-indicative-fare font-mono">Demo data — not bookable</span>
-                        </div>
-                        <h3 class="dest-title">Alpine Solitude</h3>
-                        <p class="dest-narrative">
-                            A glass pavilion perched above powder-covered granite peaks under cold diamond constellations.
-                        </p>
-                        <div class="dest-footer">
-                            <span class="dest-flight-time font-mono">01H 45M · FLIGHT</span>
-                            <button type="button" class="btn-select-route" data-to-city="Zurich" data-to-iata="ZRH">
-                                <span>Select Route</span>
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                            </button>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Destination 4: Amalfi -->
-                <article class="destination-card" data-tilt="true" tabindex="0">
-                    <div class="destination-image-box">
-                        <img src="/static/images/amalfi.jpg" alt="Amalfi brutalist cliff sanctuary"
-                            loading="lazy" class="dest-img">
-                        <div class="dest-gradient-veil"></div>
-                        <span class="dest-code-badge font-mono">NAP // 40°38'N</span>
-                    </div>
-                    <div class="destination-body">
-                        <div class="dest-meta-row">
-                            <span class="dest-country font-mono">ITALY</span>
-                            <span class="dest-indicative-fare font-mono">Demo data — not bookable</span>
-                        </div>
-                        <h3 class="dest-title">Cobalt Terraces</h3>
-                        <p class="dest-narrative">
-                            Brutalist travertine carved into vertical cliffs plunging into deep indigo Mediterranean water.
-                        </p>
-                        <div class="dest-footer">
-                            <span class="dest-flight-time font-mono">02H 35M · DIRECT</span>
-                            <button type="button" class="btn-select-route" data-to-city="Naples" data-to-iata="NAP">
-                                <span>Select Route</span>
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                            </button>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-
-        <!-- =====================================================
-             CHAPTER III: THE PRICE RADAR SANCTUARY (PRICE TRACKING)
-        ====================================================== -->
-        <section class="spatial-chapter tracking-chapter" id="tracked-section">
-            <div class="chapter-watermark" aria-hidden="true">CH. 03 // RADAR</div>
+                <!-- CHAPTER 06: THE PRICE TRACKING OBSERVATORY -->
+                <div class="cinema-layer" data-chapter="5">
+                    <span id="tracked-section" class="sr-only">Tracking Anchor</span>
+            <span id="trends-section" class="sr-only">Trends Anchor</span>
+            <div class="chapter-watermark" aria-hidden="true">CH. 06 // PRICE TRACKING</div>
 
             <!-- PRICE TRACKING CARD -->
             <div class="track-card spatial-glass-panel" id="track-card">
                 <div class="track-card-header">
                     <div class="section-badge-minimal">
-                        <span class="badge-index">03</span>
-                        <span class="badge-title">AUTONOMOUS PRICE RADAR</span>
+                        <span class="badge-index">06</span>
+                        <span class="badge-title">INTELLIGENT FARE TRACKING</span>
                     </div>
                     <h2 class="chapter-heading">Want us to watch this flight?</h2>
                     <p class="chapter-desc">Set a target price and receive instant notifications when the fare reaches it.</p>
@@ -1207,20 +1257,12 @@
                     <div class="skeleton-line meta"></div>
                 </div>
             </div>
-        </section>
-
-
-        <!-- =====================================================
-             CHAPTER IV: TEMPORAL PRICE CHRONICLE (TRENDS)
-        ====================================================== -->
-        <section class="spatial-chapter trends-chapter" id="trends-section">
-            <div class="chapter-watermark" aria-hidden="true">CH. 04 // VOLATILITY</div>
-
-            <div class="trends-card spatial-glass-panel">
+            <!-- CHAPTER 06 PART B: TEMPORAL PRICE CHRONICLE & VOLATILITY -->
+            <div class="trends-card spatial-glass-panel" style="margin-top: 48px;">
                 <div class="trends-header">
                     <div>
                         <div class="section-badge-minimal">
-                            <span class="badge-index">04</span>
+                            <span class="badge-index">06 // VOLATILITY</span>
                             <span class="badge-title">TEMPORAL PRICE RADAR</span>
                         </div>
                         <h2 class="chapter-heading">Seasonal fare dynamics</h2>
@@ -1244,13 +1286,38 @@
                     <canvas id="priceTrendCanvas" height="280"></canvas>
                 </div>
             </div>
-        </section>
+        </div>
 
 
         <!-- =====================================================
-             CHAPTER V: EPILOGUE & QUIET LUXURY FOOTER
+             CHAPTER 07: THE RETURN (EPILOGUE & QUIET LUXURY PAVILION)
         ====================================================== -->
-        <footer class="luxury-footer">
+                <!-- CHAPTER 07: THE RETURN (EPILOGUE & QUIET LUXURY PAVILION) -->
+                <div class="cinema-layer" data-chapter="6">
+                    <footer class="luxury-footer">
+                    <span id="return-anchor" class="sr-only">Return Epilogue Anchor</span>
+            <div class="return-nav-cluster" role="navigation" aria-label="Quick Return Routes">
+                <button type="button" class="return-chip" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(0) : null">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                    <span>Discover</span>
+                </button>
+                <button type="button" class="return-chip" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(1) : null">
+                    <span>Destinations</span>
+                </button>
+                <button type="button" class="return-chip" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(2) : null">
+                    <span>Search Flights</span>
+                </button>
+                <button type="button" class="return-chip" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(3) : null">
+                    <span>Flight Results</span>
+                </button>
+                <button type="button" class="return-chip" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(4) : null">
+                    <span>Compare Fares</span>
+                </button>
+                <button type="button" class="return-chip" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(5) : null">
+                    <span>Track Prices</span>
+                </button>
+            </div>
+
             <div class="footer-grid">
                 <!-- Col 1: Brand & Philosophy -->
                 <div class="footer-brand-col">
@@ -1269,10 +1336,10 @@
                     </div>
 
                     <p class="footer-philosophy font-sans" style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-top: 14px; max-width: 320px;">
-                        Minimalist flight intelligence engineered for quiet luxury travel, multi-provider fare comparisons, and route telemetry.
+                        Minimalist flight intelligence engineered for quiet luxury travel, multi-provider airline fare comparisons, and route intelligence.
                     </p>
 
-                    <p class="footer-accreditation font-mono" style="font-size: 0.68rem; color: var(--text-tertiary); margin-top: 12px; letter-spacing: 0.08em;">
+                    <p class="footer-accreditation font-mono" style="font-size: 0.68rem; color: var(--text-tertiary); margin-top: 16px; letter-spacing: 0.08em;">
                         SKYTRACKER FLIGHT INTELLIGENCE · DESIGNED FOR EFFORTLESS NAVIGATION.
                     </p>
                 </div>
@@ -1346,13 +1413,18 @@
             <div class="footer-bottom-bar font-mono">
                 <span class="copyright">&copy; {{ current_year }} SKYTRACKER ARCHIVE. FLIGHT PRICE INTELLIGENCE & RADAR.</span>
                 <span class="colophon">NO COOKIES TRACKED · PRIVACY INVIOLABLE</span>
-                <a href="#hero" class="back-to-top-btn" aria-label="Back to top">
+                <a href="#hero" class="back-to-top-btn" aria-label="Back to top" onclick="if (window.SkyTrackerCinema) { window.SkyTrackerCinema.jumpToChapter(0); return false; }">
                     <span>TOP</span>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <polyline points="18 15 12 9 6 15"></polyline>
                     </svg>
                 </a>
             </div>
+        </footer>
+        </div><!-- /.cinema-layer[6] -->
+
+            </div><!-- /#cinemaCamera -->
+        </div><!-- /#cinemaViewport -->
         <!-- =====================================================
              MOBILE BOTTOM NAVIGATION BAR (FIXED 5 DESTINATIONS)
         ====================================================== -->
@@ -1433,7 +1505,7 @@
                 </a>
                 {% else %}
                 <a href="/login" class="sheet-nav-link">
-                    <span>Sign In / Sovereign Access</span>
+                    <span>Sign In</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </a>
                 {% endif %}
@@ -1447,6 +1519,7 @@
     <script src="/static/atmosphere.js?v={{ asset_version }}"></script>
     <script src="/static/backdrops.js?v={{ asset_version }}"></script>
     <script src="/static/appearance.js?v={{ asset_version }}"></script>
+    <script src="/static/scroll_cinema.js?v={{ asset_version }}"></script>
     <script src="/static/app.js?v={{ asset_version }}"></script>
 </body>
 

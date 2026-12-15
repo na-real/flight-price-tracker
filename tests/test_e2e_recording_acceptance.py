@@ -9,7 +9,11 @@ Validates the 6 critical production criteria:
 6. A valid mocked FlightAPI response reaches the comparison flow correctly.
 """
 
+import datetime
 import pytest
+
+FUTURE_DATE = (datetime.date.today() + datetime.timedelta(days=30)).isoformat()
+EARLIER_FUTURE_DATE = (datetime.date.today() + datetime.timedelta(days=20)).isoformat()
 from unittest.mock import patch, MagicMock
 from app import app
 from services.airports import search_airports
@@ -102,7 +106,7 @@ def test_one_way_search_succeeds_without_return_date(client, monkeypatch):
             "trip_type": "one_way",
             "departure": "DEL",
             "arrival": "MAA",
-            "outbound_date": "2026-11-20",
+            "outbound_date": FUTURE_DATE,
             "return_date": None
         })
 
@@ -130,7 +134,7 @@ def test_round_trip_search_rejects_missing_return_date(client):
         "trip_type": "round_trip",
         "departure": "DEL",
         "arrival": "MAA",
-        "outbound_date": "2026-11-20",
+        "outbound_date": FUTURE_DATE,
         "return_date": None
     })
     assert res1.status_code == 400
@@ -141,7 +145,7 @@ def test_round_trip_search_rejects_missing_return_date(client):
         "trip_type": "round_trip",
         "departure": "DEL",
         "arrival": "MAA",
-        "outbound_date": "2026-11-20",
+        "outbound_date": FUTURE_DATE,
         "return_date": ""
     })
     assert res2.status_code == 400
@@ -152,8 +156,8 @@ def test_round_trip_search_rejects_missing_return_date(client):
         "trip_type": "round_trip",
         "departure": "DEL",
         "arrival": "MAA",
-        "outbound_date": "2026-11-20",
-        "return_date": "2026-11-10"
+        "outbound_date": FUTURE_DATE,
+        "return_date": EARLIER_FUTURE_DATE
     })
     assert res3.status_code == 400
     assert "before" in res3.get_json()["error"].lower()
@@ -219,7 +223,7 @@ def test_provider_failure_produces_clear_error_without_fake_fares(client, monkey
             "trip_type": "one_way",
             "departure": "DEL",
             "arrival": "MAA",
-            "outbound_date": "2026-11-20"
+            "outbound_date": FUTURE_DATE
         })
 
     assert res.status_code == 503
@@ -274,7 +278,7 @@ def test_mocked_flightapi_response_reaches_comparison_flow(client, monkeypatch):
             "trip_type": "one_way",
             "departure": "DEL",
             "arrival": "MAA",
-            "outbound_date": "2026-11-20"
+            "outbound_date": FUTURE_DATE
         })
 
     assert res.status_code == 200

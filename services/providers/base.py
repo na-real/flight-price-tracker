@@ -66,7 +66,7 @@ class FlightOffer:
             )
         if not self.offer_id:
             raw_id = f"{self.provider_id}_{self.itinerary_key}_{self.price}"
-            self.offer_id = hashlib.md5(raw_id.encode("utf-8")).hexdigest()[:12]
+            self.offer_id = hashlib.md5(raw_id.encode("utf-8"), usedforsecurity=False).hexdigest()[:12]
 
     @staticmethod
     def build_itinerary_key(departure: str, arrival: str, dep_time: str,

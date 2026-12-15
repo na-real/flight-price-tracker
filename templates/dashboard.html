@@ -6,17 +6,29 @@
 {% block canonical_url %}https://skytrack-flights.onrender.com/dashboard{% endblock %}
 
 {% block content %}
-<section class="page-hero">
-    <div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px;">
+<section class="page-hero dashboard-page-hero">
+    <!-- Cinematic Destination Landscape Backdrop -->
+    <div class="hero-panoramic-backdrop" aria-hidden="true">
+        <div class="hero-backdrop-image" style="background-image: url('/static/images/stmoritz.jpg');"></div>
+        <div class="hero-backdrop-gradient"></div>
+        <div class="hero-horizon-luminescence"></div>
+    </div>
+
+    <div class="page-header cinematic-hero-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px;">
         <div>
             <span class="page-badge font-mono">SOVEREIGN MEMBER ARCHIVE</span>
-            <h1 class="page-title">Personal Flight Command</h1>
-            <p class="page-subtitle">
+            <h1 class="page-title hero-editorial-title">
+                <span class="serif-display">Personal Flight</span>
+                <span class="serif-display font-italic accent-gold">Command.</span>
+                <span class="sr-only">Personal Flight Command</span>
+            </h1>
+            <p class="page-subtitle hero-supporting-statement">
                 Welcome back, {{ user_name or 'Traveler' }}. Your personal route surveillance and alert history are synchronized below.
             </p>
         </div>
         <div>
             <form method="POST" action="/logout" style="display: inline; margin: 0;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <button type="submit" class="cta-secondary" style="padding: 10px 22px; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; border: 1px solid var(--border-hairline); background: var(--bg-card); color: var(--text-primary);">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 6px;">
                         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>

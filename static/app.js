@@ -24,6 +24,11 @@ let allFlightResults = [];
 let currentTrackingFlight = null;
 let airportCache = {};
 
+function getCsrfToken() {
+    const meta = document.querySelector('meta[name="csrf-token"]');
+    return meta ? meta.getAttribute('content') || '' : '';
+}
+
 function deduplicateFlights(flights) {
     if (!Array.isArray(flights)) return [];
     const seen = new Map();
@@ -302,6 +307,7 @@ function setupAirportAutocomplete(inputId, suggestionsId) {
 
     let timer = null;
     let selectedIndex = -1;
+    let autocompleteReqId = 0;
 
     function closeSuggestions() {
         suggestions.innerHTML = "";
@@ -312,6 +318,7 @@ function setupAirportAutocomplete(inputId, suggestionsId) {
 
     function selectOption(option) {
         if (!option) return;
+        autocompleteReqId++; // Invalidate any pending in-flight requests immediately
         const iata = (option.dataset.iata || "").toUpperCase();
         const city = option.dataset.city || "";
         const name = option.dataset.name || option.querySelector("strong")?.textContent?.trim() || "";
@@ -336,6 +343,7 @@ function setupAirportAutocomplete(inputId, suggestionsId) {
     }
 
     input.addEventListener("input", () => {
+        const thisReqId = ++autocompleteReqId;
         const query = input.value.trim();
         const match = query.match(/\(([A-Z]{3})\)/i) || (query.length === 3 ? query.match(/^([A-Z]{3})$/i) : null);
         if (match) {
@@ -363,13 +371,16 @@ function setupAirportAutocomplete(inputId, suggestionsId) {
         suggestions.classList.add("active");
 
         timer = setTimeout(async () => {
+            if (thisReqId !== autocompleteReqId) return;
             try {
                 const response = await fetch(`/api/airports?q=${encodeURIComponent(query)}`);
+                if (thisReqId !== autocompleteReqId) return;
                 if (!response.ok) {
                     throw new Error("Airport search failed");
                 }
 
                 const airports = await response.json();
+                if (thisReqId !== autocompleteReqId) return;
                 selectedIndex = -1;
 
                 if (!airports || !airports.length) {
@@ -421,6 +432,7 @@ function setupAirportAutocomplete(inputId, suggestionsId) {
                     opt.addEventListener("click", () => selectOption(opt));
                 });
             } catch (error) {
+                if (thisReqId !== autocompleteReqId) return;
                 console.error("Airport autocomplete error:", error);
                 suggestions.innerHTML = `
                     <div class="airport-error-state font-mono" role="status" style="padding: 12px 16px; font-size: 0.82rem; color: #f87171;">
@@ -1519,8 +1531,13 @@ function setFlightSearchState(state, options = {}) {
     const spinners = document.querySelectorAll("#searchBtnSpinner, .btn-loader");
     const btnTexts = document.querySelectorAll("#searchBtnText, .primary-btn > span:not(.btn-loader)");
     const emptyPrompt = $("emptySearchPrompt");
+    const resultsIdle = $("resultsIdlePrompt");
     const filterBar = $("flightFilterBar") || $("flightFilters");
     const resultsContainer = $("flightsList") || $("results");
+
+    if (resultsIdle) {
+        resultsIdle.style.display = (state === "loading" || state === "success" || state === "empty" || state === "error") ? "none" : "block";
+    }
 
     if (state === "loading") {
         isSearching = true;
@@ -1532,7 +1549,7 @@ function setFlightSearchState(state, options = {}) {
         btnTexts.forEach(t => {
             if (t.id === "searchBtnText" || (!t.closest(".cta-icon-wrap") && t.textContent.trim())) {
                 if (!t.dataset.origText) t.dataset.origText = t.textContent;
-                t.textContent = "Surveilling Trajectories...";
+                t.textContent = "Searching Flights...";
             }
         });
 
@@ -1548,8 +1565,8 @@ function setFlightSearchState(state, options = {}) {
                         <div class="radar-sweep"></div>
                         <div class="radar-blip"></div>
                     </div>
-                    <h3 class="font-serif">Surveilling Global Trajectories</h3>
-                    <p class="font-mono text-muted">Querying airline carriers and fare feeds across global nodes...</p>
+                    <h3 class="font-serif">Searching Real-Time Flights</h3>
+                    <p class="font-mono text-muted">Querying verified airline inventories and schedules...</p>
                 </div>
             `;
         }
@@ -1562,7 +1579,7 @@ function setFlightSearchState(state, options = {}) {
         spinners.forEach(s => s.style.display = "none");
         btnTexts.forEach(t => {
             if (t.dataset.origText) t.textContent = t.dataset.origText;
-            else if (t.id === "searchBtnText") t.textContent = "Surveil Flight Trajectories";
+            else if (t.id === "searchBtnText") t.textContent = "Search Verified Flights";
         });
 
         if (emptyPrompt) emptyPrompt.style.display = "none";
@@ -1573,6 +1590,9 @@ function setFlightSearchState(state, options = {}) {
         if (scrollTarget) {
             scrollTarget.scrollIntoView({ behavior: "smooth", block: "start" });
         }
+        if (window.SkyTrackerCinema && typeof window.SkyTrackerCinema.jumpToChapter === 'function') {
+            window.SkyTrackerCinema.jumpToChapter(3);
+        }
     } else if (state === "empty") {
         isSearching = false;
         submitBtns.forEach(btn => {
@@ -1582,7 +1602,7 @@ function setFlightSearchState(state, options = {}) {
         spinners.forEach(s => s.style.display = "none");
         btnTexts.forEach(t => {
             if (t.dataset.origText) t.textContent = t.dataset.origText;
-            else if (t.id === "searchBtnText") t.textContent = "Surveil Flight Trajectories";
+            else if (t.id === "searchBtnText") t.textContent = "Search Verified Flights";
         });
 
         if (emptyPrompt) emptyPrompt.style.display = "none";
@@ -1598,7 +1618,7 @@ function setFlightSearchState(state, options = {}) {
                             <line x1="8" y1="12" x2="16" y2="12"></line>
                         </svg>
                     </div>
-                    <h3 class="font-serif" style="font-size: 1.4rem; margin-bottom: 8px;">No Flight Trajectories Available</h3>
+                    <h3 class="font-serif" style="font-size: 1.4rem; margin-bottom: 8px;">No Flights Available</h3>
                     <p style="color: var(--text-secondary); max-width: 480px; margin: 0 auto 20px auto; font-size: 0.92rem;">
                         No verified flights were found for this route and date combination. Try selecting a different date or enabling nearby airports.
                     </p>
@@ -1624,13 +1644,13 @@ function setFlightSearchState(state, options = {}) {
         spinners.forEach(s => s.style.display = "none");
         btnTexts.forEach(t => {
             if (t.dataset.origText) t.textContent = t.dataset.origText;
-            else if (t.id === "searchBtnText") t.textContent = "Surveil Flight Trajectories";
+            else if (t.id === "searchBtnText") t.textContent = "Search Verified Flights";
         });
 
         if (emptyPrompt) emptyPrompt.style.display = "none";
         if (filterBar) filterBar.style.display = "none";
 
-        const errorMsg = options.message || "Flight telemetry retrieval interrupted. Please check parameters and try again.";
+        const errorMsg = options.message || "Flight search could not be completed. Please check parameters and try again.";
         showFormError(errorMsg);
 
         if (resultsContainer) {
@@ -1643,7 +1663,7 @@ function setFlightSearchState(state, options = {}) {
                             <line x1="12" y1="16" x2="12.01" y2="16"></line>
                         </svg>
                     </div>
-                    <h3 class="font-serif" style="font-size: 1.4rem; margin-bottom: 8px;">Flight Telemetry Retrieval Interrupted</h3>
+                    <h3 class="font-serif" style="font-size: 1.4rem; margin-bottom: 8px;">Flight Search Could Not Be Completed</h3>
                     <p style="color: var(--text-secondary); max-width: 480px; margin: 0 auto 20px auto; font-size: 0.92rem;">
                         ${escapeHtml(errorMsg)}
                     </p>
@@ -1946,7 +1966,7 @@ async function executeFlightSearch(event) {
             createAirlineFilters();
         }
 
-        applyFlightFilters();
+        await applyFlightFilters();
         updateFlightStatusStrip(currentSearchContext, allFlightResults, data);
 
         const countStr = `${allFlightResults.length} flights found`;
@@ -2132,7 +2152,7 @@ function applyFlightFilters() {
         $("resultsCountLabel").textContent = `${filteredFlights.length} FLIGHT${filteredFlights.length === 1 ? "" : "S"} LOCATED`;
     }
 
-    renderFlightResults(filteredFlights);
+    return renderFlightResults(filteredFlights);
 }
 
 /* =========================================================
@@ -2170,6 +2190,8 @@ function applyFlightFilters() {
 async function renderFlightResults(flights) {
 
     const resultsEl = $("flightsList") || $("results");
+    const resultsIdle = $("resultsIdlePrompt");
+    if (resultsIdle) resultsIdle.style.display = "none";
 
     if (!resultsEl) {
         console.error("Results container not found.");
@@ -2371,36 +2393,20 @@ async function renderFlightResults(flights) {
                    AIRPORT NAMES
                 --------------------------------------------- */
 
-                let fromLabel = from;
-                let toLabel = to;
+                let fromLabel = segment.departure_name ? `${segment.departure_name} (${from})` : from;
+                let toLabel = segment.arrival_name ? `${segment.arrival_name} (${to})` : to;
 
-                try {
-
-                    const fromInfo =
-                        await getAirportInfo(from);
-
-                    const toInfo =
-                        await getAirportInfo(to);
-
-                    fromLabel =
-                        formatAirport(
-                            fromInfo,
-                            from
-                        );
-
-                    toLabel =
-                        formatAirport(
-                            toInfo,
-                            to
-                        );
-
-                } catch (error) {
-
-                    console.warn(
-                        "Airport information unavailable:",
-                        error
-                    );
-
+                if (!segment.departure_name || !segment.arrival_name) {
+                    try {
+                        const [fromInfo, toInfo] = await Promise.all([
+                            segment.departure_name ? Promise.resolve(null) : getAirportInfo(from),
+                            segment.arrival_name ? Promise.resolve(null) : getAirportInfo(to)
+                        ]);
+                        if (fromInfo) fromLabel = formatAirport(fromInfo, from);
+                        if (toInfo) toLabel = formatAirport(toInfo, to);
+                    } catch (error) {
+                        console.warn("Airport information unavailable:", error);
+                    }
                 }
 
 
@@ -3054,6 +3060,7 @@ async function renderFlightResults(flights) {
                     <article
                         class="
                             flight
+                            flight-card
                             ${index === cheapestIndex
                         ? "cheapest-flight"
                         : ""
@@ -3907,17 +3914,8 @@ if ($("trackForm")) {
 
 
                             headers: {
-
-
-
-                                "Content-Type":
-
-
-
-                                    "application/json"
-
-
-
+                                "Content-Type": "application/json",
+                                "X-CSRF-Token": getCsrfToken()
                             },
 
 
@@ -6383,6 +6381,9 @@ async function openExactFlightComparison(flight) {
     }
     compSection.style.display = "block";
 
+    const comparisonIdle = $("comparisonIdlePrompt");
+    if (comparisonIdle) comparisonIdle.style.display = "none";
+
     const navCompare = $("navCompareLink");
     if (navCompare) navCompare.style.display = "inline-flex";
 
@@ -6702,6 +6703,9 @@ async function openExactFlightComparison(flight) {
 
     // Scroll smoothly to comparison section
     compSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (window.SkyTrackerCinema && typeof window.SkyTrackerCinema.jumpToChapter === 'function') {
+        window.SkyTrackerCinema.jumpToChapter(4);
+    }
 }
 
 function formatDuration(minutes) {
@@ -6741,8 +6745,10 @@ function renderProviderComparison(comparison) {
 
     const compSection = $("comparison-section");
     const navCompare = $("navCompareLink");
+    const comparisonIdle = $("comparisonIdlePrompt");
     if (compSection) compSection.style.display = "block";
     if (navCompare) navCompare.style.display = "inline-flex";
+    if (comparisonIdle) comparisonIdle.style.display = "none";
 
     const totalOffers = comparison.stats?.total_offers || 0;
     const activeProviders = comparison.stats?.active_providers_count || 0;
@@ -7132,6 +7138,11 @@ function initComparisonControls() {
                 if (filterChips) filterChips.style.display = "";
                 if (currentComparisonView === "grouped" && groupedContainer) groupedContainer.style.display = "block";
                 if (currentComparisonView === "table" && tableContainer) tableContainer.style.display = "block";
+            } else {
+                const comparisonIdle = $("comparisonIdlePrompt");
+                if (comparisonIdle) comparisonIdle.style.display = "block";
+                const compSection = $("comparison-section");
+                if (compSection) compSection.style.display = "none";
             }
 
             // Update URL hash without reload
@@ -7143,6 +7154,9 @@ function initComparisonControls() {
             const resultsSec = $("results-section");
             if (resultsSec) {
                 resultsSec.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+            if (window.SkyTrackerCinema && typeof window.SkyTrackerCinema.jumpToChapter === 'function') {
+                window.SkyTrackerCinema.jumpToChapter(3);
             }
         });
     }
@@ -7458,7 +7472,10 @@ function initFlightsPageExtras() {
             try {
                 const res = await fetch("/api/track", {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-Token": getCsrfToken()
+                    },
                     body: JSON.stringify({
                         departure: trackDep,
                         arrival: trackArr,

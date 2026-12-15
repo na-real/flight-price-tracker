@@ -21,3 +21,6 @@ requests==2.34.2
 tzdata==2026.5
 urllib3==2.8.0
 Werkzeug==3.1.9
+# Backend service layer (FastAPI routes mirror of the Flask app)
+fastapi==0.139.2
+uvicorn==0.34.0

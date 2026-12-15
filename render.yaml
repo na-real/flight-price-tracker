@@ -15,6 +15,12 @@ services:
         sync: false
       - key: SERPAPI_KEY
         sync: false
+      - key: PRIMARY_FLIGHT_PROVIDER
+        value: serpapi
+      - key: FALLBACK_FLIGHT_PROVIDER
+        value: serpapi
+      - key: SERPAPI_MONTHLY_BUDGET
+        value: "250"
       - key: SMTP_HOST
         value: smtp.gmail.com
       - key: SMTP_PORT
@@ -35,6 +41,12 @@ services:
         sync: false
       - key: SERPAPI_KEY
         sync: false
+      - key: PRIMARY_FLIGHT_PROVIDER
+        value: serpapi
+      - key: FALLBACK_FLIGHT_PROVIDER
+        value: serpapi
+      - key: SERPAPI_MONTHLY_BUDGET
+        value: "250"
       - key: SMTP_HOST
         value: smtp.gmail.com
       - key: SMTP_PORT

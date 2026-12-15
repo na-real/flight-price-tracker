@@ -1,5 +1,8 @@
+import datetime
 import pytest
 import sqlite3
+
+FUTURE_DATE = (datetime.date.today() + datetime.timedelta(days=30)).isoformat()
 import urllib.parse
 from app import app
 from security import (
@@ -71,7 +74,7 @@ def test_search_rejects_identical_endpoints(client):
         json={
             "departure": "DEL",
             "arrival": "DEL",
-            "outbound_date": "2026-11-20",
+            "outbound_date": FUTURE_DATE,
         },
     )
     assert response.status_code == 400
@@ -86,7 +89,7 @@ def test_track_rejects_identical_endpoints(client):
         json={
             "departure": "BOM",
             "arrival": "BOM",
-            "outbound_date": "2026-11-20",
+            "outbound_date": FUTURE_DATE,
             "target_price": 5000,
             "email": "pilot@example.com",
         },
@@ -103,7 +106,7 @@ def test_track_rejects_malformed_email(client):
         json={
             "departure": "DEL",
             "arrival": "BOM",
-            "outbound_date": "2026-11-20",
+            "outbound_date": FUTURE_DATE,
             "target_price": 5000,
             "email": "injection\r\nBcc:victim@test.com",
         },
@@ -136,7 +139,7 @@ def test_track_rejects_bot_with_honeypot(client):
         json={
             "departure": "DEL",
             "arrival": "BOM",
-            "outbound_date": "2026-11-20",
+            "outbound_date": FUTURE_DATE,
             "target_price": 5000,
             "email": "spammer@bot.com",
             "website": "http://malicious-link.biz",
@@ -198,7 +201,7 @@ def test_authorized_deletion_flow(client, tmp_path, monkeypatch):
         json={
             "departure": "DEL",
             "arrival": "BOM",
-            "outbound_date": "2026-11-20",
+            "outbound_date": FUTURE_DATE,
             "target_price": 4500,
             "email": "owner@example.com",
         },
@@ -252,7 +255,7 @@ def test_deletion_via_query_param_token_rejected(client, tmp_path, monkeypatch):
         json={
             "departure": "LHR",
             "arrival": "HND",
-            "outbound_date": "2026-11-20",
+            "outbound_date": FUTURE_DATE,
             "target_price": 55000,
             "email": "traveler@example.com",
         },
@@ -285,7 +288,7 @@ def test_cross_record_delete_token_replay_rejected(client, tmp_path, monkeypatch
     # Create Flight A
     res_a = client.post("/api/track", json={
         "departure": "DEL", "arrival": "BOM",
-        "outbound_date": "2026-11-20", "target_price": 5000,
+        "outbound_date": FUTURE_DATE, "target_price": 5000,
         "email": "user_a@example.com"
     })
     assert res_a.status_code == 200
@@ -295,7 +298,7 @@ def test_cross_record_delete_token_replay_rejected(client, tmp_path, monkeypatch
     # Create Flight B
     res_b = client.post("/api/track", json={
         "departure": "JFK", "arrival": "LHR",
-        "outbound_date": "2026-12-01", "target_price": 40000,
+        "outbound_date": FUTURE_DATE, "target_price": 40000,
         "email": "user_b@example.com"
     })
     assert res_b.status_code == 200
@@ -430,7 +433,7 @@ def test_user_authentication_password_hashing_and_isolation(client, tmp_path, mo
     # 5. Alice tracks a flight
     track_res = client.post("/api/track", json={
         "departure": "DEL", "arrival": "BOM",
-        "outbound_date": "2026-11-20", "target_price": 5000,
+        "outbound_date": FUTURE_DATE, "target_price": 5000,
         "email": "alice@skytrack.luxury"
     })
     assert track_res.status_code == 200
@@ -588,7 +591,7 @@ def test_price_history_authorization_matrix(client, tmp_path, monkeypatch):
     res_track = client.post("/api/track", json={
         "departure": "DEL",
         "arrival": "MAA",
-        "outbound_date": "2026-11-20",
+        "outbound_date": FUTURE_DATE,
         "target_price": 6000,
         "email": "charlie@skytrack.luxury"
     })

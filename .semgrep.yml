@@ -1,0 +1,71 @@
+# Semgrep Static Application Security Testing (SAST) Rules
+# Repository: SkyTrack Flight Price Tracker
+# ================================================================
+
+rules:
+  - id: flask-debug-true-in-production
+    patterns:
+      - pattern: app.run(..., debug=True, ...)
+    message: "Flask application detected with debug=True. Debug mode exposes interactive debuggers that permit remote code execution."
+    languages: [python]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-489: Active Debug Code"
+      owasp: "A05:2021 - Security Misconfiguration"
+
+  - id: subprocess-shell-true-injection
+    patterns:
+      - pattern-either:
+          - pattern: subprocess.run(..., shell=True, ...)
+          - pattern: subprocess.Popen(..., shell=True, ...)
+          - pattern: subprocess.call(..., shell=True, ...)
+          - pattern: subprocess.check_output(..., shell=True, ...)
+    message: "Subprocess invocation with shell=True detected. This can lead to command injection if arguments contain unescaped user data."
+    languages: [python]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
+      owasp: "A03:2021 - Injection"
+
+  - id: unparameterized-sql-string-formatting
+    patterns:
+      - pattern-either:
+          - pattern: $CONN.execute(f"... {$VAR} ...")
+          - pattern: $CONN.execute("... %s ..." % ($VAR))
+          - pattern: $CONN.execute("... {}".format($VAR))
+    message: "Detected string-formatted SQL query. All database queries must use parameterized placeholders (%s or ?) to prevent SQL injection."
+    languages: [python]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"
+      owasp: "A03:2021 - Injection"
+
+  - id: insecure-session-cookie-flags
+    patterns:
+      - pattern: app.config["SESSION_COOKIE_HTTPONLY"] = False
+    message: "SESSION_COOKIE_HTTPONLY is explicitly disabled. Session cookies must be HTTP-only to mitigate client-side script access."
+    languages: [python]
+    severity: WARNING
+    metadata:
+      cwe: "CWE-1004: Sensitive Cookie Without 'HttpOnly' Flag"
+      owasp: "A05:2021 - Security Misconfiguration"
+
+  - id: javascript-eval-execution
+    patterns:
+      - pattern: eval(...)
+    message: "Use of eval() detected in JavaScript. Passing untrusted strings to eval() leads to Cross-Site Scripting (XSS) or arbitrary code execution."
+    languages: [javascript]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"
+      owasp: "A03:2021 - Injection"
+
+  - id: javascript-document-write
+    patterns:
+      - pattern: document.write(...)
+    message: "Use of document.write() detected. document.write() is prone to DOM XSS and is considered bad practice in modern web applications."
+    languages: [javascript]
+    severity: WARNING
+    metadata:
+      cwe: "CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')"
+      owasp: "A03:2021 - Injection"

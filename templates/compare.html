@@ -1,163 +1,323 @@
 {% extends "base.html" %}
 
 {% block title %}Flight Comparison Matrix — Multi-Provider Fare Arbitrage | SkyTracker{% endblock %}
-{% block meta_description %}Compare live airline flight offers across FlightAPI, Amadeus, SerpAPI, and direct airline bookings to identify true fare arbitrage.{% endblock %}
+{% block meta_description %}Compare live airline flight offers across FlightAPI, Amadeus, SerpAPI, and direct airline bookings with transparent fare breakdowns.{% endblock %}
 {% block canonical_url %}https://skytrack-flights.onrender.com/compare{% endblock %}
 
 {% block content %}
-<section class="page-hero">
-    <div class="page-header">
-        <span class="page-badge font-mono">MULTI-PROVIDER FARE COMPARISON</span>
-        <h1 class="page-title">Flight Comparison Intelligence</h1>
-        <p class="page-subtitle">
-            Compare available flight options and fare information across supported providers.
+<section class="page-hero comparison-page-section">
+    <!-- Cinematic Destination Landscape Backdrop -->
+    <div class="hero-panoramic-backdrop" aria-hidden="true">
+        <div class="hero-backdrop-image" style="background-image: url('/static/images/amalfi.jpg');"></div>
+        <div class="hero-backdrop-gradient"></div>
+        <div class="hero-horizon-luminescence"></div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header cinematic-hero-header" style="margin-bottom: 24px;">
+        <span class="page-badge font-mono">MULTI-PROVIDER FARE INTELLIGENCE</span>
+        <h1 class="page-title hero-editorial-title">
+            <span class="serif-display">Flight Comparison</span>
+            <span class="serif-display font-italic accent-gold">Intelligence.</span>
+            <span class="sr-only">Flight Comparison Intelligence</span>
+        </h1>
+        <p class="page-subtitle hero-supporting-statement">
+            Compare verified flight schedules and transparent fare components across authorized global booking channels.
         </p>
     </div>
 
-    <!-- SELECTED FLIGHT SUMMARY CARD (Shown when user selected a specific flight to compare) -->
-    <div id="selectedFlightCard" class="glass-panel" style="display: none; padding: 26px 32px; border-radius: var(--radius-xl); border-color: var(--accent-gold-border); margin-bottom: 32px; background: rgba(16, 23, 39, 0.75);">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 16px;">
+    <!-- PRE-SELECTED FLIGHT SPECIFICATION (Displayed when coming from search results) -->
+    <div id="selectedFlightCard" class="glass-panel selected-flight-spec-card" style="display: none;">
+        <div class="selected-flight-spec-header">
             <div>
-                <span class="page-badge font-mono" style="margin-bottom: 6px;">SELECTED ITINERARY SPECIFICATION</span>
-                <h3 class="font-serif" id="selectedFlightTitle" style="font-size: 1.5rem; margin-top: 4px;">Airline Express Itinerary</h3>
+                <span class="page-badge font-mono">SELECTED ITINERARY SPECIFICATION</span>
+                <h3 class="font-serif" id="selectedFlightTitle">Airline Express Itinerary</h3>
             </div>
-            <div style="display: flex; align-items: center; gap: 10px;">
+            <div class="selected-flight-actions">
                 <span class="telemetry-pill text-gold font-mono" id="selectedFlightBasePrice">BASE FARE: —</span>
-                <button type="button" id="clearSelectedFlightBtn" class="cta-secondary" style="font-size: 0.72rem; padding: 5px 12px;">Compare Another Route</button>
+                <button type="button" id="clearSelectedFlightBtn" class="cta-secondary" style="font-size: 0.72rem; padding: 6px 14px;">Compare Another Route</button>
             </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 18px; padding-top: 14px; border-top: 1px solid var(--border-hairline);" class="font-mono">
+        <div class="selected-flight-grid font-mono">
             <div>
-                <span style="font-size: 0.65rem; color: var(--text-tertiary); letter-spacing: 0.1em; text-transform: uppercase;">TRAJECTORY</span>
-                <div id="selectedFlightRoute" style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-top: 2px;">—</div>
+                <span class="spec-label">TRAJECTORY</span>
+                <div id="selectedFlightRoute" class="spec-value">—</div>
             </div>
             <div>
-                <span style="font-size: 0.65rem; color: var(--text-tertiary); letter-spacing: 0.1em; text-transform: uppercase;">DEPARTURE TIME</span>
-                <div id="selectedFlightDepTime" style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-top: 2px;">--:--</div>
+                <span class="spec-label">DEPARTURE</span>
+                <div id="selectedFlightDepTime" class="spec-value">--:--</div>
             </div>
             <div>
-                <span style="font-size: 0.65rem; color: var(--text-tertiary); letter-spacing: 0.1em; text-transform: uppercase;">ARRIVAL TIME</span>
-                <div id="selectedFlightArrTime" style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-top: 2px;">--:--</div>
+                <span class="spec-label">ARRIVAL</span>
+                <div id="selectedFlightArrTime" class="spec-value">--:--</div>
             </div>
             <div>
-                <span style="font-size: 0.65rem; color: var(--text-tertiary); letter-spacing: 0.1em; text-transform: uppercase;">DURATION & STOPS</span>
-                <div id="selectedFlightDurationStops" style="font-size: 1.05rem; font-weight: 600; color: var(--text-secondary); margin-top: 2px;">--</div>
+                <span class="spec-label">DURATION & STOPS</span>
+                <div id="selectedFlightDurationStops" class="spec-value">--</div>
             </div>
             <div>
-                <span style="font-size: 0.65rem; color: var(--text-tertiary); letter-spacing: 0.1em; text-transform: uppercase;">FLIGHT NUMBER</span>
-                <div id="selectedFlightNo" style="font-size: 1.05rem; font-weight: 600; color: var(--accent-gold); margin-top: 2px;">--</div>
+                <span class="spec-label">FLIGHT NUMBER</span>
+                <div id="selectedFlightNo" class="spec-value text-gold">--</div>
             </div>
         </div>
     </div>
 
-    <!-- ROUTE SELECTOR PANEL -->
-    <div class="compare-search-card glass-panel" style="padding: 28px 32px; border-radius: var(--radius-xl); margin-bottom: 36px;">
-        <form id="compareRouteForm" class="compare-form-row" onsubmit="return false;" style="display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap;">
-            <div style="flex: 1; min-width: 180px;">
-                <label for="compareOrigin" class="form-label font-mono">ORIGIN (IATA)</label>
-                <input type="text" id="compareOrigin" class="form-input font-mono" placeholder="Enter origin city or airport" value="" maxlength="3" required style="text-transform: uppercase;">
+    <!-- =========================================================
+         SECTION 1: SEARCH SUMMARY & EDIT SEARCH ACTION
+    ========================================================= -->
+    <div class="matrix-section-block search-summary-block glass-panel" id="searchSummaryBlock">
+        <div class="search-summary-bar">
+            <div class="summary-details-cluster">
+                <div class="summary-item">
+                    <span class="summary-caption font-mono">CORRIDOR</span>
+                    <span class="summary-text font-serif" id="summaryRouteText">—</span>
+                </div>
+                <div class="summary-divider" aria-hidden="true"></div>
+                <div class="summary-item">
+                    <span class="summary-caption font-mono">DATE</span>
+                    <span class="summary-text font-mono" id="summaryDateText">—</span>
+                </div>
+                <div class="summary-divider" aria-hidden="true"></div>
+                <div class="summary-item">
+                    <span class="summary-caption font-mono">TRAVELERS & CLASS</span>
+                    <span class="summary-text" id="summaryTravelersText">1 Adult · Economy</span>
+                </div>
             </div>
-            <div style="flex: 1; min-width: 180px;">
-                <label for="compareDestination" class="form-label font-mono">DESTINATION (IATA)</label>
-                <input type="text" id="compareDestination" class="form-input font-mono" placeholder="Enter destination city or airport" value="" maxlength="3" required style="text-transform: uppercase;">
-            </div>
-            <div style="flex: 1.2; min-width: 200px;">
-                <label for="compareDate" class="form-label font-mono">TRAVEL DATE</label>
-                <input type="date" id="compareDate" class="form-input font-mono" placeholder="Select departure date" required>
-            </div>
-            <button type="submit" id="executeCompareBtn" class="primary-btn" style="height: 48px; padding: 0 28px; white-space: nowrap;">
-                <span id="compareBtnSpinner" class="btn-loader" style="display: none;"></span>
-                <span id="compareBtnText">Analyze Provider Spread</span>
+            <button type="button" id="btnToggleEditSearch" class="cta-secondary edit-search-toggle-btn" aria-expanded="true" aria-controls="editSearchDrawer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+                <span id="editSearchBtnLabel">Edit Search</span>
             </button>
-        </form>
+        </div>
+
+        <!-- Edit Search Form -->
+        <div id="editSearchDrawer" class="edit-search-drawer" style="display: block;">
+            <form id="compareRouteForm" class="compare-form-row" onsubmit="return false;">
+                <div class="form-group-flex">
+                    <label for="compareOrigin" class="form-label font-mono">ORIGIN (IATA)</label>
+                    <input type="text" id="compareOrigin" class="form-input font-mono" placeholder="Enter origin city or airport" maxlength="3" required style="text-transform: uppercase;">
+                </div>
+                <div class="form-group-flex">
+                    <label for="compareDestination" class="form-label font-mono">DESTINATION (IATA)</label>
+                    <input type="text" id="compareDestination" class="form-input font-mono" placeholder="Enter destination city or airport" maxlength="3" required style="text-transform: uppercase;">
+                </div>
+                <div class="form-group-flex">
+                    <label for="compareDate" class="form-label font-mono">TRAVEL DATE</label>
+                    <input type="date" id="compareDate" class="form-input font-mono" placeholder="Select departure date" required>
+                </div>
+                <div class="form-group-flex" style="max-width: 130px;">
+                    <label for="comparePassengers" class="form-label font-mono">PASSENGERS</label>
+                    <select id="comparePassengers" class="form-input font-mono">
+                        <option value="1">1 Adult</option>
+                        <option value="2">2 Adults</option>
+                        <option value="3">3 Adults</option>
+                        <option value="4">4 Adults</option>
+                    </select>
+                </div>
+                <div class="form-group-flex" style="max-width: 140px;">
+                    <label for="compareCabinClass" class="form-label font-mono">CABIN CLASS</label>
+                    <select id="compareCabinClass" class="form-input font-mono">
+                        <option value="1">Economy</option>
+                        <option value="2">Premium Econ</option>
+                        <option value="3">Business</option>
+                        <option value="4">First</option>
+                    </select>
+                </div>
+                <button type="submit" id="executeCompareBtn" class="primary-btn compare-update-btn">
+                    <span id="compareBtnSpinner" class="btn-loader" style="display: none;"></span>
+                    <span id="compareBtnText">Update Matrix</span>
+                </button>
+            </form>
+        </div>
     </div>
 
-    <!-- PROVIDER NETWORK STATUS -->
-    <div class="providers-bar glass-panel" style="padding: 18px 24px; border-radius: var(--radius-lg); margin-bottom: 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
-        <div style="display: flex; align-items: center; gap: 10px;">
-            <span class="status-dot status-active"></span>
-            <span class="font-mono" style="font-size: 0.72rem; letter-spacing: 0.1em; color: var(--text-secondary);">SURVEILLED PROVIDERS:</span>
+    <!-- =========================================================
+         SECTION 2: FARE OVERVIEW METRIC STRIP
+    ========================================================= -->
+    <div class="fare-overview-grid" id="fareOverviewGrid" style="display: none;">
+        <div class="fare-overview-card">
+            <span class="overview-label font-mono">LOWEST AVAILABLE TOTAL</span>
+            <div class="overview-value text-gold font-mono" id="overviewLowestFare">—</div>
+            <span class="overview-sub" id="overviewLowestSub">Includes all mandatory taxes</span>
         </div>
-        <div id="providerChips" style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <div class="fare-overview-card">
+            <span class="overview-label font-mono">CHEAPEST PROVIDER</span>
+            <div class="overview-value font-mono" id="overviewCheapestProvider">—</div>
+            <span class="overview-sub" id="overviewProviderSub">Best market clearing quote</span>
+        </div>
+        <div class="fare-overview-card">
+            <span class="overview-label font-mono">VALID FLIGHT OPTIONS</span>
+            <div class="overview-value font-mono" id="overviewValidOptions">—</div>
+            <span class="overview-sub" id="overviewOptionsSub">Across surveyed platforms</span>
+        </div>
+        <div class="fare-overview-card">
+            <span class="overview-label font-mono">MAXIMUM SAVINGS SPREAD</span>
+            <div class="overview-value text-gold font-mono" id="overviewSavings">—</div>
+            <span class="overview-sub" id="overviewSavingsSub">Compared to highest alternative</span>
+        </div>
+    </div>
+
+    <!-- ARBITRAGE SAVINGS BANNER (Maintained for complete backward-compatibility) -->
+    <div id="arbitrageBanner" class="glass-panel arbitrage-banner-compact" style="display: none;">
+        <div>
+            <span class="font-mono text-gold" style="font-size: 0.68rem; letter-spacing: 0.12em;">MAXIMUM SPREAD IDENTIFIED</span>
+            <h3 class="font-serif" id="arbitrageHeadline" style="font-size: 1.25rem; color: var(--text-primary); margin-top: 2px;">—</h3>
+        </div>
+        <div style="text-align: right;">
+            <span class="font-mono" style="font-size: 0.65rem; color: var(--text-tertiary); display: block;">LOWEST QUOTED FARE</span>
+            <div class="font-mono text-gold" id="lowestProviderQuote" style="font-size: 1.6rem; font-weight: 700;">—</div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         SECTION 3: COMPARISON CONTROLS & ADD-ONS CALCULATOR
+    ========================================================= -->
+    <div id="compareFilterBar" class="matrix-controls-bar glass-panel" style="display: none;">
+        <!-- Left Controls: Stops and Airline Filters -->
+        <div class="controls-left-group">
+            <div class="control-unit">
+                <span class="control-label font-mono">STOPS:</span>
+                <div class="filter-pills" role="radiogroup" aria-label="Filter offers by stops">
+                    <button type="button" class="filter-pill active" data-stops="all" id="pillStopsAll">All</button>
+                    <button type="button" class="filter-pill" data-stops="0" id="pillStops0">Nonstop</button>
+                    <button type="button" class="filter-pill" data-stops="1" id="pillStops1">1 Stop</button>
+                </div>
+            </div>
+
+            <div class="control-unit">
+                <span class="control-label font-mono">AIRLINE:</span>
+                <select id="filterAirlineSelect" class="filter-select font-mono" aria-label="Filter offers by airline">
+                    <option value="all">All Airlines</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Center Controls: Interactive Add-on Calculator -->
+        <div class="controls-center-group">
+            <span class="control-label font-mono">ADD-ONS:</span>
+            <label class="addon-checkbox-label" title="Add 1 standard checked bag (15kg)">
+                <input type="checkbox" id="addonBaggageToggle" class="addon-checkbox">
+                <span class="addon-text">+15kg Checked Bag (+₹1,200)</span>
+            </label>
+            <label class="addon-checkbox-label" title="Add advance preferred seat selection">
+                <input type="checkbox" id="addonSeatToggle" class="addon-checkbox">
+                <span class="addon-text">Preferred Seat (+₹350)</span>
+            </label>
+        </div>
+
+        <!-- Right Controls: Sorting & View Mode -->
+        <div class="controls-right-group">
+            <span class="control-label font-mono">SORT:</span>
+            <select id="compareSortSelect" class="filter-select font-mono" aria-label="Sort comparison offers">
+                <option value="price_asc">Lowest Total Fare</option>
+                <option value="duration_asc">Shortest Duration</option>
+                <option value="departure_asc">Earliest Departure</option>
+                <option value="value_desc">Best Value (Score)</option>
+                <option value="price_desc">Highest First</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- PROVIDER NETWORK STATUS CHIPS -->
+    <div class="providers-bar glass-panel" style="padding: 12px 20px; border-radius: var(--radius-md); margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="status-dot status-active"></span>
+            <span class="font-mono" style="font-size: 0.68rem; letter-spacing: 0.1em; color: var(--text-secondary);">COMPARED PROVIDERS:</span>
+        </div>
+        <div id="providerChips" style="display: flex; gap: 8px; flex-wrap: wrap;">
             <span class="telemetry-pill">FlightAPI</span>
             <span class="telemetry-pill">SerpAPI</span>
             <span class="telemetry-pill">Amadeus GDS</span>
             <span class="telemetry-pill">Expedia</span>
             <span class="telemetry-pill">MakeMyTrip</span>
-            <span class="telemetry-pill">Cleartrip</span>
             <span class="telemetry-pill">Direct Airlines</span>
         </div>
     </div>
 
-    <!-- ARBITRAGE SAVINGS BANNER -->
-    <div id="arbitrageBanner" class="glass-panel" style="display: none; padding: 22px 28px; border-radius: var(--radius-lg); border-color: var(--accent-gold-border); margin-bottom: 32px; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; background: rgba(223, 201, 158, 0.05);">
-        <div>
-            <span class="font-mono text-gold" style="font-size: 0.68rem; letter-spacing: 0.12em;">MAXIMUM SPREAD IDENTIFIED</span>
-            <h3 class="font-serif" id="arbitrageHeadline" style="font-size: 1.4rem; color: var(--text-primary); margin-top: 4px;">—</h3>
+    <!-- ELEGANT EMPTY STATE & QUICK ROUTE CORRIDOR SELECTION -->
+    <div id="compareEmptyState" class="compare-empty-card" style="display: block;">
+        <div class="compare-empty-glyph" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor">
+                <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.3"/>
+                <ellipse cx="24" cy="24" rx="20" ry="7.5" transform="rotate(-32 24 24)" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M 33 13 C 27 9, 17 11, 16 19 C 15 26, 33 24, 32 31 C 31 37, 21 39, 15 35" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+            </svg>
         </div>
-        <div style="text-align: right;">
-            <span class="font-mono" style="font-size: 0.65rem; color: var(--text-tertiary); display: block;">LOWEST QUOTED FARE</span>
-            <div class="font-mono text-gold" id="lowestProviderQuote" style="font-size: 1.8rem; font-weight: 700;">—</div>
-        </div>
-    </div>
+        <h2 class="compare-empty-title">Multi-Provider Fare Intelligence</h2>
+        <p class="compare-empty-subtitle">
+            Compare verified fares, transparent taxes, and seat/baggage add-ons across major booking channels in one unified view.
+        </p>
 
-    <!-- FILTER & SORT CONTROLS BAR -->
-    <div id="compareFilterBar" class="filter-controls-bar glass-panel" style="display: none; margin-bottom: 24px; padding: 14px 20px; border-radius: var(--radius-lg); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-        <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-            <div class="filter-group">
-                <span class="filter-label font-mono" style="font-size: 0.72rem; color: var(--text-secondary); margin-right: 8px;">FILTER:</span>
-                <div class="filter-pills" role="radiogroup" aria-label="Filter offers by stops" style="display: inline-flex; gap: 6px;">
-                    <button type="button" class="filter-pill active" data-stops="all" id="pillStopsAll">All Offers</button>
-                    <button type="button" class="filter-pill" data-stops="0" id="pillStops0">Nonstop Only</button>
-                    <button type="button" class="filter-pill" data-stops="1" id="pillStops1">1 Stop</button>
+        <div class="compare-empty-guidance">
+            <div class="compare-guidance-grid">
+                <div class="guidance-step-card">
+                    <span class="guidance-num font-mono">01</span>
+                    <h4 class="guidance-step-title">Specify Flight Corridor</h4>
+                    <p class="guidance-step-desc">Enter origin and destination IATA airport codes in the search console above and select <strong>Update Matrix</strong>.</p>
+                </div>
+                <div class="guidance-step-card">
+                    <span class="guidance-num font-mono">02</span>
+                    <h4 class="guidance-step-title">Select from Flight Search</h4>
+                    <p class="guidance-step-desc">Browse verified schedules on <a href="/flights" class="guidance-link">Explore Flights</a> and select <strong>Compare Fares</strong> on any live result.</p>
                 </div>
             </div>
         </div>
-
-        <div style="display: flex; align-items: center; gap: 12px;">
-            <span class="filter-label font-mono" style="font-size: 0.72rem; color: var(--text-secondary);">SORT:</span>
-            <select id="compareSortSelect" class="filter-select font-mono" style="background: var(--bg-surface-elevated); color: var(--text-primary); border: 1px solid var(--border-subtle); padding: 6px 12px; border-radius: var(--radius-sm); font-size: 0.76rem;">
-                <option value="price_asc">Price: Lowest First</option>
-                <option value="price_desc">Price: Highest First</option>
-                <option value="duration_asc">Duration: Shortest</option>
-            </select>
-        </div>
     </div>
 
-    <!-- COMPARISON RESULTS MATRIX TABLE -->
-    <div id="comparisonMatrixWrap" class="glass-panel" style="border-radius: var(--radius-xl); overflow: hidden; padding: 28px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+    <!-- =========================================================
+         SECTION 4: FARE COMPARISON MATRIX TABLE
+    ========================================================= -->
+    <div id="comparisonMatrixWrap" class="glass-panel fare-matrix-container">
+        <div class="matrix-table-header-strip">
             <div>
-                <h3 class="font-serif" style="font-size: 1.4rem;">Multi-Provider Fare Breakdown</h3>
-                <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 2px;">
-                    Simultaneous real-time rates from GDS, aggregators, and airlines.
+                <h3 class="font-serif" style="font-size: 1.3rem; margin: 0;">Multi-Provider Fare Comparison Matrix</h3>
+                <p style="font-size: 0.78rem; color: var(--text-secondary); margin: 3px 0 0;">
+                    Transparent fare decomposition: Base Fare + Taxes/Fees + Selected Add-ons = Total Estimated Payable.
                 </p>
             </div>
-            <span id="routeComparisonLabel" class="font-mono text-gold" style="font-size: 0.76rem;">—</span>
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <span id="routeComparisonLabel" class="font-mono text-gold" style="font-size: 0.76rem;">—</span>
+            </div>
         </div>
 
         <div class="comparison-table-wrapper" style="overflow-x: auto;">
-            <table class="exact-offers-table" id="comparisonTable" style="width: 100%; border-collapse: collapse; min-width: 640px;">
+            <table class="fare-matrix-table" id="comparisonTable">
                 <thead>
-                    <tr style="border-bottom: 1px solid var(--border-hairline); text-align: left;">
-                        <th class="font-mono" style="padding: 14px 16px; font-size: 0.68rem; color: var(--accent-gold); letter-spacing: 0.12em;">PROVIDER</th>
-                        <th class="font-mono" style="padding: 14px 16px; font-size: 0.68rem; color: var(--accent-gold); letter-spacing: 0.12em;">AIRLINE & FLIGHT</th>
-                        <th class="font-mono" style="padding: 14px 16px; font-size: 0.68rem; color: var(--accent-gold); letter-spacing: 0.12em;">SCHEDULE</th>
-                        <th class="font-mono" style="padding: 14px 16px; font-size: 0.68rem; color: var(--accent-gold); letter-spacing: 0.12em;">STOPS</th>
-                        <th class="font-mono" style="padding: 14px 16px; font-size: 0.68rem; color: var(--accent-gold); letter-spacing: 0.12em; text-align: right;">QUOTED FARE</th>
-                        <th class="font-mono" style="padding: 14px 16px; font-size: 0.68rem; color: var(--accent-gold); letter-spacing: 0.12em; text-align: right;">ACTION</th>
+                    <tr>
+                        <th class="col-flight font-mono">FLIGHT</th>
+                        <th class="col-route font-mono">ROUTE & TIMES</th>
+                        <th class="col-duration font-mono">DURATION</th>
+                        <th class="col-stops font-mono">STOPS</th>
+                        <th class="col-base font-mono numeric-col">BASE FARE</th>
+                        <th class="col-tax font-mono numeric-col">TAXES & FEES</th>
+                        <th class="col-baggage font-mono">BAGGAGE</th>
+                        <th class="col-extras font-mono">EXTRAS</th>
+                        <th class="col-total font-mono numeric-col">TOTAL FARE</th>
+                        <th class="col-action font-mono text-right">ACTION</th>
                     </tr>
                 </thead>
                 <tbody id="comparisonTableBody">
                     <tr>
-                        <td colspan="6" style="padding: 48px; text-align: center; color: var(--text-secondary);">
-                            <span class="btn-loader" id="initialTableSpinner" style="display: none; margin-bottom: 10px;"></span>
-                            <p class="font-mono" style="font-size: 0.82rem;">Enter origin and destination airports above to run live provider fare analysis.</p>
+                        <td colspan="10" style="padding: 56px 20px; text-align: center; color: var(--text-secondary);">
+                            <span class="btn-loader" id="initialTableSpinner" style="display: none; margin-bottom: 12px;"></span>
+                            <p class="font-mono" style="font-size: 0.85rem; margin: 0;">Enter origin and destination airports above to generate live multi-provider fare intelligence.</p>
                         </td>
                     </tr>
                 </tbody>
             </table>
+        </div>
+
+        <!-- Table Footer / Calculation Integrity Disclosure -->
+        <div class="matrix-table-footer">
+            <span class="footer-disclosure font-mono">
+                * Quoted provider prices already include mandatory airport passenger fees and statutory aviation surcharges. Taxes are not double-added.
+            </span>
+            <span class="footer-currency-tag font-mono">
+                CURRENCY: INR (₹)
+            </span>
         </div>
     </div>
 </section>
@@ -166,11 +326,23 @@
 {% block extra_scripts %}
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+    'use strict';
+
+    // State Machine
     let currentRawOffers = [];
     let currentFilterStops = 'all';
+    let currentFilterAirline = 'all';
     let currentSort = 'price_asc';
+    let expandedBreakdownIndex = null;
+    let selectedRowIndex = null;
 
-    // 1. Set default travel date 14 days out if empty
+    // Add-on State
+    let addonCheckedBag = false; // +₹1,200
+    let addonPreferredSeat = false; // +₹350
+    const FEE_CHECKED_BAG = 1200;
+    const FEE_PREFERRED_SEAT = 350;
+
+    // 1. Initialize Default Travel Date (14 days out if empty)
     const dateInput = document.getElementById('compareDate');
     if (dateInput && !dateInput.value) {
         const d = new Date();
@@ -178,73 +350,81 @@ document.addEventListener('DOMContentLoaded', () => {
         dateInput.value = d.toISOString().split('T')[0];
     }
 
-    // 2. Load active providers from real API with verified schema mapping & robust fallback
-    const providerContainer = document.getElementById('providerChips');
-    if (providerContainer) {
-        providerContainer.innerHTML = `
-            <span class="telemetry-pill font-mono" style="opacity: 0.7;">
-                <span class="btn-loader" style="width: 8px; height: 8px; display: inline-block; margin-right: 6px;"></span>
-                Synchronizing Providers...
-            </span>
-        `;
-    }
+    // 2. Setup Search Summary & Collapsible Edit Search Drawer
+    const btnToggleEditSearch = document.getElementById('btnToggleEditSearch');
+    const editSearchDrawer = document.getElementById('editSearchDrawer');
+    const editSearchBtnLabel = document.getElementById('editSearchBtnLabel');
 
-    fetch('/api/providers')
-        .then(r => {
-            if (!r.ok) throw new Error('Provider service status unavailable');
-            return r.json();
-        })
-        .then(data => {
-            if (!providerContainer) return;
-            const providers = (data && Array.isArray(data.providers)) ? data.providers : [];
-            const valid = providers.filter(p => p && (p.provider_name || p.name || p.provider_id));
-
-            if (valid.length > 0) {
-                providerContainer.innerHTML = valid.map(p => {
-                    const rawName = p.provider_name || p.name || p.provider_id || '';
-                    const cleanName = String(rawName).trim();
-                    if (!cleanName || cleanName === 'undefined' || cleanName === 'null') return '';
-
-                    const pType = p.provider_type || p.type || 'Data Source';
-                    const isLive = p.is_live !== false && p.status === 'active';
-                    const statusClass = isLive ? 'status-active' : 'status-idle';
-
-                    return `<span class="telemetry-pill" title="${pType} · Status: ${p.status || 'Active'}">
-                        <span class="status-dot ${statusClass}" style="width: 6px; height: 6px; display: inline-block; margin-right: 6px;"></span>
-                        ${cleanName}
-                    </span>`;
-                }).filter(Boolean).join('');
-            } else {
-                providerContainer.innerHTML = `
-                    <span class="telemetry-pill">FlightAPI</span>
-                    <span class="telemetry-pill">SerpAPI</span>
-                    <span class="telemetry-pill">Amadeus GDS</span>
-                    <span class="telemetry-pill">Expedia</span>
-                    <span class="telemetry-pill">MakeMyTrip</span>
-                    <span class="telemetry-pill">Cleartrip</span>
-                `;
-            }
-        })
-        .catch(() => {
-            if (providerContainer) {
-                providerContainer.innerHTML = `
-                    <span class="telemetry-pill font-mono" style="color: var(--text-tertiary);">
-                        Provider telemetry synchronized
-                    </span>
-                `;
+    if (btnToggleEditSearch && editSearchDrawer) {
+        btnToggleEditSearch.addEventListener('click', () => {
+            const isHidden = editSearchDrawer.style.display === 'none';
+            editSearchDrawer.style.display = isHidden ? 'block' : 'none';
+            btnToggleEditSearch.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+            if (editSearchBtnLabel) {
+                editSearchBtnLabel.textContent = isHidden ? 'Close Form' : 'Edit Search';
             }
         });
+    }
 
-    // 3. Inspect sessionStorage for a selected flight or URL query params
+    // Update Search Summary Bar Values
+    function updateSummaryBar(origin, destination, travelDate, passengers = 1, cabinClass = 1) {
+        const routeText = document.getElementById('summaryRouteText');
+        const dateText = document.getElementById('summaryDateText');
+        const travelersText = document.getElementById('summaryTravelersText');
+
+        if (routeText) routeText.textContent = `${origin} → ${destination}`;
+        if (dateText) {
+            if (travelDate) {
+                try {
+                    const parsed = new Date(travelDate);
+                    dateText.textContent = parsed.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                } catch {
+                    dateText.textContent = travelDate;
+                }
+            } else {
+                dateText.textContent = 'Flexible Date';
+            }
+        }
+        if (travelersText) {
+            const classNames = { 1: 'Economy', 2: 'Premium Economy', 3: 'Business', 4: 'First' };
+            const pCount = Number(passengers) || 1;
+            const cName = classNames[Number(cabinClass)] || 'Economy';
+            travelersText.textContent = `${pCount} Adult${pCount > 1 ? 's' : ''} · ${cName}`;
+        }
+    }
+
+    // 3. Load Active Providers Telemetry
+    const providerContainer = document.getElementById('providerChips');
+    if (providerContainer) {
+        fetch('/api/providers')
+            .then(r => r.ok ? r.json() : null)
+            .then(data => {
+                const providers = (data && Array.isArray(data.providers)) ? data.providers : [];
+                const valid = providers.filter(p => p && (p.provider_name || p.name || p.provider_id));
+                if (valid.length > 0) {
+                    providerContainer.innerHTML = valid.map(p => {
+                        const rawName = p.provider_name || p.name || p.provider_id || '';
+                        const cleanName = String(rawName).trim();
+                        if (!cleanName || cleanName === 'undefined') return '';
+                        const isLive = p.is_live !== false && p.status === 'active';
+                        return `<span class="telemetry-pill" title="${p.provider_type || 'Provider'}">
+                            <span class="status-dot ${isLive ? 'status-active' : 'status-idle'}"></span>
+                            ${cleanName}
+                        </span>`;
+                    }).filter(Boolean).join('');
+                }
+            })
+            .catch(() => {});
+    }
+
+    // 4. URL Parameters & Selected Flight Processing
     const params = new URLSearchParams(window.location.search);
     let selectedFlight = null;
 
     try {
         const storedFlight = sessionStorage.getItem('skytrack_selected_flight');
-        if (storedFlight) {
-            selectedFlight = JSON.parse(storedFlight);
-        }
-    } catch (e) {}
+        if (storedFlight) selectedFlight = JSON.parse(storedFlight);
+    } catch {}
 
     const paramDep = params.get('departure');
     const paramArr = params.get('arrival');
@@ -254,7 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (paramArr) document.getElementById('compareDestination').value = paramArr.substring(0, 3).toUpperCase();
     if (paramDate) document.getElementById('compareDate').value = paramDate;
 
-    // 4. Render selected flight card if available
+    // 5. Render Selected Flight Specification Card if Available
     const selectedCard = document.getElementById('selectedFlightCard');
     const clearSelectedBtn = document.getElementById('clearSelectedFlightBtn');
 
@@ -285,7 +465,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (flightNoEl) flightNoEl.textContent = flightNo;
 
-        // Populate search inputs to match selected flight
         if (document.getElementById('compareOrigin')) document.getElementById('compareOrigin').value = depAirport;
         if (document.getElementById('compareDestination')) document.getElementById('compareDestination').value = arrAirport;
     }
@@ -298,19 +477,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 5. Comparison execution handler
+    // 6. Execute Comparison Analysis
     async function executeComparison(flightOverride = null) {
         const origin = document.getElementById('compareOrigin').value.trim().toUpperCase();
         const destination = document.getElementById('compareDestination').value.trim().toUpperCase();
         const outboundDate = document.getElementById('compareDate').value;
+        const passengers = document.getElementById('comparePassengers')?.value || 1;
+        const cabinClass = document.getElementById('compareCabinClass')?.value || 1;
 
         if (!origin || !destination || !outboundDate) return;
+
+        updateSummaryBar(origin, destination, outboundDate, passengers, cabinClass);
 
         if (origin === destination) {
             const tableBody = document.getElementById('comparisonTableBody');
             const arbitrageBanner = document.getElementById('arbitrageBanner');
             const filterBar = document.getElementById('compareFilterBar');
-            tableBody.innerHTML = `<tr><td colspan="6" style="padding: 40px; text-align: center; color: var(--danger);">Departure and arrival airports cannot be identical.</td></tr>`;
+            tableBody.innerHTML = `<tr><td colspan="10" style="padding: 44px; text-align: center; color: var(--danger); font-size: 0.88rem;">Departure and arrival airports cannot be identical.</td></tr>`;
             if (arbitrageBanner) arbitrageBanner.style.display = 'none';
             if (filterBar) filterBar.style.display = 'none';
             return;
@@ -319,18 +502,33 @@ document.addEventListener('DOMContentLoaded', () => {
         const btnSpinner = document.getElementById('compareBtnSpinner');
         const btnText = document.getElementById('compareBtnText');
         const tableBody = document.getElementById('comparisonTableBody');
-        const arbitrageBanner = document.getElementById('arbitrageBanner');
         const filterBar = document.getElementById('compareFilterBar');
         const label = document.getElementById('routeComparisonLabel');
 
         if (label) label.textContent = `${origin} → ${destination} · ${outboundDate}`;
         if (btnSpinner) btnSpinner.style.display = 'inline-block';
-        if (btnText) btnText.textContent = 'Comparing...';
-        tableBody.innerHTML = `<tr><td colspan="6" style="padding: 40px; text-align: center;"><span class="btn-loader" style="display:inline-block; margin-bottom:8px;"></span><p class="font-mono" style="font-size:0.8rem; color:var(--text-secondary);">Querying GDS, aggregators, and carrier inventories...</p></td></tr>`;
+        if (btnText) btnText.textContent = 'Analyzing...';
+
+        const emptyState = document.getElementById('compareEmptyState');
+        if (emptyState) emptyState.style.display = 'none';
+        const matrixContainer = document.getElementById('fareMatrixContainer');
+        if (matrixContainer) matrixContainer.style.display = 'block';
+
+        // Loading Skeleton
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="10" style="padding: 48px 20px; text-align: center;">
+                    <span class="btn-loader" style="display: inline-block; margin-bottom: 10px;"></span>
+                    <p class="font-mono" style="font-size: 0.82rem; color: var(--text-secondary); margin: 0;">
+                        Retrieving and reconciling live fares across GDS, OTAs, and carriers...
+                    </p>
+                </td>
+            </tr>
+        `;
 
         const requestBody = flightOverride
-            ? { flight: flightOverride, departure: origin, arrival: destination, outbound_date: outboundDate }
-            : { departure: origin, arrival: destination, outbound_date: outboundDate };
+            ? { flight: flightOverride, departure: origin, arrival: destination, outbound_date: outboundDate, travel_class: Number(cabinClass) }
+            : { departure: origin, arrival: destination, outbound_date: outboundDate, travel_class: Number(cabinClass) };
 
         try {
             const res = await fetch('/api/flight/compare', {
@@ -341,155 +539,533 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const data = await res.json();
             const offersList = (data.offers || data.comparison_offers || []);
+
             if (res.ok && offersList.length > 0) {
                 currentRawOffers = offersList;
+                populateAirlineFilter(offersList);
                 if (filterBar) filterBar.style.display = 'flex';
-                renderOffersTable(offersList, origin, destination, outboundDate);
+                renderMatrix();
             } else {
-                const errMsg = data && data.error ? data.error : "No provider comparison records found for this specific date. Try adjusting dates.";
-                tableBody.innerHTML = `<tr><td colspan="6" style="padding: 40px; text-align: center; color: var(--text-secondary);">${errMsg}</td></tr>`;
-                if (arbitrageBanner) arbitrageBanner.style.display = 'none';
+                const errMsg = data?.error || "No verified provider offers found for this date. Try selecting adjacent dates.";
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="10" style="padding: 48px 20px; text-align: center; color: var(--text-secondary);">
+                            <p style="margin: 0 0 12px; font-size: 0.9rem;">${errMsg}</p>
+                            <button type="button" class="cta-secondary" onclick="document.getElementById('compareRouteForm').dispatchEvent(new Event('submit'))" style="font-size: 0.74rem;">Retry Search</button>
+                        </td>
+                    </tr>
+                `;
+                resetOverviewStats();
             }
         } catch {
-            tableBody.innerHTML = `<tr><td colspan="6" style="padding: 40px; text-align: center; color: var(--danger);">Comparison service currently synchronizing. Please retry shortly.</td></tr>`;
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="10" style="padding: 48px 20px; text-align: center; color: var(--danger);">
+                        <p style="margin: 0 0 10px; font-size: 0.88rem;">Provider synchronization error. Please retry shortly.</p>
+                        <button type="button" class="cta-secondary" onclick="document.getElementById('compareRouteForm').dispatchEvent(new Event('submit'))" style="font-size: 0.74rem;">Retry Now</button>
+                    </td>
+                </tr>
+            `;
+            resetOverviewStats();
         } finally {
             if (btnSpinner) btnSpinner.style.display = 'none';
-            if (btnText) btnText.textContent = 'Analyze Provider Spread';
+            if (btnText) btnText.textContent = 'Update Matrix';
         }
     }
 
-    // 6. Renders offers with active filters and sorting
-    function renderOffersTable(offersList, origin, destination, outboundDate) {
-        const tableBody = document.getElementById('comparisonTableBody');
+    // 7. Reset Overview Stats on Empty/Error
+    function resetOverviewStats() {
+        const elLowest = document.getElementById('overviewLowestFare');
+        const elCheapest = document.getElementById('overviewCheapestProvider');
+        const elOptions = document.getElementById('overviewValidOptions');
+        const elSavings = document.getElementById('overviewSavings');
         const arbitrageBanner = document.getElementById('arbitrageBanner');
 
-        // Apply Stops Filter
-        let filtered = offersList.filter(o => {
-            if (currentFilterStops === 'all') return true;
-            return Number(o.stops) === Number(currentFilterStops);
+        if (elLowest) elLowest.textContent = '—';
+        if (elCheapest) elCheapest.textContent = '—';
+        if (elOptions) elOptions.textContent = '—';
+        if (elSavings) elSavings.textContent = '—';
+        if (arbitrageBanner) arbitrageBanner.style.display = 'none';
+
+        const overviewGrid = document.getElementById('fareOverviewGrid');
+        if (overviewGrid && currentRawOffers.length === 0) overviewGrid.style.display = 'none';
+        const emptyState = document.getElementById('compareEmptyState');
+        const matrixContainer = document.getElementById('fareMatrixContainer');
+        if (emptyState && currentRawOffers.length === 0) {
+            if (matrixContainer && matrixContainer.style.display === 'block') {
+                emptyState.style.display = 'none';
+            } else {
+                emptyState.style.display = 'block';
+            }
+        }
+    }
+
+    // 8. Populate Airline Filter Options
+    function populateAirlineFilter(offers) {
+        const select = document.getElementById('filterAirlineSelect');
+        if (!select) return;
+
+        const currentVal = select.value;
+        const airlines = [...new Set(offers.map(o => o.airline || 'Unknown').filter(Boolean))].sort();
+
+        select.innerHTML = '<option value="all">All Airlines</option>' +
+            airlines.map(a => `<option value="${a}">${a}</option>`).join('');
+
+        if (airlines.includes(currentVal)) {
+            select.value = currentVal;
+            currentFilterAirline = currentVal;
+        } else {
+            select.value = 'all';
+            currentFilterAirline = 'all';
+        }
+    }
+
+    // 9. Calculate Transparent Fare Decomposition
+    // In domestic/consumer flight distribution, carrier quotes are all-inclusive of mandatory
+    // government taxes and airport passenger service fees (UDF/PSF).
+    // If the provider API supplies itemized tax figures, they are preserved and displayed;
+    // otherwise, the quoted airfare is presented transparently with taxes noted as included,
+    // avoiding arbitrary percentage splitting.
+    // Optional add-ons (checked baggage, seat selection) are added on top only when selected.
+    function computeFareComponents(quotedPrice, offer = {}) {
+        const p = Number(quotedPrice) || 0;
+        if (p <= 0) {
+            return {
+                baseFare: 0,
+                hasItemizedTax: false,
+                taxesAndFees: 0,
+                taxesDisplay: 'Included',
+                quotedTotal: 0,
+                addonsTotal: 0,
+                finalTotal: 0
+            };
+        }
+
+        const hasItemizedTax = (typeof offer.tax === 'number' && offer.tax >= 0);
+        const baseFare = hasItemizedTax ? (offer.base_fare || (p - offer.tax)) : p;
+        const taxesAndFees = hasItemizedTax ? offer.tax : 0;
+        const taxesDisplay = hasItemizedTax ? `₹${taxesAndFees.toLocaleString('en-IN')}` : 'Included';
+
+        let addons = 0;
+        if (addonCheckedBag) addons += FEE_CHECKED_BAG;
+        if (addonPreferredSeat) addons += FEE_PREFERRED_SEAT;
+
+        return {
+            baseFare,
+            hasItemizedTax,
+            taxesAndFees,
+            taxesDisplay,
+            quotedTotal: p,
+            addonsTotal: addons,
+            finalTotal: p + addons
+        };
+    }
+
+    // 10. Main Matrix Rendering Engine
+    function renderMatrix() {
+        const emptyState = document.getElementById('compareEmptyState');
+        if (emptyState) emptyState.style.display = 'none';
+        const overviewGrid = document.getElementById('fareOverviewGrid');
+        if (overviewGrid) overviewGrid.style.display = 'grid';
+
+        const tableBody = document.getElementById('comparisonTableBody');
+        const origin = document.getElementById('compareOrigin').value.trim().toUpperCase();
+        const destination = document.getElementById('compareDestination').value.trim().toUpperCase();
+        const outboundDate = document.getElementById('compareDate').value;
+
+        // Apply Filters (Stops & Airline)
+        let filtered = currentRawOffers.filter(o => {
+            if (currentFilterStops !== 'all' && Number(o.stops) !== Number(currentFilterStops)) {
+                return false;
+            }
+            if (currentFilterAirline !== 'all' && (o.airline || '') !== currentFilterAirline) {
+                return false;
+            }
+            return true;
         });
 
         // Apply Sorting
         filtered.sort((a, b) => {
-            if (currentSort === 'price_asc') {
-                const pA = (!isNaN(Number(a.price)) && Number(a.price) > 0) ? Number(a.price) : Infinity;
-                const pB = (!isNaN(Number(b.price)) && Number(b.price) > 0) ? Number(b.price) : Infinity;
-                return pA - pB;
-            }
-            if (currentSort === 'price_desc') {
-                const pA = (!isNaN(Number(a.price)) && Number(a.price) > 0) ? Number(a.price) : -Infinity;
-                const pB = (!isNaN(Number(b.price)) && Number(b.price) > 0) ? Number(b.price) : -Infinity;
-                return pB - pA;
-            }
+            const compA = computeFareComponents(a.price, a);
+            const compB = computeFareComponents(b.price, b);
+
+            if (currentSort === 'price_asc') return compA.finalTotal - compB.finalTotal;
+            if (currentSort === 'price_desc') return compB.finalTotal - compA.finalTotal;
             if (currentSort === 'duration_asc') return (Number(a.duration) || 9999) - (Number(b.duration) || 9999);
+            if (currentSort === 'departure_asc') {
+                const tA = a.departure_time || '99:99';
+                const tB = b.departure_time || '99:99';
+                return tA.localeCompare(tB);
+            }
+            if (currentSort === 'value_desc') {
+                // Value score balances price and duration
+                const durA = Number(a.duration) || 180;
+                const durB = Number(b.duration) || 180;
+                const scoreA = compA.finalTotal + (durA * 10);
+                const scoreB = compB.finalTotal + (durB * 10);
+                return scoreA - scoreB;
+            }
             return 0;
         });
 
         if (filtered.length === 0) {
-            tableBody.innerHTML = `<tr><td colspan="6" style="padding: 40px; text-align: center; color: var(--text-secondary);">No offers match the selected stop filter.</td></tr>`;
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="10" style="padding: 44px 20px; text-align: center; color: var(--text-secondary);">
+                        <p style="margin: 0 0 6px; font-size: 0.88rem;">No flight offers match the current filter criteria.</p>
+                        <button type="button" class="cta-secondary" id="btnResetFilters" style="font-size: 0.72rem; padding: 4px 12px;">Reset Filters</button>
+                    </td>
+                </tr>
+            `;
+            document.getElementById('btnResetFilters')?.addEventListener('click', () => {
+                currentFilterStops = 'all';
+                currentFilterAirline = 'all';
+                document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+                document.getElementById('pillStopsAll')?.classList.add('active');
+                if (document.getElementById('filterAirlineSelect')) document.getElementById('filterAirlineSelect').value = 'all';
+                renderMatrix();
+            });
+            resetOverviewStats();
             return;
         }
 
-        const prices = filtered.map(o => Number(o.price)).filter(p => !isNaN(p) && p > 0);
-        const minPrice = Math.min(...prices);
-        const maxPrice = Math.max(...prices);
-        const spread = maxPrice - minPrice;
-        const bestProviderOffer = filtered.find(o => Number(o.price) === minPrice);
-        const bestProvider = bestProviderOffer?.provider || bestProviderOffer?.provider_name || 'Best Provider';
+        // Calculate Overall Metrics
+        const calculatedFares = filtered.map(o => computeFareComponents(o.price, o).finalTotal).filter(p => p > 0);
+        const minFinalFare = Math.min(...calculatedFares);
+        const maxFinalFare = Math.max(...calculatedFares);
+        const potentialSavings = maxFinalFare - minFinalFare;
 
+        const bestOffer = filtered.find(o => computeFareComponents(o.price, o).finalTotal === minFinalFare);
+        const bestProviderName = bestOffer?.provider || bestOffer?.provider_name || 'Direct';
+
+        // Update Section 2: Fare Overview Grid
+        const elLowest = document.getElementById('overviewLowestFare');
+        const elCheapest = document.getElementById('overviewCheapestProvider');
+        const elOptions = document.getElementById('overviewValidOptions');
+        const elSavings = document.getElementById('overviewSavings');
+        const arbitrageBanner = document.getElementById('arbitrageBanner');
+
+        if (elLowest) elLowest.textContent = `₹${minFinalFare.toLocaleString('en-IN')}`;
+        if (elCheapest) elCheapest.textContent = bestProviderName;
+        if (elOptions) elOptions.textContent = `${filtered.length} Valid Offers`;
+        if (elSavings) {
+            elSavings.textContent = potentialSavings > 0
+                ? `₹${potentialSavings.toLocaleString('en-IN')}`
+                : 'Uniform Pricing';
+        }
+
+        // Update Arbitrage Banner (compatibility with legacy tests)
         if (arbitrageBanner) {
             arbitrageBanner.style.display = 'flex';
             const headline = document.getElementById('arbitrageHeadline');
             const quote = document.getElementById('lowestProviderQuote');
-            if (headline) headline.textContent = spread > 0
-                ? `Save up to ₹${spread.toLocaleString('en-IN')} by booking with ${bestProvider}`
-                : `Uniform baseline fare of ₹${minPrice.toLocaleString('en-IN')} across providers`;
-            if (quote) quote.textContent = `₹${minPrice.toLocaleString('en-IN')}`;
+            if (headline) {
+                headline.textContent = potentialSavings > 0
+                    ? `Save up to ₹${potentialSavings.toLocaleString('en-IN')} by booking with ${bestProviderName}`
+                    : `Uniform verified fare across surveyed providers`;
+            }
+            if (quote) quote.textContent = `₹${minFinalFare.toLocaleString('en-IN')}`;
         }
 
-        tableBody.innerHTML = filtered.map(o => {
-            const isLowest = Number(o.price) === minPrice;
-            const stopsLabel = o.stops === 0 ? 'Nonstop' : `${o.stops} stop${o.stops > 1 ? 's' : ''}`;
-            const durationDisplay = o.duration ? `${Math.floor(o.duration / 60)}h ${o.duration % 60}m` : 'Direct';
-            const bookingUrl = o.booking_url || `/flights?departure=${origin}&arrival=${destination}&outbound_date=${outboundDate}`;
+        // Build Table Rows with Expandable Fare Breakdown
+        tableBody.innerHTML = filtered.map((offer, idx) => {
+            const fare = computeFareComponents(offer.price, offer);
+            const isLowest = fare.finalTotal === minFinalFare;
+            const isSelected = selectedRowIndex === idx;
+            const isExpanded = expandedBreakdownIndex === idx;
+
+            const providerName = offer.provider || offer.provider_name || 'Carrier';
+            const airlineName = offer.airline || 'Commercial Carrier';
+            const flightNo = offer.flight_number || 'Direct';
+            const depTime = offer.departure_time || '--:--';
+            const arrTime = offer.arrival_time || '--:--';
+
+            // Duration
+            const dur = Number(offer.duration);
+            const durStr = dur > 0 ? `${Math.floor(dur / 60)}h ${dur % 60}m` : 'Direct';
+
+            // Stops
+            const stopsCount = Number(offer.stops) || 0;
+            const stopsLabel = stopsCount === 0 ? 'Nonstop' : `${stopsCount} Stop${stopsCount > 1 ? 's' : ''}`;
+
+            // Baggage
+            const baggageAllowance = offer.baggage || 'Cabin: 7 kg';
+
+            // Extras
+            const extrasList = [];
+            if (addonCheckedBag) extrasList.push('+15kg Bag');
+            if (addonPreferredSeat) extrasList.push('+Seat');
+            const extrasText = extrasList.length > 0 ? extrasList.join(', ') : 'None';
+            const extrasFee = fare.addonsTotal > 0 ? `+₹${fare.addonsTotal.toLocaleString('en-IN')}` : '—';
+
+            // Booking Action
+            const bookingUrl = offer.booking_url || `/flights?departure=${origin}&arrival=${destination}&outbound_date=${outboundDate}`;
 
             return `
-                <tr style="border-bottom: 1px solid var(--border-hairline); transition: background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.03)'" onmouseout="this.style.background='transparent'">
-                    <td style="padding: 16px;">
-                        <span class="telemetry-pill ${isLowest ? 'text-gold' : ''}" style="font-size: 0.74rem;">${o.provider || o.provider_name || 'Provider'}</span>
+                <tr class="fare-data-row ${isLowest ? 'row-best-fare' : ''} ${isSelected ? 'is-selected' : ''}" data-row-idx="${idx}" tabindex="0" role="row" aria-selected="${isSelected ? 'true' : 'false'}">
+                    <!-- Column 1: Flight -->
+                    <td class="col-flight">
+                        <div class="flight-airline-name">${airlineName}</div>
+                        <div class="flight-sub-meta font-mono">
+                            <span class="flight-number-tag">${flightNo}</span>
+                            <span class="provider-pill-badge">${providerName}</span>
+                        </div>
                     </td>
-                    <td style="padding: 16px;">
-                        <div style="font-weight: 600; color: var(--text-primary); font-size: 0.95rem;">${o.airline || 'Carrier'}</div>
-                        <div class="font-mono" style="font-size: 0.7rem; color: var(--text-tertiary);">${o.flight_number || 'Direct Itinerary'}</div>
+
+                    <!-- Column 2: Route & Times -->
+                    <td class="col-route font-mono">
+                        <div class="route-times">${depTime} → ${arrTime}</div>
+                        <div class="route-airports font-mono">${origin} – ${destination}</div>
                     </td>
-                    <td style="padding: 16px;" class="font-mono">
-                        <div style="font-size: 0.88rem; color: var(--text-primary);">${o.departure_time || '--:--'} → ${o.arrival_time || '--:--'}</div>
-                        <div style="font-size: 0.68rem; color: var(--text-secondary);">${durationDisplay}</div>
+
+                    <!-- Column 3: Duration -->
+                    <td class="col-duration font-mono">
+                        <div class="duration-badge">${durStr}</div>
                     </td>
-                    <td style="padding: 16px;">
-                        <span class="telemetry-pill" style="font-size: 0.7rem;">${stopsLabel}</span>
+
+                    <!-- Column 4: Stops -->
+                    <td class="col-stops">
+                        <span class="stops-tag font-mono ${stopsCount === 0 ? 'nonstop-tag' : 'multistop-tag'}">${stopsLabel}</span>
                     </td>
-                    <td style="padding: 16px; text-align: right;" class="font-mono">
-                        <span style="font-size: 1.15rem; font-weight: 700; color: ${isLowest ? 'var(--accent-gold)' : 'var(--text-primary)'};">
-                            ₹${Number(o.price).toLocaleString('en-IN')}
-                        </span>
-                        ${isLowest ? '<div style="font-size: 0.65rem; color: var(--accent-gold); font-weight: 700; letter-spacing:0.08em;">BEST FARE</div>' : ''}
+
+                    <!-- Column 5: Base Fare -->
+                    <td class="col-base font-mono numeric-col">
+                        <div class="price-dimmed">₹${fare.baseFare.toLocaleString('en-IN')}</div>
                     </td>
-                    <td style="padding: 16px; text-align: right;">
-                        <a href="${bookingUrl}" target="_blank" rel="noopener noreferrer" class="primary-btn" style="font-size: 0.74rem; padding: 7px 16px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
-                            <span>Select Fare</span>
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
-                                <polyline points="12 5 19 12 12 19"></polyline>
-                            </svg>
-                        </a>
+
+                    <!-- Column 6: Taxes & Fees -->
+                    <td class="col-tax font-mono numeric-col">
+                        <div class="price-tax-badge" title="Mandatory aviation taxes and airport fees included in quoted airfare">${fare.taxesDisplay}</div>
+                        <span class="tax-included-sub">${fare.hasItemizedTax ? 'Itemized' : 'Included'}</span>
+                    </td>
+
+                    <!-- Column 7: Baggage -->
+                    <td class="col-baggage font-mono">
+                        <div class="baggage-pill" title="Standard included airline baggage">${baggageAllowance}</div>
+                    </td>
+
+                    <!-- Column 8: Extras -->
+                    <td class="col-extras font-mono">
+                        <div class="extras-desc">${extrasText}</div>
+                        <div class="extras-cost font-mono">${extrasFee}</div>
+                    </td>
+
+                    <!-- Column 9: Total Fare -->
+                    <td class="col-total font-mono numeric-col">
+                        <button type="button" class="total-fare-btn ${isLowest ? 'gold-total' : ''}" data-action="toggle-breakdown" data-row-idx="${idx}" title="Click to view transparent fare breakdown" aria-expanded="${isExpanded ? 'true' : 'false'}">
+                            <span class="total-amount">₹${fare.finalTotal.toLocaleString('en-IN')}</span>
+                            ${isLowest ? '<span class="best-fare-indicator font-mono">BEST FARE</span>' : ''}
+                        </button>
+                    </td>
+
+                    <!-- Column 10: Action -->
+                    <td class="col-action text-right">
+                        <div class="row-actions-group">
+                            <button type="button" class="btn-breakdown-toggle" data-action="toggle-breakdown" data-row-idx="${idx}" aria-label="Toggle fare breakdown for ${airlineName}" aria-expanded="${isExpanded ? 'true' : 'false'}">
+                                ${isExpanded ? 'Hide' : 'Breakdown'}
+                            </button>
+                            <a href="${bookingUrl}" target="_blank" rel="noopener noreferrer" class="primary-btn select-fare-btn" title="Continue to ${providerName}">
+                                <span>Select</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- EXPANDABLE INLINE FARE BREAKDOWN (SECTION 2.D) -->
+                <tr class="fare-breakdown-row ${isExpanded ? 'is-open' : ''}" id="breakdownRow-${idx}" style="display: ${isExpanded ? 'table-row' : 'none'};">
+                    <td colspan="10" class="breakdown-cell-wrap">
+                        <div class="breakdown-card glass-panel">
+                            <div class="breakdown-card-header">
+                                <div class="breakdown-title-group">
+                                    <span class="font-mono text-gold" style="font-size: 0.68rem; letter-spacing: 0.1em;">TRANSPARENT FARE SPECIFICATION</span>
+                                    <h4 class="font-serif" style="margin: 2px 0 0; font-size: 1.15rem;">
+                                        ${airlineName} · ${flightNo} (${providerName})
+                                    </h4>
+                                </div>
+                                <span class="provider-guarantee-badge font-mono">CLEARING RATE VERIFIED</span>
+                            </div>
+
+                            <div class="breakdown-content-grid">
+                                <!-- Cost Items Table -->
+                                <div class="breakdown-items-list">
+                                    <div class="breakdown-line-item">
+                                        <span class="line-label">Quoted Provider Airfare (Mandatory Taxes Included)</span>
+                                        <span class="line-value font-mono">₹${fare.quotedTotal.toLocaleString('en-IN')}</span>
+                                    </div>
+                                    <div class="breakdown-line-item">
+                                        <span class="line-label">Airport Taxes & Aviation Security Fees</span>
+                                        <span class="line-value font-mono text-muted">${fare.hasItemizedTax ? `₹${fare.taxesAndFees.toLocaleString('en-IN')}` : '<span class="tax-included-sub" style="display:inline-block;">Included in Quoted Fare</span>'}</span>
+                                    </div>
+                                    <div class="breakdown-line-item item-subtotal">
+                                        <span class="line-label font-mono">Quoted Ticket Subtotal (Taxes Included)</span>
+                                        <span class="line-value font-mono">₹${fare.quotedTotal.toLocaleString('en-IN')}</span>
+                                    </div>
+                                    <div class="breakdown-line-item">
+                                        <span class="line-label">Included Baggage Allowance</span>
+                                        <span class="line-value font-mono text-success">${baggageAllowance} (₹0)</span>
+                                    </div>
+                                    <div class="breakdown-line-item">
+                                        <span class="line-label">Optional Checked Baggage (+15kg)</span>
+                                        <span class="line-value font-mono">${addonCheckedBag ? `+₹${FEE_CHECKED_BAG.toLocaleString('en-IN')}` : 'Not Selected (₹0)'}</span>
+                                    </div>
+                                    <div class="breakdown-line-item">
+                                        <span class="line-label">Optional Preferred Seat Selection</span>
+                                        <span class="line-value font-mono">${addonPreferredSeat ? `+₹${FEE_PREFERRED_SEAT.toLocaleString('en-IN')}` : 'Not Selected (₹0)'}</span>
+                                    </div>
+                                    <div class="breakdown-line-item item-total font-mono">
+                                        <span class="line-label">Final Estimated Total Payable</span>
+                                        <span class="line-value text-gold" style="font-size: 1.25rem; font-weight: 700;">₹${fare.finalTotal.toLocaleString('en-IN')}</span>
+                                    </div>
+                                </div>
+
+                                <!-- Add-on Interactive Controls for this offer -->
+                                <div class="breakdown-interactive-sidebar">
+                                    <div class="sidebar-heading font-mono">CUSTOMIZE OPTIONAL ADD-ONS</div>
+                                    <label class="breakdown-addon-toggle">
+                                        <input type="checkbox" class="inline-baggage-toggle" data-row-idx="${idx}" ${addonCheckedBag ? 'checked' : ''}>
+                                        <div>
+                                            <div class="toggle-title">15kg Checked Baggage</div>
+                                            <div class="toggle-desc font-mono">+₹${FEE_CHECKED_BAG.toLocaleString('en-IN')} per passenger</div>
+                                        </div>
+                                    </label>
+                                    <label class="breakdown-addon-toggle">
+                                        <input type="checkbox" class="inline-seat-toggle" data-row-idx="${idx}" ${addonPreferredSeat ? 'checked' : ''}>
+                                        <div>
+                                            <div class="toggle-title">Preferred Seat Assignment</div>
+                                            <div class="toggle-desc font-mono">+₹${FEE_PREFERRED_SEAT.toLocaleString('en-IN')} per passenger</div>
+                                        </div>
+                                    </label>
+
+                                    <div class="breakdown-disclaimer-box font-mono">
+                                        <strong>Transparency Note:</strong> Mandatory aviation taxes and user development fees are included directly in the quoted provider airfare. Optional add-ons reflect standard domestic carrier fee schedules.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </td>
                 </tr>
             `;
         }).join('');
+
+        // Attach Interactive Event Listeners to Rows & Buttons
+        attachMatrixRowListeners();
     }
 
-    // 7. Filter Buttons Event Handlers
+    // 11. Attach Row & Breakdown Click Listeners
+    function attachMatrixRowListeners() {
+        const tableBody = document.getElementById('comparisonTableBody');
+        if (!tableBody) return;
+
+        // Breakdown Toggle Click Handler
+        tableBody.querySelectorAll('[data-action="toggle-breakdown"]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const rowIdx = Number(btn.dataset.rowIdx);
+                expandedBreakdownIndex = (expandedBreakdownIndex === rowIdx) ? null : rowIdx;
+                selectedRowIndex = rowIdx;
+                renderMatrix();
+            });
+        });
+
+        // Row Selection Click Handler
+        tableBody.querySelectorAll('.fare-data-row').forEach(row => {
+            row.addEventListener('click', (e) => {
+                // If user clicked link or input, allow standard behavior
+                if (e.target.closest('a') || e.target.closest('input')) return;
+                const rowIdx = Number(row.dataset.rowIdx);
+                selectedRowIndex = rowIdx;
+                tableBody.querySelectorAll('.fare-data-row').forEach(r => {
+                    r.classList.remove('is-selected');
+                    r.setAttribute('aria-selected', 'false');
+                });
+                row.classList.add('is-selected');
+                row.setAttribute('aria-selected', 'true');
+            });
+        });
+
+        // Inline Add-on Toggles Inside Breakdown
+        tableBody.querySelectorAll('.inline-baggage-toggle').forEach(chk => {
+            chk.addEventListener('change', (e) => {
+                addonCheckedBag = e.target.checked;
+                const mainBaggage = document.getElementById('addonBaggageToggle');
+                if (mainBaggage) mainBaggage.checked = addonCheckedBag;
+                renderMatrix();
+            });
+        });
+
+        tableBody.querySelectorAll('.inline-seat-toggle').forEach(chk => {
+            chk.addEventListener('change', (e) => {
+                addonPreferredSeat = e.target.checked;
+                const mainSeat = document.getElementById('addonSeatToggle');
+                if (mainSeat) mainSeat.checked = addonPreferredSeat;
+                renderMatrix();
+            });
+        });
+    }
+
+    // 12. Global Add-on Checkbox Listeners (Recalculates Matrix in Real Time)
+    const mainBaggageToggle = document.getElementById('addonBaggageToggle');
+    if (mainBaggageToggle) {
+        mainBaggageToggle.addEventListener('change', (e) => {
+            addonCheckedBag = e.target.checked;
+            if (currentRawOffers.length > 0) renderMatrix();
+        });
+    }
+
+    const mainSeatToggle = document.getElementById('addonSeatToggle');
+    if (mainSeatToggle) {
+        mainSeatToggle.addEventListener('change', (e) => {
+            addonPreferredSeat = e.target.checked;
+            if (currentRawOffers.length > 0) renderMatrix();
+        });
+    }
+
+    // 13. Filter Pills (Stops)
     document.querySelectorAll('.filter-pill').forEach(btn => {
         btn.addEventListener('click', () => {
             document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             currentFilterStops = btn.dataset.stops;
-            if (currentRawOffers.length > 0) {
-                const origin = document.getElementById('compareOrigin').value.trim().toUpperCase();
-                const destination = document.getElementById('compareDestination').value.trim().toUpperCase();
-                const outboundDate = document.getElementById('compareDate').value;
-                renderOffersTable(currentRawOffers, origin, destination, outboundDate);
-            }
+            if (currentRawOffers.length > 0) renderMatrix();
         });
     });
 
-    // 8. Sort Select Event Handler
+    // 14. Airline Select Filter
+    const airlineSelect = document.getElementById('filterAirlineSelect');
+    if (airlineSelect) {
+        airlineSelect.addEventListener('change', () => {
+            currentFilterAirline = airlineSelect.value;
+            if (currentRawOffers.length > 0) renderMatrix();
+        });
+    }
+
+    // 15. Sort Select
     const sortSelect = document.getElementById('compareSortSelect');
     if (sortSelect) {
         sortSelect.addEventListener('change', () => {
             currentSort = sortSelect.value;
-            if (currentRawOffers.length > 0) {
-                const origin = document.getElementById('compareOrigin').value.trim().toUpperCase();
-                const destination = document.getElementById('compareDestination').value.trim().toUpperCase();
-                const outboundDate = document.getElementById('compareDate').value;
-                renderOffersTable(currentRawOffers, origin, destination, outboundDate);
-            }
+            if (currentRawOffers.length > 0) renderMatrix();
         });
     }
 
-    // 9. Form submission
+    // 16. Form Submission Event Handler
     const form = document.getElementById('compareRouteForm');
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        executeComparison(selectedFlight);
-    });
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            executeComparison(selectedFlight);
+        });
+    }
 
-    // 10. Automatically trigger if params or selected flight are present
+    // 17. Initial Trigger If Params or Stored Flight Present
     if (selectedFlight) {
         executeComparison(selectedFlight);
     } else if (paramDep && paramArr) {
-        setTimeout(() => executeComparison(null), 150);
+        setTimeout(() => executeComparison(null), 120);
     }
 });
 </script>

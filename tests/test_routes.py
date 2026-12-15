@@ -1,7 +1,10 @@
 # pyrefly: ignore [missing-import]
+import datetime
 import pytest
 
 from app import app
+
+FUTURE_DATE = (datetime.date.today() + datetime.timedelta(days=30)).isoformat()
 
 
 @pytest.fixture
@@ -31,7 +34,7 @@ def test_search_route(client, monkeypatch):
         json={
             "departure": "DEL",
             "arrival": "BOM",
-            "outbound_date": "2026-11-15",
+            "outbound_date": FUTURE_DATE,
         },
     )
 
@@ -68,7 +71,7 @@ def test_track_route(client, monkeypatch, tmp_path):
         json={
             "departure": "DEL",
             "arrival": "BOM",
-            "outbound_date": "2026-11-15",
+            "outbound_date": FUTURE_DATE,
             "target_price": "5000",
             "email": "test@example.com",
         },

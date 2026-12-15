@@ -1,6 +1,10 @@
 import os
 import re
+import datetime
 import pytest
+
+FUTURE_D1 = (datetime.date.today() + datetime.timedelta(days=30)).isoformat()
+FUTURE_D2 = (datetime.date.today() + datetime.timedelta(days=35)).isoformat()
 from app import app
 from db import db, init_db
 import checker
@@ -241,7 +245,7 @@ def test_api_track_dispatches_confirmation_email_non_blocking(client, monkeypatc
     payload = {
         "departure": "DEL",
         "arrival": "MAA",
-        "outbound_date": "2026-12-10",
+        "outbound_date": FUTURE_D1,
         "target_price": 5000,
         "email": "notify_me@example.com"
     }
@@ -264,7 +268,7 @@ def test_api_track_dispatches_confirmation_email_non_blocking(client, monkeypatc
     payload2 = {
         "departure": "BOM",
         "arrival": "GOI",
-        "outbound_date": "2026-12-15",
+        "outbound_date": FUTURE_D2,
         "target_price": 3500,
         "email": "notify_me_resilient@example.com"
     }
@@ -311,9 +315,9 @@ def test_checker_deduplicates_service_interruption_notifications(monkeypatch):
         """
         INSERT INTO tracked_flights
         (departure, arrival, outbound_date, target_price, lowest_price, target_alert_sent, created_at, email, last_interrupted_at)
-        VALUES ('DEL', 'HYD', '2026-12-20', 4500, NULL, 0, '2026-01-01T00:00:00Z', ?, NULL)
+        VALUES ('DEL', 'HYD', ?, 4500, NULL, 0, '2026-01-01T00:00:00Z', ?, NULL)
         """,
-        (test_email,)
+        (FUTURE_D1, test_email)
     )
     conn.commit()
     flight_id = cur.lastrowid
@@ -367,9 +371,9 @@ def test_simulated_and_cached_flights_never_trigger_false_price_drop(monkeypatch
         """
         INSERT INTO tracked_flights
         (departure, arrival, outbound_date, target_price, lowest_price, target_alert_sent, created_at, email)
-        VALUES ('DEL', 'CCU', '2026-12-25', 5000, 8000, 0, '2026-01-01T00:00:00Z', ?)
+        VALUES ('DEL', 'CCU', ?, 5000, 8000, 0, '2026-01-01T00:00:00Z', ?)
         """,
-        (test_email,)
+        (FUTURE_D2, test_email)
     )
     conn.commit()
     conn.close()

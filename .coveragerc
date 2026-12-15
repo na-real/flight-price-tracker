@@ -1,0 +1,23 @@
+[run]
+source =
+    app
+    db
+    checker
+    security
+    validation
+    services
+omit =
+    tests/*
+    .venv/*
+    venv/*
+    */site-packages/*
+
+[report]
+show_missing = True
+precision = 2
+exclude_lines =
+    pragma: no cover
+    def __repr__
+    if __name__ == .__main__.:
+    raise NotImplementedError
+    pass

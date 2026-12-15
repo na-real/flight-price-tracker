@@ -1,12 +1,16 @@
-name: SkyTrack Tests
+name: SkyTrack CI & E2E Tests
 
 on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout code
@@ -21,7 +25,25 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install pytest
+          pip install -r requirements-dev.txt
+          python -m playwright install --with-deps chromium
 
-      - name: Run tests
-        run: python -m pytest
+      - name: Run unit & integration tests
+        run: python -m pytest -m "not e2e"
+
+      - name: Run Playwright E2E browser tests
+        run: python -m pytest tests/e2e/ -v
+
+      - name: Run frontend JavaScript regression suites
+        run: |
+          node tests/test_frontend_appearance.js
+          node tests/test_frontend_search_flow.js
+          node tests/test_swap_simulation.js
+
+      - name: Upload Playwright failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failure-diagnostics
+          path: artifacts_visual_inspection/failures/
+          if-no-files-found: ignore

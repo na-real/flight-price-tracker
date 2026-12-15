@@ -5,21 +5,32 @@
 {% block canonical_url %}https://skytrack-flights.onrender.com/contact{% endblock %}
 
 {% block content %}
-<section class="page-hero">
-    <div class="page-header">
+<section class="page-hero contact-page-hero">
+    <!-- Cinematic Destination Landscape Backdrop -->
+    <div class="hero-panoramic-backdrop" aria-hidden="true">
+        <div class="hero-backdrop-image" style="background-image: url('/static/images/amalfi.jpg');"></div>
+        <div class="hero-backdrop-gradient"></div>
+        <div class="hero-horizon-luminescence"></div>
+    </div>
+
+    <div class="page-header cinematic-hero-header">
         <span class="page-badge font-mono">SUPPORT & INQUIRIES</span>
-        <h1 class="page-title">Direct Inquiries & Concierge</h1>
-        <p class="page-subtitle">
-            Submit an inquiry below. Every transmission is recorded directly into our operational database for team review.
+        <h1 class="page-title hero-editorial-title">
+            <span class="serif-display">Direct Inquiries &</span>
+            <span class="serif-display font-italic accent-gold">Concierge Desk.</span>
+            <span class="sr-only">Direct Inquiries & Concierge</span>
+        </h1>
+        <p class="page-subtitle hero-supporting-statement">
+            Private concierge assistance for route intelligence, flight data inquiries, and bespoke route monitoring.
         </p>
     </div>
 
     <div class="contact-grid">
         <!-- CONCIERGE FORM -->
         <div class="contact-form-card">
-            <h3 class="font-serif" style="font-size: 1.6rem; margin-bottom: 8px;">Transmit an Inquiry</h3>
+            <h3 class="font-serif" style="font-size: 1.6rem; margin-bottom: 8px;">Send an Inquiry</h3>
             <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 28px;">
-                Inquiries are securely stored in the system database.
+                Inquiries are securely received and reviewed by our concierge team.
             </p>
 
             <form id="contactConciergeForm" autocomplete="off" onsubmit="return false;">
@@ -39,7 +50,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="contactSubject" class="form-label">SUBJECT OF TRANSMISSION</label>
+                    <label for="contactSubject" class="form-label">SUBJECT OF INQUIRY</label>
                     <select id="contactSubject" name="subject" class="form-select">
                         <option value="Flight Intelligence & Arbitrage">Flight Intelligence & Search Inquiry</option>
                         <option value="Radar Alert Support">Radar Alert & Price Tracking Support</option>
@@ -162,9 +173,13 @@ document.addEventListener('DOMContentLoaded', () => {
         submitBtn.disabled = true;
 
         try {
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
             const res = await fetch('/api/contact', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-Token': csrfToken
+                },
                 body: JSON.stringify({
                     name: name,
                     email: email,

@@ -17,7 +17,7 @@ import secrets
 import threading
 from functools import wraps
 from collections import defaultdict
-from flask import request, jsonify, make_response, current_app
+from flask import request, jsonify, make_response, current_app, render_template, session
 
 
 # ============================================================
@@ -290,3 +290,77 @@ def check_bot_honeypot(data: dict):
         val = data.get(field)
         if val and str(val).strip():
             raise ValueError("Automated submission detected.")
+
+
+# ============================================================
+# 5. CSRF PROTECTION UTILITIES
+# ============================================================
+def generate_csrf_token() -> str:
+    """Generate or retrieve a cryptographically secure CSRF token stored in session."""
+    if "csrf_token" not in session:
+        session["csrf_token"] = secrets.token_hex(32)
+    return session["csrf_token"]
+
+
+def verify_csrf_token(token: str) -> bool:
+    """Validate submitted CSRF token against active session token."""
+    if not token or not isinstance(token, str):
+        return False
+    expected = session.get("csrf_token")
+    if not expected:
+        return False
+    return hmac.compare_digest(expected, token.strip())
+
+
+def get_submitted_csrf_token() -> str:
+    """Extract CSRF token from request headers, form data, or JSON body."""
+    header_token = request.headers.get("X-CSRF-Token") or request.headers.get("X-CSRFToken")
+    if header_token and isinstance(header_token, str):
+        return header_token.strip()
+    if request.form and "csrf_token" in request.form:
+        val = request.form.get("csrf_token")
+        if val and isinstance(val, str):
+            return val.strip()
+    if request.is_json:
+        data = request.get_json(silent=True)
+        if isinstance(data, dict) and "csrf_token" in data:
+            val = data.get("csrf_token")
+            if val and isinstance(val, str):
+                return val.strip()
+    return ""
+
+
+def validate_request_csrf():
+    """
+    Validate that the incoming request contains a valid CSRF token bound to the active session.
+    Raises ValueError with descriptive message if validation fails.
+    Bypasses validation only if app.config['TESTING'] is True and not app.config['TESTING_CSRF'].
+    """
+    if current_app.config.get("TESTING") and not current_app.config.get("TESTING_CSRF"):
+        return
+
+    token = get_submitted_csrf_token()
+    if not token:
+        raise ValueError("CSRF token missing from request.")
+    if not verify_csrf_token(token):
+        raise ValueError("Invalid or expired CSRF token.")
+
+
+def require_csrf(f):
+    """Decorator to enforce CSRF token verification on state-changing endpoints."""
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if request.method in ("POST", "PUT", "PATCH", "DELETE"):
+            try:
+                validate_request_csrf()
+            except ValueError as err:
+                msg = str(err)
+                if request.is_json or request.path.startswith("/api/"):
+                    return jsonify({"error": msg}), 400
+                if request.endpoint == "login_page":
+                    return render_template("login.html", error=msg, active_page="login"), 400
+                if request.endpoint == "signup_page":
+                    return render_template("signup.html", error=msg, active_page="signup"), 400
+                return make_response(jsonify({"error": msg}), 400)
+        return f(*args, **kwargs)
+    return decorated_function

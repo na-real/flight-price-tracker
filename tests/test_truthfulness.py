@@ -1,5 +1,8 @@
 import os
+import datetime
 import pytest
+
+FUTURE_DATE = (datetime.date.today() + datetime.timedelta(days=30)).isoformat()
 from app import app
 from db import db, init_db, DATABASE_URL
 from validation import validate_airport_pair
@@ -104,7 +107,7 @@ def test_search_rejects_identical_airports(client):
     res_search = client.post("/api/search", json={
         "departure": "DEL",
         "arrival": "DEL",
-        "outbound_date": "2026-11-20"
+        "outbound_date": FUTURE_DATE
     })
     assert res_search.status_code == 400
     err_search = res_search.get_json()
@@ -114,7 +117,7 @@ def test_search_rejects_identical_airports(client):
     res_compare = client.post("/api/flight/compare", json={
         "departure": "DEL",
         "arrival": "DEL",
-        "outbound_date": "2026-11-20"
+        "outbound_date": FUTURE_DATE
     })
     assert res_compare.status_code == 400
     err_compare = res_compare.get_json()
@@ -173,9 +176,9 @@ def test_checker_no_false_alert_on_baseline(monkeypatch):
         """
         INSERT INTO tracked_flights
         (departure, arrival, outbound_date, target_price, lowest_price, target_alert_sent, created_at, email)
-        VALUES ('DEL', 'BOM', '2026-12-01', 5000, NULL, 0, '2026-01-01T00:00:00Z', ?)
+        VALUES ('DEL', 'BOM', ?, 5000, NULL, 0, '2026-01-01T00:00:00Z', ?)
         """,
-        (test_email,)
+        (FUTURE_DATE, test_email)
     )
     conn.commit()
     conn.close()
@@ -213,9 +216,9 @@ def test_checker_alerts_on_price_drop(monkeypatch):
         """
         INSERT INTO tracked_flights
         (departure, arrival, outbound_date, target_price, lowest_price, target_alert_sent, created_at, email)
-        VALUES ('DEL', 'BLR', '2026-12-05', 4000, 9500, 0, '2026-01-01T00:00:00Z', ?)
+        VALUES ('DEL', 'BLR', ?, 4000, 9500, 0, '2026-01-01T00:00:00Z', ?)
         """,
-        (test_email,)
+        (FUTURE_DATE, test_email)
     )
     conn.commit()
     conn.close()

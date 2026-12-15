@@ -931,21 +931,23 @@ def api_flight_compare():
         except ValueError as d_err:
             return jsonify({"error": str(d_err)}), 400
 
-        # Query authentic base flights to serve as reference itineraries
-        base_flights = search_flights(
-            departure=departure,
-            arrival=arrival,
-            outbound_date=outbound_date,
-            return_date=return_date
-        )
-        reference_itineraries = base_flights if base_flights else None
-
     try:
         travel_class = int(data.get("travel_class", 1))
     except (TypeError, ValueError):
         travel_class = 1
 
     try:
+        if not flight:
+            # Query authentic base flights to serve as reference itineraries
+            base_flights = search_flights(
+                departure=departure,
+                arrival=arrival,
+                outbound_date=outbound_date,
+                return_date=return_date,
+                travel_class=travel_class,
+            )
+            reference_itineraries = base_flights if base_flights else None
+
         aggregator = get_flight_aggregator()
         comparison_data = aggregator.search_and_compare(
             departure=departure,
@@ -989,6 +991,14 @@ def api_flight_compare():
             "comparison": comparison_data
         }
         return jsonify(response_payload)
+    except (ProviderQuotaExhaustedError, ProviderUnavailableError) as p_err:
+        app.logger.warning("Flight comparison provider unavailable: %s", p_err)
+        return jsonify({
+            "error": str(p_err),
+            "status": "quota_exhausted",
+            "offers": [],
+            "comparison_offers": [],
+        }), 503
     except Exception as e:
         app.logger.error("Flight comparison endpoint error: %s", e)
         return jsonify({"error": "An error occurred while comparing flights across providers."}), 500
@@ -1004,10 +1014,21 @@ def api_providers():
     try:
         raw_status = get_providers_status()
         providers_list = []
+        seen_ids = set()
         for p in raw_status:
             item = dict(p) if isinstance(p, dict) else (p.to_dict() if hasattr(p, "to_dict") else vars(p))
             item["name"] = item.get("provider_name") or item.get("provider_id", "Provider")
+            seen_ids.add(item.get("provider_id"))
             providers_list.append(item)
+        try:
+            from services.providers import get_primary_provider
+            primary = get_primary_provider()
+            if primary.provider_id not in seen_ids:
+                p_dict = primary.get_status().to_dict()
+                p_dict["name"] = p_dict.get("provider_name") or p_dict.get("provider_id", "Provider")
+                providers_list.insert(0, p_dict)
+        except Exception:
+            pass
         return jsonify({
             "providers": providers_list
         })

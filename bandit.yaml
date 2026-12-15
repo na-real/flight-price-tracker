@@ -1,0 +1,24 @@
+# Bandit Static Application Security Testing (SAST) Configuration
+# Repository: SkyTrack Flight Price Tracker
+# ================================================================
+
+exclude_dirs:
+  - "tests"
+  - ".venv"
+  - "htmlcov"
+  - "artifacts_visual_inspection"
+
+# Justified low-severity exclusions:
+# - B105: Hardcoded password string (flags empty string keys such as 'departure_token': '')
+# - B110: Try, except, pass detected (defensive cleanup blocks where errors are intentionally ignored)
+# - B311: Standard pseudo-random generators (used for backoff jitter and demo flight variation, not crypto)
+# - B404: Subprocess module import (audited and restricted to self-healing agent git/compile operations)
+# - B603: Subprocess call with argument list (shell=False strictly enforced; no arbitrary command strings)
+# - B607: Partial executable path (e.g., 'git', resolved via standard system PATH)
+skips:
+  - B105
+  - B110
+  - B311
+  - B404
+  - B603
+  - B607

@@ -2,8 +2,11 @@
 Tests for Exact Flight Comparison and Airport Swap flow contracts.
 """
 
+import datetime
 import pytest
 from app import app
+
+FUTURE_DATE = (datetime.date.today() + datetime.timedelta(days=30)).isoformat()
 
 
 @pytest.fixture
@@ -21,7 +24,7 @@ def test_search_flight_itinerary_identity_and_offers(client):
     res = client.post("/api/search", json={
         "departure": "DEL",
         "arrival": "MAA",
-        "outbound_date": "2026-11-25",
+        "outbound_date": FUTURE_DATE,
         "travel_class": 1
     })
     assert res.status_code == 200
@@ -70,7 +73,7 @@ def test_swapped_airports_search_execution(client):
     res = client.post("/api/search", json={
         "departure": "MAA",
         "arrival": "DEL",
-        "outbound_date": "2026-11-25",
+        "outbound_date": FUTURE_DATE,
         "travel_class": 1
     })
     assert res.status_code == 200
@@ -104,7 +107,7 @@ def test_dedicated_flight_compare_endpoint(client):
 
     res = client.post("/api/flight/compare", json={
         "flight": sample_flight,
-        "departure_date": "2026-11-25",
+        "departure_date": FUTURE_DATE,
         "passengers": 1
     })
     assert res.status_code == 200
@@ -139,7 +142,7 @@ def test_standalone_route_comparison_request(client):
     res = client.post("/api/flight/compare", json={
         "departure": "DEL",
         "arrival": "BOM",
-        "outbound_date": "2026-11-25"
+        "outbound_date": FUTURE_DATE
     })
     assert res.status_code == 200
     data = res.get_json()
@@ -171,7 +174,7 @@ def test_standalone_route_comparison_request(client):
     res_same = client.post("/api/flight/compare", json={
         "departure": "DEL",
         "arrival": "DEL",
-        "outbound_date": "2026-11-25"
+        "outbound_date": FUTURE_DATE
     })
     assert res_same.status_code == 400
     assert "identical" in res_same.get_json()["error"].lower()
@@ -180,6 +183,6 @@ def test_standalone_route_comparison_request(client):
     res_invalid_iata = client.post("/api/flight/compare", json={
         "departure": "INVALID",
         "arrival": "BOM",
-        "outbound_date": "2026-11-25"
+        "outbound_date": FUTURE_DATE
     })
     assert res_invalid_iata.status_code == 400

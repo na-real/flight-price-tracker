@@ -847,6 +847,7 @@ class SelfHealingAgent:
             return False, None, None
 
         # Record repair attempt in database
+        inc_check = self.get_incident_record(incident_id) or {}
         attempt_num = int(inc_check.get("attempts_count", 0)) + 1
         self._execute_sql(
             query_pg="""
@@ -1387,21 +1388,24 @@ SkyTracker Self-Healing Agent | Confidential Reliability Telemetry
         limit = max(1, min(100, limit))
         offset = max(0, offset)
 
-        conditions = []
-        params = []
-        if status:
-            conditions.append("status = %s" if DATABASE_URL else "status = ?")
-            params.append(status)
-        if category:
-            conditions.append("category = %s" if DATABASE_URL else "category = ?")
-            params.append(category)
+        if status and category:
+            q_pg = "SELECT * FROM incidents WHERE status = %s AND category = %s ORDER BY id DESC LIMIT %s OFFSET %s"
+            q_sqlite = "SELECT * FROM incidents WHERE status = ? AND category = ? ORDER BY id DESC LIMIT ? OFFSET ?"
+            exec_params = (status, category, int(limit), int(offset))
+        elif status:
+            q_pg = "SELECT * FROM incidents WHERE status = %s ORDER BY id DESC LIMIT %s OFFSET %s"
+            q_sqlite = "SELECT * FROM incidents WHERE status = ? ORDER BY id DESC LIMIT ? OFFSET ?"
+            exec_params = (status, int(limit), int(offset))
+        elif category:
+            q_pg = "SELECT * FROM incidents WHERE category = %s ORDER BY id DESC LIMIT %s OFFSET %s"
+            q_sqlite = "SELECT * FROM incidents WHERE category = ? ORDER BY id DESC LIMIT ? OFFSET ?"
+            exec_params = (category, int(limit), int(offset))
+        else:
+            q_pg = "SELECT * FROM incidents ORDER BY id DESC LIMIT %s OFFSET %s"
+            q_sqlite = "SELECT * FROM incidents ORDER BY id DESC LIMIT ? OFFSET ?"
+            exec_params = (int(limit), int(offset))
 
-        where_clause = ("WHERE " + " AND ".join(conditions)) if conditions else ""
-
-        q_pg = f"SELECT * FROM incidents {where_clause} ORDER BY id DESC LIMIT {limit} OFFSET {offset}"
-        q_sqlite = f"SELECT * FROM incidents {where_clause} ORDER BY id DESC LIMIT {limit} OFFSET {offset}"
-
-        return self._execute_sql(q_pg, q_sqlite, tuple(params))
+        return self._execute_sql(q_pg, q_sqlite, exec_params)
 
     def get_reliability_summary(self) -> Dict[str, Any]:
         """Provides high-level health and incident metrics for the operator dashboard."""

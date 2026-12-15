@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 
-{% block title %}Sign Up — Create Sovereign SkyTracker Account{% endblock %}
-{% block meta_description %}Establish your SkyTracker member account to activate personalized radar surveillance, route bookmarks, and multi-device fare synchronization.{% endblock %}
+{% block title %}Sign Up — Create SkyTracker Account{% endblock %}
+{% block meta_description %}Create your SkyTracker member account to activate personalized price alerts, route bookmarks, and multi-device sync.{% endblock %}
 {% block canonical_url %}https://skytrack-flights.onrender.com/signup{% endblock %}
 
 {% block content %}
 <section class="page-hero auth-card-wrapper">
     <div class="auth-card">
         <div style="text-align: center; margin-bottom: 20px;">
-            <span class="page-badge font-mono">MEMBERSHIP REGISTRATION</span>
-            <h1 class="auth-title">Establish Account</h1>
-            <p class="auth-subtitle">Create your personal sovereign profile for automated route alerts.</p>
+            <span class="page-badge font-mono">NEW MEMBER REGISTRATION</span>
+            <h1 class="auth-title">Create an Account<span class="sr-only"> — Establish Account</span></h1>
+            <p class="auth-subtitle">Create your personal profile for automated route alerts and price tracking.</p>
         </div>
 
         {% if error %}
@@ -26,23 +26,24 @@
         <div id="jsErrorBanner" class="auth-error-banner" style="display: none;"></div>
 
         <form method="POST" action="/signup" id="signupForm" autocomplete="on">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <div class="form-group">
                 <label for="name" class="form-label">FULL NAME</label>
-                <input type="text" id="name" name="name" class="form-input" placeholder="Lord / Lady / Dr. Surname" required minlength="2" autofocus autocomplete="name">
+                <input type="text" id="name" name="name" class="form-input" placeholder="Eleanor Vance" required minlength="2" autofocus autocomplete="name">
             </div>
 
             <div class="form-group">
                 <label for="email" class="form-label">EMAIL ADDRESS</label>
-                <input type="email" id="email" name="email" class="form-input" placeholder="sovereign@domain.com" required autocomplete="email">
+                <input type="email" id="email" name="email" class="form-input" placeholder="traveler@domain.com" required autocomplete="email">
             </div>
 
             <div class="form-group">
-                <label for="password" class="form-label">SECURITY KEYWORD (MIN. 8 CHARS)</label>
+                <label for="password" class="form-label">PASSWORD (MIN. 8 CHARS)</label>
                 <input type="password" id="password" name="password" class="form-input" placeholder="••••••••" required minlength="8" autocomplete="new-password">
             </div>
 
             <div class="form-group">
-                <label for="confirm_password" class="form-label">CONFIRM SECURITY KEYWORD</label>
+                <label for="confirm_password" class="form-label">CONFIRM PASSWORD</label>
                 <input type="password" id="confirm_password" name="confirm_password" class="form-input" placeholder="••••••••" required minlength="8" autocomplete="new-password">
             </div>
 
@@ -52,12 +53,12 @@
 
             <button type="submit" id="signupSubmitBtn" class="primary-btn" style="width: 100%;">
                 <span id="signupSpinner" class="btn-loader" style="display: none;"></span>
-                <span id="signupBtnText">Initiate Sovereign Access</span>
+                <span id="signupBtnText">Create Account</span>
             </button>
         </form>
 
         <p class="auth-footer-text">
-            Already verified? <a href="/login" class="auth-footer-link">Authenticate Session</a>
+            Already have an account? <a href="/login" class="auth-footer-link">Sign In</a>
         </p>
     </div>
 </section>

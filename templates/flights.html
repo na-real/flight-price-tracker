@@ -5,26 +5,57 @@
 {% block canonical_url %}https://skytrack-flights.onrender.com/flights{% endblock %}
 
 {% block content %}
-<section class="page-hero">
-    <div class="page-header">
-        <span class="page-badge font-mono">LIVE FLIGHT INTELLIGENCE</span>
-        <h1 class="page-title">Explore Global Horizons</h1>
-        <p class="page-subtitle">
-            Discover flight options across available providers with a clearer, more intuitive search experience.
-        </p>
+<section class="page-hero flights-page-hero">
+    <!-- Cinematic Destination Landscape Backdrop -->
+    <div class="hero-panoramic-backdrop" aria-hidden="true">
+        <div class="hero-backdrop-image" style="background-image: url('/static/images/stmoritz.jpg');"></div>
+        <div class="hero-backdrop-gradient"></div>
+        <div class="hero-horizon-luminescence"></div>
     </div>
 
-    <!-- MAIN SEARCH CONSOLE -->
-    <div class="search-console-card glass-panel" id="searchConsoleCard">
+    <div class="page-header cinematic-hero-header">
+        <span class="hero-editorial-badge font-mono">LIVE FLIGHT RADAR // EXPLORE GLOBAL HORIZONS</span>
+        <h1 class="page-title hero-editorial-title">
+            <span class="serif-display">The Art of</span>
+            <span class="serif-display font-italic accent-gold">the Arrival.</span>
+            <span class="sr-only">Explore Global Horizons</span>
+        </h1>
+        <p class="page-subtitle hero-supporting-statement">
+            Curated flight trajectories across authorized global airlines and meta-channels, engineered with architectural stillness.
+        </p>
+
+        <!-- Curated Destination Trajectory Quick-Links -->
+        <div class="hero-corridor-chips" role="navigation" aria-label="Curated Corridors">
+            <button type="button" class="corridor-chip-btn" data-dest="ITM" data-city="Kyoto" title="Kyoto Lake Sanctuary">
+                <span class="chip-iata">ITM</span>
+                <span>Kyoto Sanctuary</span>
+            </button>
+            <button type="button" class="corridor-chip-btn" data-dest="ZRH" data-city="Zurich" title="St. Moritz Alpine Pavilion">
+                <span class="chip-iata">ZRH</span>
+                <span>Alpine Solitude</span>
+            </button>
+            <button type="button" class="corridor-chip-btn" data-dest="KEF" data-city="Reykjavik" title="Basalt & Aurora Lagoon">
+                <span class="chip-iata">KEF</span>
+                <span>Basalt & Aurora</span>
+            </button>
+            <button type="button" class="corridor-chip-btn" data-dest="NAP" data-city="Naples" title="Amalfi Cobalt Terraces">
+                <span class="chip-iata">NAP</span>
+                <span>Cobalt Terraces</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN SEARCH CONSOLE — ARCHITECTURAL FLOATING GLASS -->
+    <div class="search-console-card spatial-glass-panel" id="searchConsoleCard">
         <!-- Trip Type Tabs -->
-        <div class="trip-type-selector" role="tablist" aria-label="Trip Configuration">
-            <button type="button" class="trip-tab-btn active" data-type="one-way" role="tab" aria-selected="true">
+        <div class="trip-type-selector segmented-control" role="tablist" aria-label="Trip Configuration">
+            <button type="button" class="trip-tab-btn segment-btn active" data-type="one-way" role="tab" aria-selected="true">
                 <span>One-Way</span>
             </button>
-            <button type="button" class="trip-tab-btn" data-type="round-trip" role="tab" aria-selected="false">
+            <button type="button" class="trip-tab-btn segment-btn" data-type="round-trip" role="tab" aria-selected="false">
                 <span>Round-Trip</span>
             </button>
-            <button type="button" class="trip-tab-btn" data-type="multi-city" role="tab" aria-selected="false">
+            <button type="button" class="trip-tab-btn segment-btn" data-type="multi-city" role="tab" aria-selected="false">
                 <span>Multi-City</span>
             </button>
         </div>
@@ -52,15 +83,23 @@
                         <div id="departureAutocomplete" class="autocomplete-dropdown" role="listbox" aria-label="Origin Airport Suggestions"></div>
                     </div>
 
-                    <!-- 180° Swap Button -->
-                    <button type="button" id="swapAirportsBtn" class="swap-airports-btn" aria-label="Swap origin and destination airports" title="Swap airports">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="4" y1="9" x2="20" y2="9"></line>
-                            <polyline points="16 5 20 9 16 13"></polyline>
-                            <line x1="20" y1="15" x2="4" y2="15"></line>
-                            <polyline points="8 19 4 15 8 11"></polyline>
-                        </svg>
-                    </button>
+                    <!-- 180° Swap Button with Interactive Route Trajectory Connector -->
+                    <div class="swap-action-cell">
+                        <div class="interactive-route-connector" id="interactiveRouteContainer" aria-hidden="true">
+                            <svg class="interactive-route-svg" viewBox="0 0 100 24" preserveAspectRatio="none">
+                                <path class="route-bg-line" d="M 0 12 L 100 12" />
+                                <path class="route-active-line" d="M 0 12 L 100 12" />
+                            </svg>
+                        </div>
+                        <button type="button" id="swapAirportsBtn" class="swap-airports-btn" aria-label="Swap origin and destination airports" title="Swap airports">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="4" y1="9" x2="20" y2="9"></line>
+                                <polyline points="16 5 20 9 16 13"></polyline>
+                                <line x1="20" y1="15" x2="4" y2="15"></line>
+                                <polyline points="8 19 4 15 8 11"></polyline>
+                            </svg>
+                        </button>
+                    </div>
 
                     <!-- Destination -->
                     <div class="airport-input-wrapper">
@@ -177,7 +216,7 @@
             <div class="search-action-bar">
                 <button type="submit" id="searchSubmitBtn" class="primary-btn search-submit-btn">
                     <span class="btn-loader" id="searchBtnSpinner" aria-hidden="true" style="display: none;"></span>
-                    <span id="searchBtnText">Surveil Flight Trajectories</span>
+                    <span id="searchBtnText">Search Flights</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="12 5 19 12 12 19"></polyline>
@@ -194,7 +233,7 @@
             <line x1="12" y1="8" x2="12" y2="12"></line>
             <line x1="12" y1="16" x2="12.01" y2="16"></line>
         </svg>
-        <span id="searchErrorText">Unable to retrieve flight trajectories. Please check parameters.</span>
+        <span id="searchErrorText">Unable to retrieve flight options. Please check parameters.</span>
     </div>
 
     <!-- FLIGHT INTELLIGENCE STATUS STRIP -->
@@ -208,7 +247,7 @@
         </div>
         <div class="status-strip-right">
             <div class="status-metric-group" id="statusStripPriceGroup">
-                <span class="metric-label font-mono">OBSERVED FARE</span>
+                <span class="metric-label font-mono">LOWEST FARE</span>
                 <span class="metric-value font-mono text-gold" id="statusStripPrice"></span>
             </div>
             <div class="status-metric-group" id="statusStripCacheGroup" style="display: none;">
@@ -241,7 +280,7 @@
         </div>
 
         <div class="search-meta-results">
-            <span id="resultsCountLabel" class="font-mono text-gold">0 FLIGHTS LOCATED</span>
+            <span id="resultsCountLabel" class="font-mono text-gold">0 FLIGHTS FOUND</span>
         </div>
     </div>
 
@@ -254,9 +293,9 @@
                 <ellipse cx="24" cy="24" rx="20" ry="7.5" transform="rotate(-32 24 24)" stroke="currentColor" stroke-width="1.6"/>
                 <path d="M 33 13 C 27 9, 17 11, 16 19 C 15 26, 33 24, 32 31 C 31 37, 21 39, 15 35" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
             </svg>
-            <h3 class="font-serif" style="font-size: 1.6rem; margin-bottom: 8px;">Awaiting Trajectory Query</h3>
+            <h3 class="font-serif" style="font-size: 1.6rem; margin-bottom: 8px;">Search for Available Flights</h3>
             <p style="color: var(--text-secondary); max-width: 500px; margin: 0 auto; font-size: 0.92rem;">
-                Select origin, destination, and departure dates above to surveil real-time airline fares and carrier availability.
+                Select origin, destination, and departure dates above to view real-time airline fares and carrier availability.
             </p>
         </div>
 
@@ -277,7 +316,7 @@
         </div>
         <form id="trackRouteForm" class="track-form" onsubmit="return false;">
             <div class="modal-route-preview font-mono" id="modalRouteSummary">
-                Route Surveillance
+                Route Tracking
             </div>
             <div class="form-group">
                 <label for="trackTargetPrice" class="form-label">TARGET PRICE (INR)</label>
@@ -285,7 +324,7 @@
             </div>
             <div class="form-group">
                 <label for="trackEmail" class="form-label">NOTIFICATION EMAIL</label>
-                <input type="email" id="trackEmail" class="form-input" placeholder="sovereign@domain.com" required value="{{ logged_in_user or '' }}">
+                <input type="email" id="trackEmail" class="form-input" placeholder="traveler@domain.com" required value="{{ logged_in_user or '' }}">
             </div>
             <div id="trackModalError" class="auth-error-banner" style="display: none;"></div>
             <div id="trackModalSuccess" class="contact-success-card" style="display: none;"></div>
@@ -343,6 +382,21 @@ document.addEventListener('DOMContentLoaded', () => {
             if (roundTripBtn) roundTripBtn.click();
         }
     }
+
+    // Corridor exploration chips handler
+    document.querySelectorAll('.corridor-chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const destIata = btn.dataset.dest;
+            const destCity = btn.dataset.city;
+            const arrInput = document.getElementById('arrival');
+            if (arrInput) {
+                arrInput.value = `${destCity} (${destIata})`;
+                arrInput.dataset.iata = destIata;
+                arrInput.classList.remove('is-invalid');
+                arrInput.focus();
+            }
+        });
+    });
 
     // Auto-trigger search if both origin and destination provided
     if (dep && arr) {

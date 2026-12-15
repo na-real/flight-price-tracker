@@ -97,6 +97,53 @@ class SerpApiFlightsProvider(BaseFlightProvider):
             self.last_message = "SERPAPI_KEY not configured"
             return []
 
+        # Reuse SerpAPI-sourced reference itineraries when already fetched in the same request
+        # to avoid burning a duplicate upstream SerpAPI credit for identical route comparison.
+        if reference_itineraries:
+            serp_refs = [
+                r for r in reference_itineraries
+                if isinstance(r, dict)
+                and r.get("price") is not None
+                and str(r.get("source", "")).startswith("SerpAPI")
+                and not r.get("is_simulated")
+            ]
+            if serp_refs:
+                reused_offers: List[FlightOffer] = []
+                for item in serp_refs:
+                    segs = item.get("segments") or []
+                    flight_no = item.get("flight_number") or (segs[0].get("flight_number", "") if segs else "")
+                    is_cached_item = bool(item.get("is_cached") or item.get("data_status") == "cached")
+                    is_live_item = bool(item.get("is_live", not is_cached_item)) and not is_cached_item
+                    reused_offers.append(FlightOffer(
+                        offer_id="",
+                        provider_id=self.provider_id,
+                        provider_name=self.provider_name,
+                        provider_type=self.provider_type,
+                        airline=item.get("airline", "Unknown Airline"),
+                        flight_number=flight_no,
+                        departure_airport=str(item.get("departure_airport") or departure).upper(),
+                        arrival_airport=str(item.get("arrival_airport") or arrival).upper(),
+                        departure_time=item.get("departure_time", ""),
+                        arrival_time=item.get("arrival_time", ""),
+                        duration=int(item.get("duration") or 0),
+                        stops=int(item.get("stops") or 0),
+                        price=int(item["price"]),
+                        currency=item.get("currency", "INR"),
+                        baggage="Cabin: 7 kg included",
+                        booking_url=self._build_deep_link(departure, arrival, outbound_date),
+                        trip_type="round_trip" if return_date else "one_way",
+                        segments=segs,
+                        layovers=item.get("layovers") or [],
+                        is_live=is_live_item,
+                        is_estimated=False,
+                        data_status="cached" if is_cached_item else "live",
+                        source=item.get("source", "SerpAPI"),
+                    ))
+                self.last_status = "active"
+                self.last_message = f"Reused {len(reused_offers)} SerpAPI offers from search results"
+                self.last_offer_count = len(reused_offers)
+                return reused_offers
+
         if self.is_quota_exhausted():
             self.last_status = "rate_limited"
             self.last_message = "SerpAPI quota exhausted. Upstream search suppressed."

@@ -1,5 +1,10 @@
 # pyrefly: ignore [missing-import]
+import datetime
 import pytest
+
+FUTURE_D1 = (datetime.date.today() + datetime.timedelta(days=30)).isoformat()
+FUTURE_D2 = (datetime.date.today() + datetime.timedelta(days=33)).isoformat()
+FUTURE_D3 = (datetime.date.today() + datetime.timedelta(days=35)).isoformat()
 
 from validation import (
     get_missing_fields,
@@ -56,14 +61,14 @@ def test_clean_iata():
 
 
 def test_validate_date_sequence():
-    outbound, ret = validate_date_sequence("2026-11-15", "2026-11-20")
-    assert str(outbound) == "2026-11-15"
-    assert str(ret) == "2026-11-20"
+    outbound, ret = validate_date_sequence(FUTURE_D1, FUTURE_D3)
+    assert str(outbound) == FUTURE_D1
+    assert str(ret) == FUTURE_D3
 
 
 def test_validate_date_sequence_rejects_inverted():
     with pytest.raises(ValueError, match="Return date cannot be before departure"):
-        validate_date_sequence("2026-11-20", "2026-11-15")
+        validate_date_sequence(FUTURE_D3, FUTURE_D1)
 
 
 def test_validate_passenger_counts():
@@ -78,8 +83,8 @@ def test_validate_passenger_counts_infants_exceed_adults():
 
 def test_validate_multi_city_legs():
     legs = [
-        {"departure": "DEL", "arrival": "BOM", "outbound_date": "2026-11-15"},
-        {"departure": "BOM", "arrival": "BLR", "outbound_date": "2026-11-18"},
+        {"departure": "DEL", "arrival": "BOM", "outbound_date": FUTURE_D1},
+        {"departure": "BOM", "arrival": "BLR", "outbound_date": FUTURE_D2},
     ]
     cleaned = validate_multi_city_legs(legs)
     assert len(cleaned) == 2
@@ -89,8 +94,8 @@ def test_validate_multi_city_legs():
 
 def test_validate_multi_city_legs_rejects_dates_out_of_order():
     legs = [
-        {"departure": "DEL", "arrival": "BOM", "outbound_date": "2026-11-20"},
-        {"departure": "BOM", "arrival": "BLR", "outbound_date": "2026-11-15"},
+        {"departure": "DEL", "arrival": "BOM", "outbound_date": FUTURE_D3},
+        {"departure": "BOM", "arrival": "BLR", "outbound_date": FUTURE_D1},
     ]
     with pytest.raises(ValueError, match="cannot be before"):
         validate_multi_city_legs(legs)

@@ -5,21 +5,32 @@
 {% block canonical_url %}https://skytrack-flights.onrender.com/tracking{% endblock %}
 
 {% block content %}
-<section class="page-hero">
-    <div class="page-header">
-        <span class="page-badge font-mono">AUTONOMOUS RADAR SURVEILLANCE</span>
-        <h1 class="page-title">Radar Price Tracking</h1>
-        <p class="page-subtitle">
-            Configure automated background radar alerts. Our system continuously verifies airline fares against your target threshold, transmitting instant notifications upon favorable rate movements.
+<section class="page-hero tracking-page-hero">
+    <!-- Cinematic Destination Landscape Backdrop -->
+    <div class="hero-panoramic-backdrop" aria-hidden="true">
+        <div class="hero-backdrop-image" style="background-image: url('/static/images/reykjavik.jpg');"></div>
+        <div class="hero-backdrop-gradient"></div>
+        <div class="hero-horizon-luminescence"></div>
+    </div>
+
+    <div class="page-header cinematic-hero-header">
+        <span class="page-badge font-mono">AUTOMATED PRICE TRACKING</span>
+        <h1 class="page-title hero-editorial-title">
+            <span class="serif-display">Radar Price</span>
+            <span class="serif-display font-italic accent-gold">Tracking.</span>
+            <span class="sr-only">Radar Price Tracking</span>
+        </h1>
+        <p class="page-subtitle hero-supporting-statement">
+            Continuous background checks verifying airline fares against your target threshold, transmitting instant notifications upon favorable rate drops.
         </p>
     </div>
 
     <!-- RADAR TELEMETRY METRICS ROW -->
     <div class="dashboard-stats-row" style="margin-bottom: 36px;">
         <div class="dash-stat-card">
-            <span class="dash-stat-label">MONITORED TRAJECTORIES</span>
+            <span class="dash-stat-label">TRACKED FLIGHTS</span>
             <span class="dash-stat-value" id="trackedCountMetric">—</span>
-            <span class="font-mono" style="font-size: 0.7rem; color: var(--text-tertiary);">Active in radar database</span>
+            <span class="font-mono" style="font-size: 0.7rem; color: var(--text-tertiary);">Active in tracking database</span>
         </div>
         <div class="dash-stat-card">
             <span class="dash-stat-label">TARGETS SATISFIED</span>
@@ -27,7 +38,7 @@
             <span class="font-mono text-gold" style="font-size: 0.7rem;">Optimal purchase windows</span>
         </div>
         <div class="dash-stat-card">
-            <span class="dash-stat-label">RADAR ENGINE STATUS</span>
+            <span class="dash-stat-label">PRICE ENGINE STATUS</span>
             <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
                 <span class="status-dot status-active" id="radarStatusDot"></span>
                 <span class="dash-stat-value" id="radarStatusText" style="font-size: 1.4rem;">Active</span>
@@ -38,13 +49,13 @@
 
     <!-- TWO-COLUMN WORKFLOW: ARM NEW ROUTE & ACTIVE RADAR TRAJECTORIES -->
     <div class="dashboard-grid">
-        <!-- Col 1: Arm New Surveillance Form -->
+        <!-- Col 1: Set Up New Price Alert Form -->
         <div class="contact-form-card" style="height: fit-content;">
             <div style="margin-bottom: 24px;">
-                <span class="page-badge font-mono">NEW RADAR TARGET</span>
-                <h3 class="font-serif" style="font-size: 1.5rem; margin-top: 6px;">Arm Route Radar</h3>
+                <span class="page-badge font-mono">NEW PRICE ALERT</span>
+                <h3 class="font-serif" style="font-size: 1.5rem; margin-top: 6px;">Set Up Price Alert</h3>
                 <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px;">
-                    Enter route details to monitor airline pricing autonomously.
+                    Enter route details to monitor airline pricing and receive drop alerts.
                 </p>
             </div>
 
@@ -70,8 +81,8 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="trackNotificationEmail" class="form-label">DISPATCH EMAIL</label>
-                    <input type="email" id="trackNotificationEmail" class="form-input" placeholder="sovereign@domain.com" required value="{{ logged_in_user or '' }}">
+                    <label for="trackNotificationEmail" class="form-label">NOTIFICATION EMAIL</label>
+                    <input type="email" id="trackNotificationEmail" class="form-input" placeholder="traveler@domain.com" required value="{{ logged_in_user or '' }}">
                 </div>
 
                 <div id="armRadarError" class="auth-error-banner" style="display: none;"></div>
@@ -79,7 +90,7 @@
 
                 <button type="submit" id="armRadarBtn" class="primary-btn" style="width: 100%; margin-top: 10px;">
                     <span id="armRadarSpinner" class="btn-loader" style="display: none;"></span>
-                    <span id="armRadarText">Initiate Radar Surveillance</span>
+                    <span id="armRadarText">Start Price Tracking</span>
                 </button>
             </form>
         </div>
@@ -89,9 +100,9 @@
             <div class="glass-panel" style="padding: 32px; border-radius: var(--radius-xl);">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;">
                     <div>
-                        <h3 class="font-serif" style="font-size: 1.5rem;">Active Surveillance Registry</h3>
+                        <h3 class="font-serif" style="font-size: 1.5rem;">Active Tracked Routes</h3>
                         <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 2px;">
-                            Trajectories undergoing background price verification.
+                            Flight routes undergoing regular price checks.
                         </p>
                     </div>
                     <button type="button" id="refreshTrackedBtn" class="cta-secondary" style="padding: 6px 14px; font-size: 0.74rem;">
@@ -99,7 +110,7 @@
                             <polyline points="23 4 23 10 17 10"></polyline>
                             <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
                         </svg>
-                        <span>Sync Telemetry</span>
+                        <span>Refresh Prices</span>
                     </button>
                 </div>
 
@@ -107,7 +118,7 @@
                 <div id="trackedFlightsList" style="display: flex; flex-direction: column; gap: 16px;">
                     <div style="padding: 40px; text-align: center; color: var(--text-secondary);">
                         <span class="btn-loader" style="display: inline-block; margin-bottom: 12px;"></span>
-                        <p class="font-mono" style="font-size: 0.82rem;">Synchronizing radar telemetry...</p>
+                        <p class="font-mono" style="font-size: 0.82rem;">Checking latest prices...</p>
                     </div>
                 </div>
             </div>
@@ -178,9 +189,13 @@ document.addEventListener('DOMContentLoaded', () => {
         btnText.textContent = 'Engaging Radar...';
 
         try {
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
             const res = await fetch('/api/track', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-Token': csrfToken
+                },
                 body: JSON.stringify({
                     departure: origin,
                     arrival: destination,

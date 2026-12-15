@@ -1387,7 +1387,7 @@ def _normalize_itinerary(itinerary):
         duration = sum(segment.get("duration", 0) or 0 for segment in segments)
     flight_number = first_segment.get("flight_number", "")
     itin_raw = f"{first_segment.get('departure_airport')}_{last_segment.get('arrival_airport')}_{airline_name}_{flight_number}_{first_segment.get('departure_time')}_{last_segment.get('arrival_time')}_{stops}"
-    itinerary_id = hashlib.md5(itin_raw.encode("utf-8")).hexdigest()[:12]
+    itinerary_id = hashlib.md5(itin_raw.encode("utf-8"), usedforsecurity=False).hexdigest()[:12]
     return {
         "airline": airline_name,
         "flight_number": flight_number,
@@ -1597,7 +1597,7 @@ def _offer_to_flight_dict(offer, dep: str, arr: str, out_date: str, ret_date: Op
         itinerary_id = str(offer.offer_id).strip()
     else:
         itin_raw = f"{dep}_{arr}_{offer.airline}_{f_num}_{offer.departure_time}_{offer.arrival_time}_{offer.stops}"
-        itinerary_id = hashlib.md5(itin_raw.encode("utf-8")).hexdigest()[:12]
+        itinerary_id = hashlib.md5(itin_raw.encode("utf-8"), usedforsecurity=False).hexdigest()[:12]
 
     segments = offer.segments if offer.segments else [{
         "departure_airport": dep,
@@ -1695,7 +1695,7 @@ def _get_demo_flights(dep: str, arr: str, ret_date: Optional[str] = None, provid
     demo_list = []
     for item in sample_airlines:
         itin_raw = f"{dep}_{arr}_{item['name']}_{item['flight_no']}_{item['dep']}_{item['arr']}_{item['stops']}"
-        itinerary_id = hashlib.md5(itin_raw.encode("utf-8")).hexdigest()[:12]
+        itinerary_id = hashlib.md5(itin_raw.encode("utf-8"), usedforsecurity=False).hexdigest()[:12]
         out_leg = {
             "airline": item["name"],
             "flight_number": item["flight_no"],
@@ -1727,7 +1727,7 @@ def _get_demo_flights(dep: str, arr: str, ret_date: Optional[str] = None, provid
             demo_list.append(out_leg)
         else:
             ret_itin_raw = f"{arr}_{dep}_{item['name']}_{item['flight_no']}R_15:30_17:45_{item['stops']}"
-            ret_itinerary_id = hashlib.md5(ret_itin_raw.encode("utf-8")).hexdigest()[:12]
+            ret_itinerary_id = hashlib.md5(ret_itin_raw.encode("utf-8"), usedforsecurity=False).hexdigest()[:12]
             ret_leg = {
                 **out_leg,
                 "flight_number": item["flight_no"] + "R",
@@ -1741,7 +1741,7 @@ def _get_demo_flights(dep: str, arr: str, ret_date: Optional[str] = None, provid
                     "duration": item["duration"], "airline_logo": ""
                 }],
             }
-            roundtrip_id = hashlib.md5(f"{itinerary_id}_{ret_itinerary_id}".encode("utf-8")).hexdigest()[:12]
+            roundtrip_id = hashlib.md5(f"{itinerary_id}_{ret_itinerary_id}".encode("utf-8"), usedforsecurity=False).hexdigest()[:12]
             demo_list.append({
                 **out_leg,
                 "itinerary_id": roundtrip_id,
@@ -2274,35 +2274,36 @@ def _search_serpapi_flights(
         guardian.set_cached(route_cache_key, PROVIDER_SERPAPI, "search_flights", sorted_results, ttl_seconds=ttl, is_live=True)
         return sorted_results
 
-    # Round trip: initial response contains outbound options.
+    # Round trip: optional standalone one-way reference fares (off by default to conserve quota).
     reference_outbound_price = None
     reference_return_price = None
     reference_separate_total = None
 
-    try:
-        reference_outbound_price = _get_cheapest_one_way_price(
-            dep, arr, out_date, t_class, caller_type=caller_type
-        )
-    except Exception as e:
-        print("Outbound reference fare error:", e)
+    if os.getenv("ENABLE_ROUNDTRIP_REFERENCE_FARES", "").lower() in ("true", "1", "yes"):
+        try:
+            reference_outbound_price = _get_cheapest_one_way_price(
+                dep, arr, out_date, t_class, caller_type=caller_type
+            )
+        except Exception as e:
+            print("Outbound reference fare error:", e)
 
-    try:
-        reference_return_price = _get_cheapest_one_way_price(
-            arr, dep, ret_date, t_class, caller_type=caller_type
-        )
-    except Exception as e:
-        print("Return reference fare error:", e)
+        try:
+            reference_return_price = _get_cheapest_one_way_price(
+                arr, dep, ret_date, t_class, caller_type=caller_type
+            )
+        except Exception as e:
+            print("Return reference fare error:", e)
 
-    if (
-        reference_outbound_price is not None
-        and reference_return_price is not None
-    ):
-        reference_separate_total = (
-            reference_outbound_price
-            + reference_return_price
-        )
+        if (
+            reference_outbound_price is not None
+            and reference_return_price is not None
+        ):
+            reference_separate_total = (
+                reference_outbound_price
+                + reference_return_price
+            )
 
-    outbound_limit = max(1, int(os.getenv("ROUND_TRIP_OUTBOUND_LIMIT", "5")))
+    outbound_limit = max(1, int(os.getenv("ROUND_TRIP_OUTBOUND_LIMIT", "2")))
     return_limit = max(1, int(os.getenv("ROUND_TRIP_RETURN_LIMIT", "5")))
 
     results = []
@@ -2331,7 +2332,7 @@ def _search_serpapi_flights(
             if not return_leg:
                 continue
             total_price = return_raw.get("price", outbound["price"])
-            roundtrip_id = hashlib.md5(f"{outbound.get('itinerary_id')}_{return_leg.get('itinerary_id')}".encode("utf-8")).hexdigest()[:12]
+            roundtrip_id = hashlib.md5(f"{outbound.get('itinerary_id')}_{return_leg.get('itinerary_id')}".encode("utf-8"), usedforsecurity=False).hexdigest()[:12]
             results.append({
                 "trip_type": "round_trip",
                 "airline": outbound["airline"],
@@ -2371,6 +2372,55 @@ def _search_serpapi_flights(
     return sorted_results
 
 
+def _dispatch_provider_search(
+    provider_id: str,
+    dep: str,
+    arr: str,
+    out_date: str,
+    ret_date: Optional[str],
+    t_class: int,
+    caller_type: str,
+    force_refresh: bool,
+):
+    route_cache_key = guardian.build_cache_key(
+        provider_id,
+        "search_flights",
+        {"dep": dep, "arr": arr, "outbound": out_date, "return": ret_date, "class": t_class}
+    )
+    if provider_id == "amadeus":
+        return _search_amadeus_flights(
+            dep=dep,
+            arr=arr,
+            out_date=out_date,
+            ret_date=ret_date,
+            t_class=t_class,
+            caller_type=caller_type,
+            route_cache_key=route_cache_key,
+            force_refresh=force_refresh
+        )
+    elif provider_id == "flightapi":
+        return _search_flightapi_flights(
+            dep=dep,
+            arr=arr,
+            out_date=out_date,
+            ret_date=ret_date,
+            t_class=t_class,
+            caller_type=caller_type,
+            route_cache_key=route_cache_key,
+            force_refresh=force_refresh
+        )
+    return _search_serpapi_flights(
+        dep=dep,
+        arr=arr,
+        out_date=out_date,
+        ret_date=ret_date,
+        t_class=t_class,
+        caller_type=caller_type,
+        route_cache_key=route_cache_key,
+        force_refresh=force_refresh
+    )
+
+
 def search_flights(
     departure,
     arrival,
@@ -2386,48 +2436,35 @@ def search_flights(
     ret_date = str(return_date).strip() if return_date else None
     t_class = int(travel_class or 1)
 
-    from services.providers import get_primary_provider
+    from services.providers import get_primary_provider, PROVIDER_REGISTRY
     primary_provider = get_primary_provider()
 
-    route_cache_key = guardian.build_cache_key(
-        primary_provider.provider_id,
-        "search_flights",
-        {"dep": dep, "arr": arr, "outbound": out_date, "return": ret_date, "class": t_class}
-    )
-
-    if primary_provider.provider_id == "amadeus":
-        return _search_amadeus_flights(
+    try:
+        return _dispatch_provider_search(
+            provider_id=primary_provider.provider_id,
             dep=dep,
             arr=arr,
             out_date=out_date,
             ret_date=ret_date,
             t_class=t_class,
             caller_type=caller_type,
-            route_cache_key=route_cache_key,
-            force_refresh=force_refresh
+            force_refresh=force_refresh,
         )
-    elif primary_provider.provider_id == "flightapi":
-        return _search_flightapi_flights(
-            dep=dep,
-            arr=arr,
-            out_date=out_date,
-            ret_date=ret_date,
-            t_class=t_class,
-            caller_type=caller_type,
-            route_cache_key=route_cache_key,
-            force_refresh=force_refresh
-        )
-
-    return _search_serpapi_flights(
-        dep=dep,
-        arr=arr,
-        out_date=out_date,
-        ret_date=ret_date,
-        t_class=t_class,
-        caller_type=caller_type,
-        route_cache_key=route_cache_key,
-        force_refresh=force_refresh
-    )
+    except (ProviderUnavailableError, ProviderQuotaExhaustedError):
+        # Opt-in explicit fallback only; never silently switch providers unless FALLBACK_FLIGHT_PROVIDER is set.
+        fallback_name = (os.getenv("FALLBACK_FLIGHT_PROVIDER") or "").lower().strip()
+        if fallback_name and fallback_name != primary_provider.provider_id and fallback_name in PROVIDER_REGISTRY:
+            return _dispatch_provider_search(
+                provider_id=fallback_name,
+                dep=dep,
+                arr=arr,
+                out_date=out_date,
+                ret_date=ret_date,
+                t_class=t_class,
+                caller_type=caller_type,
+                force_refresh=force_refresh,
+            )
+        raise
 
 
 # =========================================================
@@ -2494,6 +2531,108 @@ def search_multi_city_flights(
                 )
         elif num_legs > 5:
             raise ValueError("Multi-city itineraries support a maximum of 5 flight legs.")
+
+    if primary_provider.provider_id == "serpapi" and os.getenv("SERPAPI_KEY"):
+        if len(legs) > 5:
+            raise ValueError("Multi-city itineraries support a maximum of 5 flight legs.")
+        leg_results: List[List[Dict[str, Any]]] = []
+        for leg in legs:
+            dep = str(leg["departure"]).strip().upper()
+            arr = str(leg["arrival"]).strip().upper()
+            out_date = str(leg["outbound_date"]).strip()
+            r_key = guardian.build_cache_key(
+                PROVIDER_SERPAPI,
+                "search_flights",
+                {"dep": dep, "arr": arr, "outbound": out_date, "return": None, "class": int(travel_class or 1)}
+            )
+            flights_for_leg = _search_serpapi_flights(
+                dep=dep,
+                arr=arr,
+                out_date=out_date,
+                ret_date=None,
+                t_class=int(travel_class or 1),
+                caller_type=CALLER_USER_SEARCH,
+                route_cache_key=r_key,
+                force_refresh=False,
+            )
+            if not flights_for_leg:
+                return []
+            leg_results.append(flights_for_leg[:3])
+
+        # Combine top live options per leg into multi-city itineraries
+        from itertools import product
+        passenger_count = max(1, (adults or 1) + (children or 0))
+        combined_live: List[Dict[str, Any]] = []
+        for combo in list(product(*leg_results))[:10]:
+            all_segments = []
+            leg_details = []
+            total_price = 0
+            total_duration = 0
+            total_stops = 0
+            flight_numbers = []
+            any_cached = False
+
+            for leg_idx, f in enumerate(combo):
+                leg_price = int(f.get("price") or 0) * passenger_count
+                total_price += leg_price
+                total_duration += int(f.get("duration") or 0)
+                total_stops += int(f.get("stops") or 0)
+                if f.get("is_cached"):
+                    any_cached = True
+                f_num = f.get("flight_number") or (f.get("segments") or [{}])[0].get("flight_number", "")
+                if f_num:
+                    flight_numbers.append(f_num)
+                segs = f.get("segments") or []
+                all_segments.extend(segs)
+                leg_details.append({
+                    "leg_index": leg_idx + 1,
+                    "departure_airport": f.get("departure_airport", legs[leg_idx]["departure"].upper()),
+                    "arrival_airport": f.get("arrival_airport", legs[leg_idx]["arrival"].upper()),
+                    "departure_date": legs[leg_idx]["outbound_date"],
+                    "airline": f.get("airline", "Airline"),
+                    "flight_number": f_num,
+                    "departure_time": f.get("departure_time", ""),
+                    "arrival_time": f.get("arrival_time", ""),
+                    "duration": int(f.get("duration") or 0),
+                    "stops": int(f.get("stops") or 0),
+                    "price": leg_price,
+                    "segments": segs,
+                })
+
+            first_leg = leg_details[0]
+            last_leg = leg_details[-1]
+            combo_fnum = " / ".join(flight_numbers) if flight_numbers else "MULTI"
+            raw_id = f"mc_live_{'_'.join(l['departure_airport'] + '_' + l['arrival_airport'] + '_' + l['departure_date'] + '_' + l['departure_time'] for l in leg_details)}_{combo_fnum}"
+            itinerary_id = hashlib.md5(raw_id.encode("utf-8"), usedforsecurity=False).hexdigest()[:12]
+            combined_live.append({
+                "trip_type": "multi_city",
+                "airline": first_leg["airline"],
+                "flight_number": combo_fnum,
+                "itinerary_id": itinerary_id,
+                "price": total_price,
+                "currency": "INR",
+                "duration": total_duration,
+                "stops": total_stops,
+                "departure_time": first_leg["departure_time"],
+                "arrival_time": last_leg["arrival_time"],
+                "departure_airport": first_leg["departure_airport"],
+                "arrival_airport": last_leg["arrival_airport"],
+                "segments": all_segments,
+                "layovers": [],
+                "legs": leg_details,
+                "adults": adults or 1,
+                "children": children or 0,
+                "infants": infants or 0,
+                "passengers": passenger_count,
+                "travel_class": travel_class,
+                "is_simulated": False,
+                "is_live": not any_cached,
+                "is_cached": any_cached,
+                "data_status": "cached" if any_cached else "live",
+                "source": "SerpAPI (Cached)" if any_cached else "SerpAPI",
+            })
+
+        return sorted(combined_live, key=lambda item: item["price"])
 
     # Demo / Intelligence generation templates
     template_carriers = [
@@ -2571,7 +2710,7 @@ def search_multi_city_flights(
         combo_flight_number = " / ".join(flight_numbers)
 
         raw_itin_id = f"mc_{'_'.join(l['departure_airport'] + '_' + l['arrival_airport'] + '_' + l['departure_date'] for l in leg_details)}_{carrier['airline']}_{combo_flight_number}"
-        itinerary_id = hashlib.md5(raw_itin_id.encode("utf-8")).hexdigest()[:12]
+        itinerary_id = hashlib.md5(raw_itin_id.encode("utf-8"), usedforsecurity=False).hexdigest()[:12]
 
         combined_itineraries.append({
             "trip_type": "multi_city",
