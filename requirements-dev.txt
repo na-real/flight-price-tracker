@@ -8,5 +8,5 @@ axe-playwright-python>=0.1.8
 
 # DevSecOps & Static Application Security Testing (SAST)
 bandit>=1.8.0
-pip-audit>=2.8.0
+pip-audit>=2.10.1
 
