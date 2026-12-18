@@ -184,7 +184,7 @@ jobs:
           "
 
       - name: Run OWASP ZAP Baseline Scan (Localhost Only)
-        uses: zaproxy/action-baseline@v0.14.0
+        uses: zaproxy/action-baseline@v0.15.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           target: "http://127.0.0.1:5000"
