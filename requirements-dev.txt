@@ -4,7 +4,7 @@ pytest-cov>=6.0.0
 coverage>=7.6.0
 playwright>=1.49.0
 pytest-playwright>=0.6.0
-axe-playwright-python>=0.1.8
+axe-playwright-python>=0.1.10
 
 # DevSecOps & Static Application Security Testing (SAST)
 bandit>=1.8.0
