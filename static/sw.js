@@ -9,7 +9,7 @@
  * - NEVER cache /api/* requests, authentication routes, or private session telemetry.
  */
 
-const CACHE_NAME = 'skytracker-shell-v4';
+const CACHE_NAME = 'skytracker-shell-v5';
 
 const STATIC_ASSETS = [
     '/',

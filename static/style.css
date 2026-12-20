@@ -10981,44 +10981,70 @@ body.light-theme .multi-city-leg-row {
     line-height: 1.08;
 }
 
-/* 5. Classy 3D Spatial Entrance & Perspective Depth */
-@keyframes luxury3DEnter {
-    from {
-        opacity: 0;
-        transform: perspective(1100px) translate3d(0, 16px, -24px) rotateX(2deg);
-    }
-    to {
-        opacity: 1;
-        transform: perspective(1100px) translate3d(0, 0, 0) rotateX(0deg);
-    }
+/* ============================================================================
+   CLEAN MINIMAL EDITORIAL UI (LOVABLE-INSPIRED, LIGHT-FIRST, ZERO BLOAT)
+   ============================================================================ */
+html, body {
+    cursor: auto !important;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .search-container,
-    .flight-card,
-    .compare-card,
-    .tracking-card,
-    .about-card,
-    .contact-card,
-    .appearance-card,
-    .feature-card {
-        animation: luxury3DEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-        transform-style: preserve-3d;
-        will-change: transform;
-    }
+[data-theme="light"] {
+    --bg-void: #fafaf9;
+    --bg-base: #fafaf9;
+    --bg-surface: #ffffff;
+    --bg-surface-elevated: #ffffff;
+    --bg-card: #ffffff;
+    --bg-glass: rgba(255, 255, 255, 0.92);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-tertiary: #94a3b8;
+    --border-hairline: rgba(15, 23, 42, 0.06);
+    --border-subtle: rgba(15, 23, 42, 0.1);
+}
 
-    .flight-card:hover,
-    .compare-card:hover,
-    .tracking-card:hover,
-    .feature-card:hover,
-    .about-card:hover,
-    .contact-card:hover,
-    .appearance-card:hover {
-        transform: perspective(1100px) translate3d(0, -4px, 10px) rotateX(1deg);
-        box-shadow: 0 26px 56px -18px rgba(0, 0, 0, 0.65),
-                    0 0 0 1px var(--accent-gold-border),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
+[data-theme="dark"] {
+    --bg-void: #0b0f17;
+    --bg-base: #0b0f17;
+    --bg-surface: #111827;
+    --bg-surface-elevated: #161f30;
+    --bg-card: #111827;
+    --bg-glass: rgba(17, 24, 39, 0.9);
+}
+
+.navbar {
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.08) !important;
+}
+
+.search-container,
+.flight-card,
+.compare-card,
+.tracking-card,
+.about-card,
+.contact-card,
+.appearance-card,
+.stat-card,
+.feature-card,
+.editorial-panel {
+    animation: none !important;
+    transform-style: flat !important;
+    will-change: auto !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px -12px rgba(15, 23, 42, 0.08) !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease !important;
+}
+
+.flight-card:hover,
+.compare-card:hover,
+.tracking-card:hover,
+.feature-card:hover,
+.about-card:hover,
+.contact-card:hover,
+.appearance-card:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 16px 32px -14px rgba(15, 23, 42, 0.12) !important;
 }
 
 

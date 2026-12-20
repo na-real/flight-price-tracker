@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
@@ -97,29 +97,15 @@
         })();
     </script>
 
-    <!-- External 3D & Chart Engines -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Chart Engine -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     {% block extra_head %}{% endblock %}
 </head>
 
 <body class="luxury-experience">
 
-    <!-- Fluid Ethereal Magnetic Cursor -->
-    <div id="luxuryCursor" class="luxury-cursor"></div>
-    <div id="luxuryCursorFollower" class="luxury-cursor-follower"></div>
-
-    <!-- Ethereal Spatial Ambient Canvas & Atmosphere -->
-    <div class="spatial-bg-atmosphere" aria-hidden="true">
-        <canvas id="heroScene3D" class="hero-scene-3d"></canvas>
-        <canvas id="dynamicBackdropCanvas" class="dynamic-backdrop-canvas"></canvas>
-        <div class="cosmic-vignette"></div>
-        <div class="aurora-glow glow-1"></div>
-        <div class="aurora-glow glow-2"></div>
-        <div class="fine-grid-overlay"></div>
-    </div>
-
     <!-- Master Web Experience Wrapper -->
+    <canvas id="dynamicBackdropCanvas" class="dynamic-backdrop-canvas" aria-hidden="true" style="display:none;"></canvas>
     <div class="app-surreal">
 
         <!-- =====================================================
