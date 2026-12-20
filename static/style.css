@@ -10839,3 +10839,146 @@ body.light-theme .multi-city-leg-row {
     }
 }
 
+/* ============================================================================
+   UI REBUILD LAYER — SURREAL QUIET LUXURY POLISH (ALL 7 PAGES)
+   ============================================================================ */
+
+/* 1. Navbar: Prevent wrapping, balance pill spacing & hairline depth */
+.navbar {
+    gap: 14px;
+    padding: 10px 20px;
+}
+
+.nav-links {
+    gap: 4px;
+    flex-wrap: nowrap;
+}
+
+.nav-link {
+    white-space: nowrap;
+    padding: 7px 11px;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+}
+
+.nav-actions {
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.nav-cta-minimal {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 8px 16px;
+    letter-spacing: 0.08em;
+}
+
+@media (max-width: 1180px) {
+    .nav-link {
+        padding: 6px 8px;
+        font-size: 0.68rem;
+        letter-spacing: 0.06em;
+    }
+    .brand-sub {
+        display: none;
+    }
+}
+
+/* 2. Unified Editorial Surface & Card Craft */
+.search-container,
+.flight-card,
+.compare-card,
+.tracking-card,
+.about-card,
+.contact-card,
+.appearance-card,
+.stat-card,
+.feature-card,
+.editorial-panel {
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.28s ease,
+                box-shadow 0.32s ease;
+}
+
+[data-theme="light"] .search-container,
+[data-theme="light"] .flight-card,
+[data-theme="light"] .compare-card,
+[data-theme="light"] .tracking-card,
+[data-theme="light"] .about-card,
+[data-theme="light"] .contact-card,
+[data-theme="light"] .appearance-card,
+[data-theme="light"] .stat-card,
+[data-theme="light"] .feature-card,
+[data-theme="light"] .editorial-panel {
+    border-color: rgba(18, 22, 32, 0.1);
+    box-shadow: 0 14px 36px -14px rgba(18, 22, 32, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.flight-card:hover,
+.compare-card:hover,
+.tracking-card:hover,
+.feature-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-gold-border);
+}
+
+/* 3. Form Controls & Primary CTAs */
+.form-group input,
+.form-group select,
+.form-group textarea,
+.search-input {
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.search-input:focus {
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 3px var(--accent-gold-dim);
+    outline: none;
+}
+
+.btn-primary,
+.search-btn,
+.cta-btn {
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.24s ease,
+                background-color 0.24s ease;
+}
+
+.btn-primary:hover,
+.search-btn:hover,
+.cta-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 26px -8px var(--accent-gold-glow);
+}
+
+/* 4. Page Header & Section Rhythm */
+.page-header,
+.flights-hero,
+.compare-hero,
+.tracking-hero,
+.about-hero,
+.contact-hero,
+.appearance-hero {
+    padding-top: clamp(96px, 11vw, 128px);
+    padding-bottom: clamp(28px, 4vw, 44px);
+}
+
+.page-header h1,
+.flights-hero h1,
+.compare-hero h1,
+.tracking-hero h1,
+.about-hero h1,
+.contact-hero h1,
+.appearance-hero h1 {
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+}
+
+
