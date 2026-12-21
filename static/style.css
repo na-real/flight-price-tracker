@@ -10990,51 +10990,55 @@ html, body {
 }
 
 [data-theme="light"] {
-    --font-serif: 'Cormorant Garamond', Georgia, serif;
-    --font-roman: 'Cormorant Garamond', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --bg-void: #FFFFFF;
-    --bg-base: #FFFFFF;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-roman: 'Instrument Serif', Georgia, serif;
+    --font-display: 'Syne', 'DM Sans', sans-serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --bg-void: #F6F8FC;
+    --bg-base: #F6F8FC;
     --bg-surface: #FFFFFF;
-    --bg-surface-elevated: #F4F7FB;
+    --bg-surface-elevated: #EDF1F8;
     --bg-card: #FFFFFF;
     --bg-glass: rgba(255, 255, 255, 0.92);
-    --text-primary: #0B192C;
-    --text-secondary: #526477;
-    --text-tertiary: #8494A6;
+    --text-primary: #0A1120;
+    --text-secondary: #475569;
+    --text-tertiary: #64748B;
     --text-inverse: #FFFFFF;
-    --accent-gold: #1E5AA8;
-    --accent-gold-hover: #154482;
-    --accent-gold-dim: rgba(30, 90, 168, 0.10);
-    --accent-gold-border: rgba(30, 90, 168, 0.28);
-    --accent-gold-glow: rgba(30, 90, 168, 0.16);
-    --border-hairline: #E4ECF5;
-    --border-subtle: #D4E0EE;
-    --av-ice: #F4F7FB;
-    --av-navy: #0B192C;
-    --av-navy-hover: #162C4A;
+    --accent-gold: #2563EB;
+    --accent-gold-hover: #1D4ED8;
+    --accent-gold-dim: rgba(37, 99, 235, 0.10);
+    --accent-gold-border: rgba(37, 99, 235, 0.28);
+    --accent-gold-glow: rgba(56, 189, 248, 0.22);
+    --border-hairline: #E2E8F0;
+    --border-subtle: #CBD5E1;
+    --av-ice: #EDF1F8;
+    --av-navy: #0A1120;
+    --av-navy-hover: #1E293B;
 }
 
 [data-theme="dark"] {
-    --font-serif: 'Cormorant Garamond', Georgia, serif;
-    --font-roman: 'Cormorant Garamond', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --bg-void: #070E18;
-    --bg-base: #070E18;
-    --bg-surface: #0D1726;
-    --bg-surface-elevated: #132136;
-    --bg-card: #0D1726;
-    --bg-glass: rgba(13, 23, 38, 0.90);
-    --text-primary: #F1F5F9;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-roman: 'Instrument Serif', Georgia, serif;
+    --font-display: 'Syne', 'DM Sans', sans-serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --bg-void: #04070F;
+    --bg-base: #04070F;
+    --bg-surface: #0B1220;
+    --bg-surface-elevated: #111A2E;
+    --bg-card: #0B1220;
+    --bg-glass: rgba(11, 18, 32, 0.90);
+    --text-primary: #F8FAFC;
     --text-secondary: #94A3B8;
     --text-tertiary: #64748B;
-    --accent-gold: #60A5FA;
-    --accent-gold-hover: #93C5FD;
+    --accent-gold: #38BDF8;
+    --accent-gold-hover: #7DD3FC;
     --border-hairline: rgba(148, 163, 184, 0.16);
-    --border-subtle: rgba(148, 163, 184, 0.24);
-    --av-ice: #0D1726;
-    --av-navy: #F1F5F9;
-    --av-navy-hover: #FFFFFF;
+    --border-subtle: rgba(148, 163, 184, 0.26);
+    --av-ice: #111A2E;
+    --av-navy: #38BDF8;
+    --av-navy-hover: #7DD3FC;
 }
 
 body.aerovella-experience {
@@ -11044,15 +11048,20 @@ body.aerovella-experience {
     overflow-x: hidden;
 }
 
-/* Scroll Reveal Motion */
+.font-mono {
+    font-family: var(--font-mono) !important;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 3D Spatial Scroll Reveal */
 [data-reveal] {
     opacity: 0;
-    transform: translate3d(0, 22px, 0);
-    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: perspective(1000px) rotateX(4deg) translate3d(0, 26px, 0);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 [data-reveal].is-revealed {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: perspective(1000px) rotateX(0deg) translate3d(0, 0, 0);
 }
 @media (prefers-reduced-motion: reduce) {
     [data-reveal] {
@@ -11153,20 +11162,20 @@ body.aerovella-experience {
 }
 
 .av-heading {
-    font-family: var(--font-sans);
+    font-family: var(--font-display);
     font-size: clamp(2rem, 3.6vw, 2.85rem);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.03em;
-    line-height: 1.12;
+    line-height: 1.08;
     color: var(--text-primary);
     margin: 0 0 16px;
 }
 .av-section-title-sm {
-    font-family: var(--font-sans);
-    font-size: clamp(1.5rem, 2.4vw, 2rem);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+    font-weight: 700;
     letter-spacing: -0.025em;
-    line-height: 1.18;
+    line-height: 1.15;
     color: var(--text-primary);
     margin: 0 0 8px;
 }
@@ -11252,7 +11261,16 @@ body.aerovella-experience {
 .av-hero-sky-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(19, 68, 134, 0.78) 0%, rgba(34, 98, 174, 0.42) 55%, rgba(11, 25, 44, 0.28) 100%);
+    background: linear-gradient(180deg, rgba(10, 17, 32, 0.82) 0%, rgba(23, 52, 108, 0.56) 55%, rgba(10, 17, 32, 0.36) 100%);
+}
+.av-3d-globe-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0.92;
 }
 .av-hero-flight-arc {
     position: absolute;
@@ -11274,13 +11292,14 @@ body.aerovella-experience {
     margin: 0 auto;
 }
 .av-hero-title {
-    font-family: var(--font-sans);
-    font-size: clamp(2.6rem, 5.4vw, 4.25rem);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 5.4vw, 4.35rem);
+    font-weight: 700;
     letter-spacing: -0.035em;
-    line-height: 1.06;
+    line-height: 1.04;
     color: #FFFFFF;
     margin: 0 0 18px;
+    text-shadow: 0 12px 32px rgba(4, 7, 15, 0.35);
 }
 .av-hero-subtitle {
     font-size: clamp(1rem, 1.4vw, 1.14rem);
@@ -11299,11 +11318,11 @@ body.aerovella-experience {
     position: relative;
     z-index: 2;
     width: 100%;
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-serif);
     font-weight: 400;
-    font-size: clamp(4.2rem, 15.2vw, 13.5rem);
-    line-height: 0.82;
-    letter-spacing: -0.02em;
+    font-size: clamp(4.2rem, 15.5vw, 13.8rem);
+    line-height: 0.80;
+    letter-spacing: 0.01em;
     color: rgba(255, 255, 255, 0.88);
     text-align: center;
     user-select: none;
@@ -11814,15 +11833,57 @@ body.aerovella-experience {
 .av-footer-wordmark {
     position: relative;
     z-index: 2;
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-serif);
     font-weight: 400;
     font-size: clamp(4rem, 15vw, 13rem);
-    line-height: 0.82;
+    line-height: 0.80;
+    letter-spacing: 0.01em;
     color: rgba(255, 255, 255, 0.84);
     text-align: center;
     user-select: none;
     pointer-events: none;
     padding-bottom: 12px;
+}
+
+/* 3D Sculpted Card Elevation & Specular Sheen */
+.av-3d-surface {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease !important;
+    will-change: transform;
+}
+.av-3d-surface::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.14), transparent 60%);
+    z-index: 1;
+}
+.av-3d-surface:hover::after {
+    opacity: 1;
+}
+.av-search-card,
+.av-route-card,
+.av-impact-card,
+.av-track-card,
+.av-trends-panel {
+    box-shadow:
+        0 2px 4px rgba(10, 17, 32, 0.03),
+        0 20px 48px -14px rgba(10, 17, 32, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+[data-theme="dark"] .av-search-card,
+[data-theme="dark"] .av-route-card,
+[data-theme="dark"] .av-impact-card,
+[data-theme="dark"] .av-track-card,
+[data-theme="dark"] .av-trends-panel {
+    box-shadow:
+        0 20px 48px -14px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(148, 163, 184, 0.14) !important;
 }
 
 /* Responsive Breakpoints */
@@ -11887,8 +11948,8 @@ body.aerovella-experience {
 .page-hero .hero-backdrop-gradient {
     background: linear-gradient(
         180deg,
-        rgba(19, 68, 134, 0.82) 0%,
-        rgba(30, 90, 168, 0.56) 58%,
+        rgba(10, 17, 32, 0.86) 0%,
+        rgba(23, 52, 108, 0.62) 58%,
         var(--bg-base) 100%
     ) !important;
 }
@@ -11919,15 +11980,15 @@ body.aerovella-experience {
 .page-hero .cinematic-hero-header .page-title,
 .page-hero .cinematic-hero-header .hero-editorial-title {
     color: #FFFFFF !important;
-    font-family: var(--font-sans) !important;
-    font-weight: 600 !important;
+    font-family: var(--font-display) !important;
+    font-weight: 700 !important;
     letter-spacing: -0.03em !important;
 }
 
 .page-hero .cinematic-hero-header .hero-editorial-title .font-italic,
 .page-hero .cinematic-hero-header .hero-editorial-title .serif-display.font-italic {
-    font-family: 'Cormorant Garamond', Georgia, serif !important;
-    font-weight: 500 !important;
+    font-family: var(--font-serif) !important;
+    font-weight: 400 !important;
     color: #FFFFFF !important;
 }
 
