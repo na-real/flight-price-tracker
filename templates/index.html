@@ -812,6 +812,86 @@
                     <p class="av-body-copy">Select any curated corridor below to load its airport codes directly into the live fare search.</p>
                 </div>
 
+                <!-- 3D INTERACTIVE PERSPECTIVE CARD SHOWCASE -->
+                <div class="av-3d-showcase-wrap" data-reveal>
+                    <div class="av-3d-showcase-stage" id="av3DShowcaseDeck" role="region" aria-label="Interactive 3D Flight Route Showcase">
+                        <article class="av-deck-card av-3d-surface is-active" data-offset="0" data-index="0">
+                            <img src="/static/images/kyoto.jpg" alt="Kyoto, Japan" loading="lazy">
+                            <div class="av-deck-veil"></div>
+                            <div class="av-deck-content">
+                                <div class="av-deck-top">
+                                    <span class="av-deck-tag font-mono">01 // CULTURE &amp; DESIGN</span>
+                                    <span class="av-deck-code font-mono">DEL &rarr; ITM</span>
+                                </div>
+                                <div class="av-deck-bottom">
+                                    <h3 class="av-deck-title">Kyoto Sanctuary</h3>
+                                    <p class="av-deck-desc">Cedar temples, tranquil moss gardens, and direct rail links from Kansai.</p>
+                                    <button type="button" class="av-deck-cta" onclick="event.stopPropagation(); window.prefillSkyRoute('DEL','ITM')">Load Route in Search &rarr;</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="av-deck-card av-3d-surface" data-offset="1" data-index="1">
+                            <img src="/static/images/reykjavik.jpg" alt="Reykjavik, Iceland" loading="lazy">
+                            <div class="av-deck-veil"></div>
+                            <div class="av-deck-content">
+                                <div class="av-deck-top">
+                                    <span class="av-deck-tag font-mono">02 // NORDIC HORIZON</span>
+                                    <span class="av-deck-code font-mono">DEL &rarr; KEF</span>
+                                </div>
+                                <div class="av-deck-bottom">
+                                    <h3 class="av-deck-title">Reykjavík, Iceland</h3>
+                                    <p class="av-deck-desc">Basalt coastlines, geothermal lagoons, and crisp North Atlantic skies.</p>
+                                    <button type="button" class="av-deck-cta" onclick="event.stopPropagation(); window.prefillSkyRoute('DEL','KEF')">Load Route in Search &rarr;</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="av-deck-card av-3d-surface" data-offset="2" data-index="2">
+                            <img src="/static/images/stmoritz.jpg" alt="Swiss Alps" loading="lazy">
+                            <div class="av-deck-veil"></div>
+                            <div class="av-deck-content">
+                                <div class="av-deck-top">
+                                    <span class="av-deck-tag font-mono">03 // ALPINE SANCTUARY</span>
+                                    <span class="av-deck-code font-mono">DEL &rarr; ZRH</span>
+                                </div>
+                                <div class="av-deck-bottom">
+                                    <h3 class="av-deck-title">Engadin &amp; Zurich</h3>
+                                    <p class="av-deck-desc">Glacial alpine lakes, quiet chalets, and seamless European connections.</p>
+                                    <button type="button" class="av-deck-cta" onclick="event.stopPropagation(); window.prefillSkyRoute('DEL','ZRH')">Load Route in Search &rarr;</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="av-deck-card av-3d-surface" data-offset="-1" data-index="3">
+                            <img src="/static/images/amalfi.jpg" alt="Amalfi Coast, Italy" loading="lazy">
+                            <div class="av-deck-veil"></div>
+                            <div class="av-deck-content">
+                                <div class="av-deck-top">
+                                    <span class="av-deck-tag font-mono">04 // MEDITERRANEAN</span>
+                                    <span class="av-deck-code font-mono">DEL &rarr; NAP</span>
+                                </div>
+                                <div class="av-deck-bottom">
+                                    <h3 class="av-deck-title">Amalfi Coast, Italy</h3>
+                                    <p class="av-deck-desc">Cliffside lemon terraces and golden Tyrrhenian sunsets via Naples.</p>
+                                    <button type="button" class="av-deck-cta" onclick="event.stopPropagation(); window.prefillSkyRoute('DEL','NAP')">Load Route in Search &rarr;</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="av-deck-controls">
+                        <button type="button" class="av-deck-arrow" id="avDeckPrev" aria-label="Previous route">&larr;</button>
+                        <div class="av-deck-dots" role="tablist" aria-label="Route slides">
+                            <button type="button" class="av-deck-dot is-active" data-deck-dot="0" role="tab" aria-selected="true" aria-label="Kyoto"></button>
+                            <button type="button" class="av-deck-dot" data-deck-dot="1" role="tab" aria-selected="false" aria-label="Reykjavik"></button>
+                            <button type="button" class="av-deck-dot" data-deck-dot="2" role="tab" aria-selected="false" aria-label="Zurich"></button>
+                            <button type="button" class="av-deck-dot" data-deck-dot="3" role="tab" aria-selected="false" aria-label="Amalfi"></button>
+                        </div>
+                        <button type="button" class="av-deck-arrow" id="avDeckNext" aria-label="Next route">&rarr;</button>
+                    </div>
+                </div>
+
                 <div class="av-routes-grid-2x2">
                     <article class="av-route-card" data-reveal>
                         <div class="av-route-thumb">

@@ -10995,26 +10995,26 @@ html, body {
     --font-display: 'Syne', 'DM Sans', sans-serif;
     --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
-    --bg-void: #F6F8FC;
-    --bg-base: #F6F8FC;
+    --bg-void: #F9F7F2;
+    --bg-base: #F9F7F2;
     --bg-surface: #FFFFFF;
-    --bg-surface-elevated: #EDF1F8;
+    --bg-surface-elevated: #F1ECE1;
     --bg-card: #FFFFFF;
     --bg-glass: rgba(255, 255, 255, 0.92);
-    --text-primary: #0A1120;
-    --text-secondary: #475569;
-    --text-tertiary: #64748B;
-    --text-inverse: #FFFFFF;
-    --accent-gold: #2563EB;
-    --accent-gold-hover: #1D4ED8;
-    --accent-gold-dim: rgba(37, 99, 235, 0.10);
-    --accent-gold-border: rgba(37, 99, 235, 0.28);
-    --accent-gold-glow: rgba(56, 189, 248, 0.22);
-    --border-hairline: #E2E8F0;
-    --border-subtle: #CBD5E1;
-    --av-ice: #EDF1F8;
-    --av-navy: #0A1120;
-    --av-navy-hover: #1E293B;
+    --text-primary: #141210;
+    --text-secondary: #5C554B;
+    --text-tertiary: #8A8175;
+    --text-inverse: #F9F7F2;
+    --accent-gold: #9A7421;
+    --accent-gold-hover: #7D5D18;
+    --accent-gold-dim: rgba(154, 116, 33, 0.12);
+    --accent-gold-border: rgba(154, 116, 33, 0.34);
+    --accent-gold-glow: rgba(212, 175, 55, 0.24);
+    --border-hairline: #E8E1D3;
+    --border-subtle: #D8CEBC;
+    --av-ice: #F1ECE1;
+    --av-navy: #141210;
+    --av-navy-hover: #2C2620;
 }
 
 [data-theme="dark"] {
@@ -11023,22 +11023,22 @@ html, body {
     --font-display: 'Syne', 'DM Sans', sans-serif;
     --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
-    --bg-void: #04070F;
-    --bg-base: #04070F;
-    --bg-surface: #0B1220;
-    --bg-surface-elevated: #111A2E;
-    --bg-card: #0B1220;
-    --bg-glass: rgba(11, 18, 32, 0.90);
-    --text-primary: #F8FAFC;
-    --text-secondary: #94A3B8;
-    --text-tertiary: #64748B;
-    --accent-gold: #38BDF8;
-    --accent-gold-hover: #7DD3FC;
-    --border-hairline: rgba(148, 163, 184, 0.16);
-    --border-subtle: rgba(148, 163, 184, 0.26);
-    --av-ice: #111A2E;
-    --av-navy: #38BDF8;
-    --av-navy-hover: #7DD3FC;
+    --bg-void: #07080B;
+    --bg-base: #07080B;
+    --bg-surface: #0E1117;
+    --bg-surface-elevated: #161A22;
+    --bg-card: #0E1117;
+    --bg-glass: rgba(14, 17, 23, 0.92);
+    --text-primary: #F5F1E8;
+    --text-secondary: #B4AB99;
+    --text-tertiary: #7D7465;
+    --accent-gold: #D4AF37;
+    --accent-gold-hover: #E5C76B;
+    --border-hairline: rgba(212, 175, 55, 0.18);
+    --border-subtle: rgba(212, 175, 55, 0.30);
+    --av-ice: #12151C;
+    --av-navy: #D4AF37;
+    --av-navy-hover: #E5C76B;
 }
 
 body.aerovella-experience {
@@ -11261,7 +11261,7 @@ body.aerovella-experience {
 .av-hero-sky-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(10, 17, 32, 0.82) 0%, rgba(23, 52, 108, 0.56) 55%, rgba(10, 17, 32, 0.36) 100%);
+    background: linear-gradient(180deg, rgba(11, 10, 8, 0.84) 0%, rgba(28, 22, 14, 0.62) 55%, rgba(7, 8, 11, 0.72) 100%);
 }
 .av-3d-globe-canvas {
     position: absolute;
@@ -11751,8 +11751,8 @@ body.aerovella-experience {
 .av-footer {
     position: relative;
     overflow: hidden;
-    background: #1B559C;
-    color: #FFFFFF;
+    background: #0B0A08;
+    color: #F5F1E8;
     padding-top: 56px;
 }
 .av-footer-bg {
@@ -11769,7 +11769,7 @@ body.aerovella-experience {
 .av-footer-veil {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(19, 68, 134, 0.88) 0%, rgba(30, 90, 168, 0.65) 60%, rgba(11, 25, 44, 0.42) 100%);
+    background: linear-gradient(180deg, rgba(11, 10, 8, 0.90) 0%, rgba(28, 22, 14, 0.72) 60%, rgba(7, 8, 11, 0.62) 100%);
 }
 .av-footer-inner {
     position: relative;
@@ -11860,11 +11860,190 @@ body.aerovella-experience {
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.25s ease;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.14), transparent 60%);
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 175, 55, 0.18), transparent 60%);
     z-index: 1;
 }
 .av-3d-surface:hover::after {
     opacity: 1;
+}
+
+/* 3D INTERACTIVE PERSPECTIVE ROUTE CARD SHOWCASE */
+.av-3d-showcase-wrap {
+    margin: 0 auto 56px;
+    max-width: 1080px;
+}
+.av-3d-showcase-stage {
+    position: relative;
+    height: 410px;
+    perspective: 1400px;
+    transform-style: preserve-3d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.av-deck-card {
+    position: absolute;
+    width: min(500px, 86vw);
+    height: 360px;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    box-shadow: 0 30px 70px -20px rgba(7, 8, 11, 0.55);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease;
+    will-change: transform, opacity;
+}
+.av-deck-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+.av-deck-card.is-active:hover img {
+    transform: scale(1.06);
+}
+.av-deck-veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(7, 8, 11, 0.22) 0%, rgba(7, 8, 11, 0.45) 45%, rgba(7, 8, 11, 0.88) 100%);
+}
+.av-deck-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #F5F1E8;
+}
+.av-deck-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+}
+.av-deck-tag {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(7, 8, 11, 0.6);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    backdrop-filter: blur(8px);
+}
+.av-deck-code {
+    color: #E5C76B;
+    font-weight: 700;
+}
+.av-deck-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: #FFFFFF;
+}
+.av-deck-desc {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: rgba(245, 241, 232, 0.84);
+    margin: 0 0 16px;
+    max-width: 380px;
+}
+.av-deck-cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 175, 55, 0.6);
+    background: #D4AF37;
+    color: #07080B;
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.av-deck-cta:hover {
+    background: #E5C76B;
+    transform: translateY(-2px);
+}
+
+/* 3D Deck Positions */
+.av-deck-card[data-offset="0"] {
+    z-index: 4;
+    opacity: 1;
+    filter: none;
+    transform: translate3d(0, 0, 80px) rotateY(0deg) scale(1);
+}
+.av-deck-card[data-offset="1"] {
+    z-index: 3;
+    opacity: 0.72;
+    filter: brightness(0.72);
+    transform: translate3d(54%, 12px, -90px) rotateY(-22deg) scale(0.84);
+}
+.av-deck-card[data-offset="-1"] {
+    z-index: 3;
+    opacity: 0.72;
+    filter: brightness(0.72);
+    transform: translate3d(-54%, 12px, -90px) rotateY(22deg) scale(0.84);
+}
+.av-deck-card[data-offset="2"] {
+    z-index: 1;
+    opacity: 0.28;
+    filter: brightness(0.5);
+    transform: translate3d(0, 26px, -220px) rotateY(0deg) scale(0.72);
+}
+
+.av-deck-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 20px;
+}
+.av-deck-arrow {
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.av-deck-arrow:hover {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+    transform: translateY(-2px);
+}
+.av-deck-dots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.av-deck-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    border: none;
+    background: var(--border-subtle);
+    cursor: pointer;
+    transition: width 0.25s ease, background-color 0.25s ease;
+}
+.av-deck-dot.is-active {
+    width: 26px;
+    background: var(--accent-gold);
+}
+
+@media (max-width: 768px) {
+    .av-3d-showcase-stage { height: 340px; }
+    .av-deck-card { height: 310px; }
+    .av-deck-card[data-offset="1"] { transform: translate3d(24%, 14px, -110px) rotateY(-18deg) scale(0.8); }
+    .av-deck-card[data-offset="-1"] { transform: translate3d(-24%, 14px, -110px) rotateY(18deg) scale(0.8); }
 }
 .av-search-card,
 .av-route-card,
@@ -11948,8 +12127,8 @@ body.aerovella-experience {
 .page-hero .hero-backdrop-gradient {
     background: linear-gradient(
         180deg,
-        rgba(10, 17, 32, 0.86) 0%,
-        rgba(23, 52, 108, 0.62) 58%,
+        rgba(7, 8, 11, 0.90) 0%,
+        rgba(28, 22, 14, 0.68) 58%,
         var(--bg-base) 100%
     ) !important;
 }
