@@ -12280,6 +12280,195 @@ body.aerovella-experience {
     }
 }
 
+/* ============================================================================
+   INTERACTIVE MOTION CHROME, MAGNETIC RIPPLES, FAQ & CMD+K PALETTE
+   ============================================================================ */
+#avScrollProgress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2.5px;
+    z-index: 1200;
+    transform-origin: 0% 50%;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, #9A7421, #D4AF37, #E5C76B);
+    pointer-events: none;
+    will-change: transform;
+}
+
+.av-nav-wrapper {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+.av-nav-wrapper.is-hidden {
+    transform: translateY(-130%);
+    opacity: 0;
+}
+.av-nav-wrapper.is-scrolled .av-navbar {
+    box-shadow: 0 18px 44px -10px rgba(7, 8, 11, 0.22) !important;
+}
+
+/* Magnetic & Tactile Ripple */
+.av-btn-dark,
+.av-btn-white,
+.av-deck-cta,
+.av-nav-pill {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+.av-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.32);
+    transform: scale(0);
+    animation: avRippleAnim 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    pointer-events: none;
+}
+@keyframes avRippleAnim {
+    to {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
+/* Smooth FAQ Reveal */
+.av-faq-item[open] p {
+    animation: avFaqOpen 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes avFaqOpen {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Quick Command Palette Trigger */
+.av-cmd-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: var(--av-ice);
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.av-cmd-trigger:hover {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+    transform: translateY(-1px);
+}
+@media (max-width: 768px) {
+    .av-cmd-trigger { display: none; }
+}
+
+/* Quick Command Palette Modal */
+.av-cmd-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 14vh 16px 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+.av-cmd-modal.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+.av-cmd-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(7, 8, 11, 0.56);
+    backdrop-filter: blur(8px);
+}
+.av-cmd-dialog {
+    position: relative;
+    z-index: 2;
+    width: min(560px, 100%);
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+    transform: translateY(-10px) scale(0.98);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.av-cmd-modal.is-open .av-cmd-dialog {
+    transform: translateY(0) scale(1);
+}
+.av-cmd-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-hairline);
+}
+.av-cmd-input-wrap input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: var(--font-sans);
+    font-size: 0.98rem;
+    color: var(--text-primary);
+}
+.av-cmd-kbd {
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-tertiary);
+}
+.av-cmd-list {
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.av-cmd-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 11px 14px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+.av-cmd-item:hover,
+.av-cmd-item.is-selected {
+    background: var(--av-ice);
+    color: var(--accent-gold);
+}
+.av-cmd-group {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-tertiary);
+}
+.av-cmd-empty {
+    padding: 24px;
+    text-align: center;
+    color: var(--text-tertiary);
+    font-size: 0.9rem;
+}
+
+
 
 
 

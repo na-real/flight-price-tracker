@@ -285,7 +285,266 @@
         if (prevBtn) prevBtn.addEventListener('click', function () { go(-1); });
         if (nextBtn) nextBtn.addEventListener('click', function () { go(1); });
 
+        // Swipe / Drag support for tactile deck interaction
+        var startX = 0, isDragging = false;
+        deck.addEventListener('pointerdown', function (e) {
+            if (e.target.closest('button')) return;
+            startX = e.clientX;
+            isDragging = true;
+        });
+        window.addEventListener('pointerup', function (e) {
+            if (!isDragging) return;
+            isDragging = false;
+            var dx = e.clientX - startX;
+            if (Math.abs(dx) > 48) go(dx < 0 ? 1 : -1);
+        });
+
+        // Keyboard Arrow navigation when focused
+        deck.setAttribute('tabindex', '0');
+        deck.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') go(1);
+            else if (e.key === 'ArrowLeft') go(-1);
+        });
+
+        // Subtle autoplay that pauses on hover or reduced motion
+        var autoplay = null;
+        function startAuto() {
+            if (prefersReduced || autoplay) return;
+            autoplay = window.setInterval(function () { go(1); }, 5200);
+        }
+        function stopAuto() {
+            if (autoplay) { window.clearInterval(autoplay); autoplay = null; }
+        }
+        deck.addEventListener('mouseenter', stopAuto);
+        deck.addEventListener('mouseleave', startAuto);
+        startAuto();
+
         render();
+    }
+
+    /* -------------------------------------------------------------------------
+       5. SCROLL PROGRESS RAIL & SMART HIDE/REVEAL NAVBAR
+       ------------------------------------------------------------------------- */
+    function initScrollChrome() {
+        var rail = document.createElement('div');
+        rail.id = 'avScrollProgress';
+        rail.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(rail);
+
+        var nav = document.querySelector('.av-nav-wrapper');
+        var lastY = window.scrollY || 0;
+        var ticking = false;
+
+        function update() {
+            var y = window.scrollY || 0;
+            var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            var pct = Math.min(1, Math.max(0, y / max));
+            rail.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+
+            if (nav) {
+                nav.classList.toggle('is-scrolled', y > 36);
+                if (!prefersReduced) {
+                    if (y > 260 && y > lastY + 8) nav.classList.add('is-hidden');
+                    else if (y < lastY - 6 || y < 120) nav.classList.remove('is-hidden');
+                }
+            }
+            lastY = y;
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                ticking = true;
+                window.requestAnimationFrame(update);
+            }
+        }, { passive: true });
+        update();
+    }
+
+    /* -------------------------------------------------------------------------
+       6. MAGNETIC PILL BUTTONS & CLICK RIPPLE
+       ------------------------------------------------------------------------- */
+    function initMagneticButtons() {
+        var buttons = document.querySelectorAll('.av-btn-dark, .av-btn-white, .av-deck-cta, .av-nav-pill');
+        var canHover = window.matchMedia && !window.matchMedia('(pointer: coarse)').matches;
+
+        buttons.forEach(function (btn) {
+            if (canHover && !prefersReduced) {
+                btn.addEventListener('mousemove', function (e) {
+                    var r = btn.getBoundingClientRect();
+                    var dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+                    var dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
+                    btn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0)';
+                }, { passive: true });
+                btn.addEventListener('mouseleave', function () {
+                    btn.style.transform = '';
+                }, { passive: true });
+            }
+
+            btn.addEventListener('click', function (e) {
+                var r = btn.getBoundingClientRect();
+                var ripple = document.createElement('span');
+                ripple.className = 'av-ripple';
+                var size = Math.max(r.width, r.height) * 1.4;
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = (e.clientX - r.left - size / 2) + 'px';
+                ripple.style.top = (e.clientY - r.top - size / 2) + 'px';
+                btn.appendChild(ripple);
+                window.setTimeout(function () { ripple.remove(); }, 550);
+            });
+        });
+    }
+
+    /* -------------------------------------------------------------------------
+       7. ANIMATED NUMBER COUNTERS (.av-impact-num)
+       ------------------------------------------------------------------------- */
+    function initCounters() {
+        var nums = document.querySelectorAll('.av-impact-num');
+        if (!nums.length || prefersReduced || !('IntersectionObserver' in window)) return;
+
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                var el = entry.target;
+                io.unobserve(el);
+                var raw = el.textContent.trim();
+                if (raw.indexOf('/') !== -1) return; // keep ratios like 24/7 static
+                var match = raw.match(/^([\d,]+)(.*)$/);
+                if (!match) return;
+                var target = parseInt(match[1].replace(/,/g, ''), 10);
+                var suffix = match[2] || '';
+                var start = performance.now();
+                var dur = 1200;
+
+                function step(now) {
+                    var t = Math.min(1, (now - start) / dur);
+                    var eased = 1 - Math.pow(1 - t, 3);
+                    var val = Math.round(target * eased);
+                    el.textContent = val.toLocaleString('en-US') + suffix;
+                    if (t < 1) window.requestAnimationFrame(step);
+                }
+                window.requestAnimationFrame(step);
+            });
+        }, { threshold: 0.4 });
+
+        nums.forEach(function (el) { io.observe(el); });
+    }
+
+    /* -------------------------------------------------------------------------
+       8. INTERACTIVE COMMAND PALETTE (Cmd+K / Ctrl+K)
+       ------------------------------------------------------------------------- */
+    function initCommandPalette() {
+        var commands = [
+            { label: 'Home Overview', group: 'Pages', action: function () { window.location.href = '/'; } },
+            { label: 'Search Flights', group: 'Pages', action: function () { window.location.href = '/flights'; } },
+            { label: 'Compare Fares', group: 'Pages', action: function () { window.location.href = '/compare'; } },
+            { label: 'Price Tracking Radar', group: 'Pages', action: function () { window.location.href = '/tracking'; } },
+            { label: 'About SkyTracker', group: 'Pages', action: function () { window.location.href = '/about'; } },
+            { label: 'Contact Support', group: 'Pages', action: function () { window.location.href = '/contact'; } },
+            { label: 'Appearance & Themes', group: 'Settings', action: function () { window.location.href = '/settings/appearance'; } },
+            { label: 'Toggle Light / Dark Theme', group: 'Actions', action: function () { var t = document.getElementById('themeToggle'); if (t) t.click(); } },
+            { label: 'Route: Delhi → Kyoto (DEL → ITM)', group: 'Quick Routes', action: function () { if (window.prefillSkyRoute) window.prefillSkyRoute('DEL', 'ITM'); else window.location.href = '/flights'; } },
+            { label: 'Route: Delhi → Reykjavík (DEL → KEF)', group: 'Quick Routes', action: function () { if (window.prefillSkyRoute) window.prefillSkyRoute('DEL', 'KEF'); else window.location.href = '/flights'; } },
+            { label: 'Route: Delhi → Zurich (DEL → ZRH)', group: 'Quick Routes', action: function () { if (window.prefillSkyRoute) window.prefillSkyRoute('DEL', 'ZRH'); else window.location.href = '/flights'; } },
+            { label: 'Route: Delhi → Amalfi (DEL → NAP)', group: 'Quick Routes', action: function () { if (window.prefillSkyRoute) window.prefillSkyRoute('DEL', 'NAP'); else window.location.href = '/flights'; } }
+        ];
+
+        var modal = document.createElement('div');
+        modal.id = 'avCmdModal';
+        modal.className = 'av-cmd-modal';
+        modal.setAttribute('aria-hidden', 'true');
+        modal.innerHTML =
+            '<div class="av-cmd-backdrop"></div>' +
+            '<div class="av-cmd-dialog" role="dialog" aria-modal="true" aria-label="Quick Command Palette">' +
+                '<div class="av-cmd-input-wrap">' +
+                    '<input type="text" id="avCmdInput" placeholder="Jump to page, route, or action…" autocomplete="off" />' +
+                    '<kbd class="av-cmd-kbd">ESC</kbd>' +
+                '</div>' +
+                '<div id="avCmdList" class="av-cmd-list" role="listbox"></div>' +
+            '</div>';
+        document.body.appendChild(modal);
+
+        var input = modal.querySelector('#avCmdInput');
+        var list = modal.querySelector('#avCmdList');
+        var backdrop = modal.querySelector('.av-cmd-backdrop');
+        var filtered = commands.slice();
+        var sel = 0;
+
+        function renderList() {
+            list.innerHTML = '';
+            if (!filtered.length) {
+                list.innerHTML = '<div class="av-cmd-empty">No matching commands.</div>';
+                return;
+            }
+            filtered.forEach(function (cmd, idx) {
+                var item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'av-cmd-item' + (idx === sel ? ' is-selected' : '');
+                item.innerHTML = '<span>' + cmd.label + '</span><span class="av-cmd-group">' + cmd.group + '</span>';
+                item.addEventListener('click', function () {
+                    close();
+                    cmd.action();
+                });
+                list.appendChild(item);
+            });
+        }
+
+        function open() {
+            modal.classList.add('is-open');
+            modal.setAttribute('aria-hidden', 'false');
+            input.value = '';
+            filtered = commands.slice();
+            sel = 0;
+            renderList();
+            window.setTimeout(function () { input.focus(); }, 20);
+        }
+
+        function close() {
+            modal.classList.remove('is-open');
+            modal.setAttribute('aria-hidden', 'true');
+        }
+
+        input.addEventListener('input', function () {
+            var q = input.value.trim().toLowerCase();
+            filtered = commands.filter(function (c) {
+                return c.label.toLowerCase().indexOf(q) !== -1 || c.group.toLowerCase().indexOf(q) !== -1;
+            });
+            sel = 0;
+            renderList();
+        });
+
+        input.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % Math.max(1, filtered.length); renderList(); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + Math.max(1, filtered.length)) % Math.max(1, filtered.length); renderList(); }
+            else if (e.key === 'Enter' && filtered[sel]) { e.preventDefault(); var act = filtered[sel].action; close(); act(); }
+            else if (e.key === 'Escape') { close(); }
+        });
+
+        backdrop.addEventListener('click', close);
+
+        window.addEventListener('keydown', function (e) {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                if (modal.classList.contains('is-open')) close();
+                else open();
+            } else if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+                close();
+            }
+        });
+
+        // Add subtle Ctrl+K hint pill next to navbar actions
+        var navActions = document.querySelector('.av-navbar .nav-actions');
+        if (navActions && !document.getElementById('avCmdTrigger')) {
+            var trig = document.createElement('button');
+            trig.type = 'button';
+            trig.id = 'avCmdTrigger';
+            trig.className = 'av-cmd-trigger font-mono';
+            trig.title = 'Quick jump (Ctrl+K)';
+            trig.setAttribute('aria-label', 'Open quick command palette');
+            trig.textContent = '⌘K';
+            trig.addEventListener('click', open);
+            navActions.insertBefore(trig, navActions.firstChild);
+        }
     }
 
     function boot() {
@@ -293,6 +552,10 @@
         init3DTilt();
         init3DReveal();
         init3DShowcase();
+        initScrollChrome();
+        initMagneticButtons();
+        initCounters();
+        initCommandPalette();
     }
 
     if (document.readyState === 'loading') {
