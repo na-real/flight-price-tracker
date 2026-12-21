@@ -547,6 +547,91 @@
         }
     }
 
+    /* -------------------------------------------------------------------------
+       9. INTERACTIVE DESTINATION SPOTLIGHT (AIRPORT INPUT HIGHLIGHTS)
+       ------------------------------------------------------------------------- */
+    function initDestinationSpotlight() {
+        var arrivalInput = document.getElementById('arrival');
+        if (!arrivalInput) return;
+
+        var host = document.getElementById('searchConsoleCard') || document.querySelector('.av-search-card');
+        if (!host) return;
+
+        var DEST_INFO = {
+            DEL: { city: 'New Delhi', region: 'Delhi, India', season: 'Oct – Mar', desc: 'Historic Mughal landmarks, tree-lined boulevards, and vibrant culinary neighborhoods.', tags: ['India Gate', 'Qutub Minar', 'Humayun’s Tomb', 'Street Food'] },
+            BOM: { city: 'Mumbai', region: 'Maharashtra, India', season: 'Nov – Feb', desc: 'India’s coastal financial capital known for Art Deco architecture, Marine Drive, and sea breezes.', tags: ['Marine Drive', 'Gateway of India', 'Colaba', 'Bandstand'] },
+            BLR: { city: 'Bengaluru', region: 'Karnataka, India', season: 'Oct – Feb', desc: 'High-altitude garden city blending lush parks, specialty coffee culture, and modern design.', tags: ['Cubbon Park', 'Indiranagar Cafés', 'Nandi Hills', 'Tech Hub'] },
+            GOI: { city: 'Goa (Dabolim)', region: 'Goa, India', season: 'Nov – Feb', desc: 'Sun-drenched Arabian Sea beaches, Portuguese-era churches, and laid-back coastal dining.', tags: ['Palolem Beach', 'Old Goa', 'Chapora Fort', 'Coastal Seafood'] },
+            GOX: { city: 'Goa (Mopa)', region: 'North Goa, India', season: 'Nov – Feb', desc: 'Gateway to North Goa’s quiet cliffside beaches, boutique stays, and golden sunsets.', tags: ['Morjim & Ashwem', 'Arambol Cliffs', 'Boutique Cafés', 'Sunsets'] },
+            JAI: { city: 'Jaipur', region: 'Rajasthan, India', season: 'Oct – Mar', desc: 'The Pink City of sandstone palaces, hilltop forts, artisan jewelry, and royal hospitality.', tags: ['Hawa Mahal', 'Amber Fort', 'City Palace', 'Bazaars'] },
+            COK: { city: 'Kochi', region: 'Kerala, India', season: 'Oct – Mar', desc: 'Serene backwaters gateway with spice markets, colonial Fort Kochi lanes, and lagoon stays.', tags: ['Alleppey Backwaters', 'Fort Kochi', 'Chinese Nets', 'Ayurveda'] },
+            IXL: { city: 'Leh, Ladakh', region: 'Ladakh, India', season: 'May – Sep', desc: 'High-altitude Himalayan wonderland of glacial mirror lakes, monasteries, and crisp mountain skies.', tags: ['Pangong Lake', 'Nubra Valley', 'Shanti Stupa', 'Stargazing'], img: '/static/images/india-ladakh.jpg' },
+            HYD: { city: 'Hyderabad', region: 'Telangana, India', season: 'Oct – Feb', desc: 'City of pearls and palaces, famed for Charminar, Golconda Fort, and iconic Hyderabadi biryani.', tags: ['Charminar', 'Golconda Fort', 'Hussain Sagar', 'Biryani'] },
+            CCU: { city: 'Kolkata', region: 'West Bengal, India', season: 'Oct – Feb', desc: 'Cultural capital celebrated for grand colonial architecture, literary cafés, and sweet heritage.', tags: ['Victoria Memorial', 'Howrah Bridge', 'Park Street', 'Arts'] },
+            MAA: { city: 'Chennai', region: 'Tamil Nadu, India', season: 'Nov – Feb', desc: 'Coastal gateway to Dravidian temples, Carnatic music, filter coffee, and Mahabalipuram.', tags: ['Marina Beach', 'Mylapore Temples', 'Mahabalipuram', 'Filter Coffee'] },
+            SXR: { city: 'Srinagar', region: 'Jammu & Kashmir, India', season: 'Apr – Oct', desc: 'Alpine valley of Dal Lake houseboats, Mughal terraced gardens, and snow-dusted Himalayan peaks.', tags: ['Dal Lake', 'Gulmarg', 'Shalimar Bagh', 'Houseboats'] },
+            VNS: { city: 'Varanasi', region: 'Uttar Pradesh, India', season: 'Oct – Mar', desc: 'One of the world’s oldest living cities, serene sunrise boat rides, and timeless river ghats.', tags: ['Ganga Aarti', 'Sunrise Boat', 'Sarnath', 'Silk Craft'] },
+            UDR: { city: 'Udaipur', region: 'Rajasthan, India', season: 'Oct – Mar', desc: 'City of Lakes framed by marble palaces, calm sunset reflections, and Aravalli hills.', tags: ['Lake Pichola', 'City Palace', 'Sunset Boats', 'Rooftops'] },
+            HND: { city: 'Tokyo (Haneda)', region: 'Japan', season: 'Mar – May / Oct – Nov', desc: 'Precision transit, serene shrines, Michelin ramen counters, and views of Mount Fuji at dusk.', tags: ['Shibuya & Ginza', 'Mount Fuji', 'Senso-ji', 'Design'], img: '/static/images/tokyo-dusk.jpg' },
+            NRT: { city: 'Tokyo (Narita)', region: 'Japan', season: 'Mar – May / Oct – Nov', desc: 'Seamless rail access into Tokyo’s minimalist architecture, cafés, and seasonal cherry blossoms.', tags: ['Sakura Season', 'Meiji Shrine', 'Shinjuku', 'Culinary'], img: '/static/images/tokyo-dusk.jpg' },
+            ITM: { city: 'Kyoto / Osaka', region: 'Japan', season: 'Mar – May / Oct – Nov', desc: 'Timeless cedar temples, moss gardens, tea houses, and calm stone-paved lantern alleys.', tags: ['Arashiyama', 'Fushimi Inari', 'Tea Houses', 'Ryokans'], img: '/static/images/kyoto.jpg' },
+            ZRH: { city: 'Zurich & Swiss Alps', region: 'Switzerland', season: 'Dec – Mar / Jun – Sep', desc: 'Crisp lakeside elegance and direct alpine rail connections toward Engadin and St. Moritz.', tags: ['Alpine Lakes', 'St. Moritz', 'Scenic Rail', 'Skiing'], img: '/static/images/stmoritz.jpg' },
+            KEF: { city: 'Reykjavík', region: 'Iceland', season: 'Sep – Mar / Jun – Aug', desc: 'Basalt cliffs, steaming geothermal lagoons, waterfalls, and northern lights skies.', tags: ['Blue Lagoon', 'Northern Lights', 'Black Sand', 'Glaciers'], img: '/static/images/reykjavik.jpg' },
+            NAP: { city: 'Naples & Amalfi', region: 'Italy', season: 'May – Sep', desc: 'Cliffside lemon groves, turquoise Tyrrhenian coves, and warm Mediterranean sunsets.', tags: ['Positano', 'Ravello', 'Coastal Drives', 'Capri'], img: '/static/images/amalfi.jpg' }
+        };
+
+        var card = document.createElement('div');
+        card.id = 'avDestSpotlight';
+        card.className = 'av-dest-spotlight';
+        card.style.display = 'none';
+        host.appendChild(card);
+
+        function extractCode(val) {
+            if (!val) return null;
+            var paren = val.match(/\(([A-Z]{3})\)/i);
+            if (paren) return paren[1].toUpperCase();
+            var trimmed = val.trim().toUpperCase();
+            if (/^[A-Z]{3}$/.test(trimmed) && DEST_INFO[trimmed]) return trimmed;
+            var low = val.trim().toLowerCase();
+            for (var code in DEST_INFO) {
+                if (Object.prototype.hasOwnProperty.call(DEST_INFO, code)) {
+                    if (low.indexOf(DEST_INFO[code].city.toLowerCase().split(' ')[0]) !== -1) return code;
+                }
+            }
+            return null;
+        }
+
+        function render() {
+            var code = extractCode(arrivalInput.value);
+            var info = code ? DEST_INFO[code] : null;
+            if (!info) {
+                card.style.display = 'none';
+                return;
+            }
+            card.className = 'av-dest-spotlight' + (info.img ? '' : ' no-photo');
+            var imgHtml = info.img ? '<img class="av-spot-img" src="' + info.img + '" alt="' + info.city + '" loading="lazy">' : '';
+            var tagsHtml = info.tags.map(function (t) { return '<span class="av-spot-chip">' + t + '</span>'; }).join('');
+            card.innerHTML =
+                imgHtml +
+                '<div class="av-spot-body">' +
+                    '<div class="av-spot-top">' +
+                        '<h3 class="av-spot-title">' + info.city + ' &middot; ' + info.region + '</h3>' +
+                        '<span class="av-spot-meta">' + code + ' &bull; Best: ' + info.season + '</span>' +
+                    '</div>' +
+                    '<p class="av-spot-desc">' + info.desc + '</p>' +
+                    '<div class="av-spot-chips">' + tagsHtml + '</div>' +
+                '</div>';
+            card.style.display = 'grid';
+        }
+
+        arrivalInput.addEventListener('input', render);
+        arrivalInput.addEventListener('change', render);
+        document.addEventListener('click', function () {
+            window.setTimeout(render, 80);
+        });
+        render();
+    }
+
     function boot() {
         init3DGlobe();
         init3DTilt();
@@ -556,6 +641,7 @@
         initMagneticButtons();
         initCounters();
         initCommandPalette();
+        initDestinationSpotlight();
     }
 
     if (document.readyState === 'loading') {

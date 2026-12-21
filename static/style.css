@@ -12798,6 +12798,98 @@ body.aerovella-experience {
 @media (max-width: 1024px) {
     .av-india-grid { grid-template-columns: repeat(2, 1fr); }
 }
+.search-console-card .return-date-wrap[style*="display: none"],
+.search-console-card .return-date-wrap[style*="display:none"],
+#returnDateWrap[style*="display: none"],
+#returnDateWrap[style*="display:none"],
+#returnDateFieldGroup[style*="display: none"],
+#returnDateFieldGroup[style*="display:none"] {
+    display: none !important;
+}
+
+.av-dest-spotlight {
+    margin-top: 20px;
+    border-radius: 16px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 0;
+    background: var(--av-ice);
+    border: 1px solid var(--accent-gold-border);
+    box-shadow: 0 12px 32px -14px rgba(7, 8, 11, 0.25);
+    animation: avSpotlightIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.av-dest-spotlight.no-photo {
+    grid-template-columns: 1fr;
+}
+@keyframes avSpotlightIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.av-spot-img {
+    width: 100%;
+    height: 100%;
+    min-height: 150px;
+    object-fit: cover;
+    display: block;
+}
+.av-spot-body {
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+.av-spot-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.av-spot-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+.av-spot-meta {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-gold-dim);
+    color: var(--accent-gold);
+    border: 1px solid var(--accent-gold-border);
+}
+.av-spot-desc {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+.av-spot-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2px;
+}
+.av-spot-chip {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    font-size: 0.76rem;
+    font-weight: 500;
+}
+@media (max-width: 640px) {
+    .av-dest-spotlight { grid-template-columns: 1fr; }
+    .av-spot-img { max-height: 160px; }
+}
+
 @media (max-width: 640px) {
     .av-india-grid { grid-template-columns: 1fr; }
     .av-india-feature-content { padding: 24px; }
