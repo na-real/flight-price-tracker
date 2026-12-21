@@ -102,17 +102,17 @@
     {% block extra_head %}{% endblock %}
 </head>
 
-<body class="luxury-experience">
+<body class="aerovella-experience">
 
     <!-- Master Web Experience Wrapper -->
     <canvas id="dynamicBackdropCanvas" class="dynamic-backdrop-canvas" aria-hidden="true" style="display:none;"></canvas>
-    <div class="app-surreal">
+    <div class="app-aerovella">
 
         <!-- =====================================================
-             GLOBAL NAVIGATION — QUIET LUXURY ARCHITECTURE
+             FLOATING EDITORIAL NAVIGATION
         ====================================================== -->
-        <header class="navbar-wrapper">
-            <nav class="navbar" id="navbar">
+        <header class="navbar-wrapper av-nav-wrapper">
+            <nav class="navbar av-navbar" id="navbar">
                 <!-- Redesigned SkyTracker Brand Logo -->
                 <a href="/" class="brand-monogram" aria-label="SkyTracker Home">
                     <span class="brand-glyph" aria-hidden="true">
@@ -182,7 +182,7 @@
 
                     <!-- Authentication / Member Dashboard CTA -->
                     {% if logged_in_user %}
-                    <a href="/dashboard" class="nav-cta-minimal {% if active_page == 'dashboard' %}active{% endif %}">
+                    <a href="/dashboard" class="nav-cta-minimal av-nav-pill {% if active_page == 'dashboard' %}active{% endif %}">
                         <span>Dashboard</span>
                     </a>
                     <form method="POST" action="/logout" style="display: inline; margin: 0; padding: 0;">
@@ -196,7 +196,7 @@
                         </button>
                     </form>
                     {% else %}
-                    <a href="/login" class="nav-cta-minimal {% if active_page == 'login' %}active{% endif %}">
+                    <a href="/login" class="nav-cta-minimal av-nav-pill {% if active_page == 'login' %}active{% endif %}">
                         <span>Sign In</span>
                     </a>
                     {% endif %}
@@ -257,111 +257,49 @@
         </main>
 
         <!-- =====================================================
-             GLOBAL LUXURY FOOTER
+             FULL-WIDTH SKY-BLUE HORIZON FOOTER
         ====================================================== -->
-        <footer class="luxury-footer">
-            <div class="footer-grid">
-                <!-- Col 1: Brand & Philosophy -->
-                <div class="footer-brand-col">
-                    <div class="brand-monogram">
-                        <span class="brand-glyph" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="currentColor">
-                                <ellipse cx="24" cy="24" rx="19" ry="8.5" transform="rotate(-28 24 24)" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                                <path d="M 33 13 C 26 8, 16 11, 16 19 C 16 26, 32 22, 32 29 C 32 37, 22 40, 15 35" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                                <circle cx="34" cy="15" r="2.2" fill="currentColor"/>
-                            </svg>
-                        </span>
-                        <span class="brand-text">
-                            <span class="brand-name">SKYTRACKER</span>
-                            <span class="brand-sub">FLIGHT INTELLIGENCE</span>
-                        </span>
+        <footer class="av-footer">
+            <div class="av-footer-bg" aria-hidden="true">
+                <img src="/static/images/horizon-sky.jpg" alt="" loading="lazy">
+                <div class="av-footer-veil"></div>
+            </div>
+
+            <div class="av-container av-footer-inner">
+                <div class="av-footer-top-bar">
+                    <div class="av-footer-links">
+                        <a href="/">Home</a>
+                        <a href="/flights">Flights</a>
+                        <a href="/compare">Compare</a>
+                        <a href="/tracking">Tracking</a>
+                        <a href="/about">About</a>
+                        <a href="/contact">Contact</a>
                     </div>
-
-                    <p class="footer-philosophy font-sans" style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-top: 14px; max-width: 320px;">
-                        Minimalist flight intelligence engineered for quiet luxury travel, multi-provider fare comparisons, and route telemetry.
-                    </p>
-
-                    <p class="footer-accreditation font-mono" style="font-size: 0.68rem; color: var(--text-tertiary); margin-top: 12px; letter-spacing: 0.08em;">
-                        SKYTRACKER FLIGHT INTELLIGENCE · DESIGNED FOR EFFORTLESS NAVIGATION.
-                    </p>
-                </div>
-
-                <!-- Col 2: Worldwide Real-Time Clocks -->
-                <div class="footer-clocks-col">
-                    <span class="footer-col-title font-mono">WORLDWIDE CHRONOMETERS</span>
-                    <div class="clock-rows font-mono">
-                        <div class="clock-row">
-                            <span class="city-name">TOKYO (JST)</span>
-                            <span class="city-time" id="clockTokyo">--:--:--</span>
-                        </div>
-                        <div class="clock-row">
-                            <span class="city-name">LONDON (GMT)</span>
-                            <span class="city-time" id="clockLondon">--:--:--</span>
-                        </div>
-                        <div class="clock-row">
-                            <span class="city-name">NEW YORK (EST)</span>
-                            <span class="city-time" id="clockNewYork">--:--:--</span>
-                        </div>
-                        <div class="clock-row">
-                            <span class="city-name">PARIS (CET)</span>
-                            <span class="city-time" id="clockParis">--:--:--</span>
-                        </div>
+                    <div class="av-footer-meta font-mono">
+                        <span>&copy; {{ current_year }} SKYTRACKER</span>
+                        <span>·</span>
+                        <a href="/privacy">Privacy</a>
+                        <span>·</span>
+                        <a href="/terms">Terms</a>
                     </div>
                 </div>
 
-                <!-- Col 3: Navigation Index -->
-                <div class="footer-links-col">
-                    <span class="footer-col-title font-mono">INDEX</span>
-                    <ul class="footer-links-list">
-                        <li><a href="/" class="footer-link">Home</a></li>
-                        <li><a href="/flights" class="footer-link">Explore Flights</a></li>
-                        <li><a href="/compare" class="footer-link">Fare Comparison</a></li>
-                        <li><a href="/tracking" class="footer-link">Price Tracking</a></li>
-                        <li><a href="/about" class="footer-link">About SkyTracker</a></li>
-                        <li><a href="/contact" class="footer-link">Concierge Desk</a></li>
-                        <li><a href="/privacy" class="footer-link">Privacy Manifesto</a></li>
-                        <li><a href="/terms" class="footer-link">Terms of Service</a></li>
-                    </ul>
-                </div>
-
-                <!-- Col 4: Verified Support & Operational Details -->
-                <div class="footer-links-col">
-                    <span class="footer-col-title font-mono">SUPPORT & RADAR</span>
-                    <div class="footer-contact-details font-mono">
-                        <p class="footer-contact-item">
-                            <span class="contact-label">SUPPORT:</span>
-                            {% if support_email %}
-                            <a href="mailto:{{ support_email }}" class="contact-value">{{ support_email }}</a>
-                            {% else %}
-                            <a href="/contact" class="contact-value">Direct Inquiry Desk</a>
-                            {% endif %}
-                        </p>
-                        <p class="footer-contact-item">
-                            <span class="contact-label">CYCLE:</span>
-                            <span class="contact-value">Periodic 6h Radar</span>
-                        </p>
-                        <p class="footer-contact-item">
-                            <span class="contact-label">INVENTORY:</span>
-                            <span class="contact-value">Direct & Meta Channels</span>
-                        </p>
-                        <p class="footer-contact-item">
-                            <span class="contact-label">STATUS:</span>
-                            <span class="contact-value text-success">Inquiry Desk Active</span>
-                        </p>
+                <div class="av-footer-center">
+                    <h3>Good journeys begin<br>with clear timing.</h3>
+                    <p>Compare verified airline fares and set real-time price drop alerts across global routes.</p>
+                    <div class="av-footer-cta-row">
+                        {% if logged_in_user %}
+                        <a href="/dashboard" class="av-btn-dark">Open Dashboard</a>
+                        {% else %}
+                        <a href="/signup" class="av-btn-dark">Create Free Account</a>
+                        <a href="/login" class="av-btn-white">Sign In</a>
+                        {% endif %}
                     </div>
                 </div>
             </div>
 
-            <div class="footer-bottom-bar font-mono">
-                <span class="copyright">&copy; {{ current_year }} SKYTRACKER ARCHIVE. FLIGHT PRICE INTELLIGENCE & RADAR.</span>
-                <span class="colophon">NO COOKIES TRACKED · PRIVACY INVIOLABLE</span>
-                <a href="#navbar" class="back-to-top-btn" aria-label="Back to top">
-                    <span>TOP</span>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polyline points="18 15 12 9 6 15"></polyline>
-                    </svg>
-                </a>
-            </div>
+            <div class="av-footer-wordmark" aria-hidden="true">SKYTRACKER</div>
+        </footer>
         <!-- =====================================================
              MOBILE BOTTOM NAVIGATION BAR (FIXED 5 DESTINATIONS)
         ====================================================== -->
@@ -451,12 +389,37 @@
 
     </div>
 
+    <!-- Subpage Scroll-Reveal Motion & Compatibility Shim -->
+    <script>
+        (function() {
+            window.SkyTrackerCinema = {
+                jumpToChapter: function() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+            };
+            var autoTargets = document.querySelectorAll(
+                '[data-reveal], .glass-panel, .spatial-glass-panel, .dash-stat-card, .principle-card, .contact-form-card, .auth-card, .about-narrative-card, .settings-section'
+            );
+            if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                var io = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-revealed');
+                            io.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+                autoTargets.forEach(function(el) {
+                    el.setAttribute('data-reveal', '');
+                    io.observe(el);
+                });
+            } else {
+                autoTargets.forEach(function(el) { el.classList.add('is-revealed'); });
+            }
+        })();
+    </script>
+
     <!-- JAVASCRIPT MODULES -->
-    <script src="/static/scene3d.js?v={{ asset_version }}"></script>
-    <script src="/static/atmosphere.js?v={{ asset_version }}"></script>
     <script src="/static/backdrops.js?v={{ asset_version }}"></script>
     <script src="/static/appearance.js?v={{ asset_version }}"></script>
-    <script src="/static/scroll_cinema.js?v={{ asset_version }}"></script>
     <script src="/static/app.js?v={{ asset_version }}"></script>
     {% block extra_scripts %}{% endblock %}
 </body>

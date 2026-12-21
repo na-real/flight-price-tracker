@@ -11854,6 +11854,193 @@ body.aerovella-experience {
     .av-footer { padding-bottom: 76px; }
 }
 
+/* ============================================================================
+   UNIVERSAL SUBPAGE AEROVELLA SKY-HORIZON & CARD GRAMMAR
+   ============================================================================ */
+.main-content-flow {
+    min-height: 70vh;
+}
+
+.page-hero {
+    position: relative;
+    padding: 132px 24px 84px !important;
+    background: var(--bg-base);
+}
+
+.page-hero .hero-panoramic-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 400px !important;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.page-hero .hero-backdrop-image {
+    opacity: 1 !important;
+    filter: saturate(1.06) !important;
+    background-position: center bottom !important;
+}
+
+.page-hero .hero-backdrop-gradient {
+    background: linear-gradient(
+        180deg,
+        rgba(19, 68, 134, 0.82) 0%,
+        rgba(30, 90, 168, 0.56) 58%,
+        var(--bg-base) 100%
+    ) !important;
+}
+
+.page-hero .hero-horizon-luminescence {
+    display: none !important;
+}
+
+.page-hero .cinematic-hero-header,
+.page-hero .page-header {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+    margin: 0 auto 44px;
+    text-align: center;
+}
+
+.page-hero .cinematic-hero-header .page-badge,
+.page-hero .cinematic-hero-header .hero-editorial-badge {
+    background: rgba(255, 255, 255, 0.18) !important;
+    border: 1px solid rgba(255, 255, 255, 0.34) !important;
+    color: #FFFFFF !important;
+    border-radius: 999px !important;
+    padding: 6px 14px !important;
+    backdrop-filter: blur(8px);
+}
+
+.page-hero .cinematic-hero-header .page-title,
+.page-hero .cinematic-hero-header .hero-editorial-title {
+    color: #FFFFFF !important;
+    font-family: var(--font-sans) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.03em !important;
+}
+
+.page-hero .cinematic-hero-header .hero-editorial-title .font-italic,
+.page-hero .cinematic-hero-header .hero-editorial-title .serif-display.font-italic {
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+    font-weight: 500 !important;
+    color: #FFFFFF !important;
+}
+
+.page-hero .cinematic-hero-header .page-subtitle,
+.page-hero .cinematic-hero-header .hero-supporting-statement {
+    color: rgba(255, 255, 255, 0.90) !important;
+}
+
+.page-hero .corridor-chip-btn {
+    background: rgba(255, 255, 255, 0.16) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    color: #FFFFFF !important;
+    border-radius: 999px !important;
+    backdrop-filter: blur(8px);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.page-hero .corridor-chip-btn:hover {
+    background: rgba(255, 255, 255, 0.28) !important;
+    transform: translateY(-2px);
+}
+
+/* Crisp Architectural Cards Across All Subpages */
+.page-hero .glass-panel,
+.page-hero .spatial-glass-panel,
+.page-hero .search-console-card,
+.page-hero .dash-stat-card,
+.page-hero .contact-form-card,
+.page-hero .auth-card,
+.page-hero .about-narrative-card,
+.page-hero .principle-card,
+.page-hero .fare-matrix-container,
+.page-hero .settings-section,
+.page-hero .empty-state-card,
+.page-hero .flight-card,
+.page-hero .compare-card {
+    position: relative;
+    z-index: 2;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-hairline) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 14px 40px rgba(11, 25, 44, 0.06) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.page-hero .dash-stat-card:hover,
+.page-hero .principle-card:hover,
+.page-hero .flight-card:hover,
+.page-hero .compare-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 48px rgba(11, 25, 44, 0.10) !important;
+}
+
+/* Unified Dark Navy Pill CTAs on All Subpages */
+.page-hero .primary-btn,
+.page-hero .cta-primary,
+.page-hero .search-launch-btn,
+.page-hero .submit-btn,
+.page-hero .auth-submit-btn {
+    background: var(--av-navy) !important;
+    color: var(--bg-base) !important;
+    border: none !important;
+    border-radius: 999px !important;
+    font-weight: 600 !important;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+.page-hero .primary-btn:hover,
+.page-hero .cta-primary:hover,
+.page-hero .search-launch-btn:hover,
+.page-hero .submit-btn:hover,
+.page-hero .auth-submit-btn:hover {
+    background: var(--av-navy-hover) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 24px rgba(11, 25, 44, 0.16) !important;
+}
+
+.page-hero .cta-secondary {
+    background: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 999px !important;
+}
+.page-hero .cta-secondary:hover {
+    background: var(--av-ice) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Segmented Controls & Inputs */
+.segmented-control {
+    background: var(--av-ice) !important;
+    border: 1px solid var(--border-hairline) !important;
+    border-radius: 999px !important;
+    padding: 4px !important;
+}
+.segment-btn {
+    border-radius: 999px !important;
+    font-weight: 500 !important;
+}
+.segment-btn.active {
+    background: var(--av-navy) !important;
+    color: var(--bg-base) !important;
+}
+
+@media (max-width: 768px) {
+    .page-hero {
+        padding: 108px 16px 64px !important;
+    }
+    .page-hero .hero-panoramic-backdrop {
+        height: 340px !important;
+    }
+}
+
+
 
 
 
