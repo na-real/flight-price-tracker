@@ -11085,30 +11085,42 @@ body.aerovella-experience {
     pointer-events: auto;
     max-width: 1200px;
     margin: 0 auto;
-    background: rgba(255, 255, 255, 0.90) !important;
-    backdrop-filter: blur(14px) !important;
-    -webkit-backdrop-filter: blur(14px) !important;
-    border: 1px solid rgba(228, 236, 245, 0.9) !important;
+    background: rgba(14, 17, 23, 0.88) !important;
+    backdrop-filter: blur(18px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+    border: 1px solid rgba(226, 190, 78, 0.24) !important;
     border-radius: 999px !important;
     padding: 10px 18px !important;
-    box-shadow: 0 10px 30px rgba(11, 25, 44, 0.08) !important;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
 }
-[data-theme="dark"] .av-navbar {
-    background: rgba(13, 23, 38, 0.88) !important;
-    border-color: rgba(148, 163, 184, 0.18) !important;
+[data-theme="light"] .av-navbar {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-color: rgba(20, 18, 16, 0.12) !important;
+    box-shadow: 0 10px 30px rgba(20, 18, 16, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
 }
 .av-nav-pill {
-    background: var(--av-navy) !important;
-    color: var(--bg-base) !important;
+    background: #E2BE4E !important;
+    color: #0B0A08 !important;
     border-radius: 999px !important;
     padding: 9px 20px !important;
-    font-weight: 600 !important;
+    font-weight: 700 !important;
     font-size: 0.82rem !important;
     border: none !important;
+    box-shadow: 0 4px 14px rgba(226, 190, 78, 0.28) !important;
 }
 .av-nav-pill:hover {
-    background: var(--av-navy-hover) !important;
+    background: #F0D475 !important;
+    color: #0B0A08 !important;
     transform: translateY(-1px);
+}
+[data-theme="light"] .av-nav-pill {
+    background: #141210 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(20, 18, 16, 0.20) !important;
+}
+[data-theme="light"] .av-nav-pill:hover {
+    background: #2C2620 !important;
+    color: #FFFFFF !important;
 }
 
 /* Shared Container & Typography */
@@ -12471,19 +12483,72 @@ body.aerovella-experience {
 /* ============================================================================
    CONTRAST HARDENING & GALLERY STRIP (WCAG AA+ LEGIBILITY)
    ============================================================================ */
-/* Navbar explicit high-contrast text in both themes */
+/* Navbar explicit high-contrast text & interactive hover pills across ALL themes */
 .av-navbar .brand-name,
-.av-navbar .brand-glyph,
-.av-navbar .nav-link,
-.av-navbar .theme-toggle-btn {
-    color: var(--text-primary) !important;
+.av-navbar .brand-glyph {
+    color: #F8F5EE !important;
 }
 .av-navbar .brand-sub {
-    color: var(--text-secondary) !important;
+    color: rgba(248, 245, 238, 0.68) !important;
 }
-.av-navbar .nav-link:hover,
+.av-navbar .nav-link {
+    color: rgba(248, 245, 238, 0.88) !important;
+    padding: 7px 13px !important;
+    border-radius: 999px !important;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease !important;
+}
+.av-navbar .nav-link:hover {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+    transform: translateY(-1px);
+}
 .av-navbar .nav-link.active {
-    color: var(--accent-gold) !important;
+    color: #E2BE4E !important;
+    background: rgba(226, 190, 78, 0.14) !important;
+}
+.av-navbar .theme-toggle-btn,
+.av-navbar .av-cmd-trigger {
+    color: #F8F5EE !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+.av-navbar .theme-toggle-btn:hover,
+.av-navbar .av-cmd-trigger:hover {
+    color: #E2BE4E !important;
+    border-color: rgba(226, 190, 78, 0.55) !important;
+    background: rgba(226, 190, 78, 0.12) !important;
+}
+
+/* Light Mode Navbar Overrides */
+[data-theme="light"] .av-navbar .brand-name,
+[data-theme="light"] .av-navbar .brand-glyph {
+    color: #141210 !important;
+}
+[data-theme="light"] .av-navbar .brand-sub {
+    color: #5C554B !important;
+}
+[data-theme="light"] .av-navbar .nav-link {
+    color: #2C2620 !important;
+}
+[data-theme="light"] .av-navbar .nav-link:hover {
+    color: #141210 !important;
+    background: rgba(20, 18, 16, 0.06) !important;
+}
+[data-theme="light"] .av-navbar .nav-link.active {
+    color: #8A6518 !important;
+    background: rgba(138, 101, 24, 0.10) !important;
+}
+[data-theme="light"] .av-navbar .theme-toggle-btn,
+[data-theme="light"] .av-navbar .av-cmd-trigger {
+    color: #141210 !important;
+    background: rgba(20, 18, 16, 0.05) !important;
+    border: 1px solid rgba(20, 18, 16, 0.14) !important;
+}
+[data-theme="light"] .av-navbar .theme-toggle-btn:hover,
+[data-theme="light"] .av-navbar .av-cmd-trigger:hover {
+    color: #8A6518 !important;
+    border-color: rgba(138, 101, 24, 0.45) !important;
+    background: rgba(138, 101, 24, 0.08) !important;
 }
 
 /* High-contrast gold CTAs on dark photo surfaces (Hero, CTA card, Footer) */
