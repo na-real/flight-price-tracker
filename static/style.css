@@ -10982,39 +10982,52 @@ body.light-theme .multi-city-leg-row {
 }
 
 /* ============================================================================
-   CLEAN MINIMAL EDITORIAL UI (LOVABLE-INSPIRED, LIGHT-FIRST, ZERO BLOAT)
+   TRIPVANTA-INSPIRED MINIMALIST EDITORIAL UI (LIGHT-FIRST, ZERO BLOAT)
    ============================================================================ */
 html, body {
     cursor: auto !important;
 }
 
 [data-theme="light"] {
-    --bg-void: #fafaf9;
-    --bg-base: #fafaf9;
-    --bg-surface: #ffffff;
-    --bg-surface-elevated: #ffffff;
-    --bg-card: #ffffff;
-    --bg-glass: rgba(255, 255, 255, 0.92);
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --text-tertiary: #94a3b8;
-    --border-hairline: rgba(15, 23, 42, 0.06);
-    --border-subtle: rgba(15, 23, 42, 0.1);
+    --font-serif: 'Anton', sans-serif;
+    --font-roman: 'Anton', sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --bg-void: #FBFCFD;
+    --bg-base: #FBFCFD;
+    --bg-surface: #FFFFFF;
+    --bg-surface-elevated: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-glass: rgba(255, 255, 255, 0.94);
+    --text-primary: #291C05;
+    --text-secondary: #7A756C;
+    --text-tertiary: #999999;
+    --text-inverse: #FFFFFF;
+    --accent-gold: #291C05;
+    --accent-gold-hover: #3f2b09;
+    --accent-gold-dim: rgba(247, 231, 204, 0.55);
+    --accent-gold-border: rgba(41, 28, 5, 0.25);
+    --accent-gold-glow: rgba(41, 28, 5, 0.12);
+    --border-hairline: #F0F1F5;
+    --border-subtle: #E0E0E0;
 }
 
 [data-theme="dark"] {
+    --font-serif: 'Anton', sans-serif;
+    --font-roman: 'Anton', sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --bg-void: #0b0f17;
     --bg-base: #0b0f17;
     --bg-surface: #111827;
     --bg-surface-elevated: #161f30;
     --bg-card: #111827;
-    --bg-glass: rgba(17, 24, 39, 0.9);
+    --bg-glass: rgba(17, 24, 39, 0.92);
 }
 
 .navbar {
     backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
-    box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.08) !important;
+    border: 1px solid var(--border-hairline) !important;
+    box-shadow: 0 2px 12px rgba(41, 28, 5, 0.04) !important;
 }
 
 .search-container,
@@ -11032,8 +11045,10 @@ html, body {
     will-change: auto !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px -12px rgba(15, 23, 42, 0.08) !important;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-hairline) !important;
+    box-shadow: none !important;
+    transition: border-color 0.18s ease, transform 0.18s ease !important;
 }
 
 .flight-card:hover,
@@ -11044,7 +11059,15 @@ html, body {
 .contact-card:hover,
 .appearance-card:hover {
     transform: translateY(-2px) !important;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 16px 32px -14px rgba(15, 23, 42, 0.12) !important;
+    border-color: var(--accent-gold-border) !important;
+    box-shadow: 0 8px 24px -12px rgba(41, 28, 5, 0.08) !important;
+}
+
+.btn-primary,
+.search-btn,
+.cta-btn,
+.nav-cta-minimal {
+    border-radius: 55px !important;
 }
 
 
