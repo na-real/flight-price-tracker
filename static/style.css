@@ -11000,18 +11000,18 @@ html, body {
     --bg-surface: #FFFFFF;
     --bg-surface-elevated: #F1ECE1;
     --bg-card: #FFFFFF;
-    --bg-glass: rgba(255, 255, 255, 0.92);
+    --bg-glass: rgba(255, 255, 255, 0.94);
     --text-primary: #141210;
-    --text-secondary: #5C554B;
-    --text-tertiary: #8A8175;
+    --text-secondary: #3E3830;
+    --text-tertiary: #635B50;
     --text-inverse: #F9F7F2;
-    --accent-gold: #9A7421;
-    --accent-gold-hover: #7D5D18;
-    --accent-gold-dim: rgba(154, 116, 33, 0.12);
-    --accent-gold-border: rgba(154, 116, 33, 0.34);
+    --accent-gold: #8A6518;
+    --accent-gold-hover: #6E5012;
+    --accent-gold-dim: rgba(138, 101, 24, 0.12);
+    --accent-gold-border: rgba(138, 101, 24, 0.38);
     --accent-gold-glow: rgba(212, 175, 55, 0.24);
-    --border-hairline: #E8E1D3;
-    --border-subtle: #D8CEBC;
+    --border-hairline: #E5DEC9;
+    --border-subtle: #D2C7B2;
     --av-ice: #F1ECE1;
     --av-navy: #141210;
     --av-navy-hover: #2C2620;
@@ -11028,17 +11028,17 @@ html, body {
     --bg-surface: #0E1117;
     --bg-surface-elevated: #161A22;
     --bg-card: #0E1117;
-    --bg-glass: rgba(14, 17, 23, 0.92);
-    --text-primary: #F5F1E8;
-    --text-secondary: #B4AB99;
-    --text-tertiary: #7D7465;
-    --accent-gold: #D4AF37;
-    --accent-gold-hover: #E5C76B;
-    --border-hairline: rgba(212, 175, 55, 0.18);
-    --border-subtle: rgba(212, 175, 55, 0.30);
-    --av-ice: #12151C;
-    --av-navy: #D4AF37;
-    --av-navy-hover: #E5C76B;
+    --bg-glass: rgba(14, 17, 23, 0.94);
+    --text-primary: #F8F5EE;
+    --text-secondary: #D4CBB8;
+    --text-tertiary: #A39A8A;
+    --accent-gold: #E2BE4E;
+    --accent-gold-hover: #F0D475;
+    --border-hairline: rgba(212, 175, 55, 0.22);
+    --border-subtle: rgba(212, 175, 55, 0.34);
+    --av-ice: #141821;
+    --av-navy: #E2BE4E;
+    --av-navy-hover: #F0D475;
 }
 
 body.aerovella-experience {
@@ -12467,6 +12467,152 @@ body.aerovella-experience {
     color: var(--text-tertiary);
     font-size: 0.9rem;
 }
+
+/* ============================================================================
+   CONTRAST HARDENING & GALLERY STRIP (WCAG AA+ LEGIBILITY)
+   ============================================================================ */
+/* Navbar explicit high-contrast text in both themes */
+.av-navbar .brand-name,
+.av-navbar .brand-glyph,
+.av-navbar .nav-link,
+.av-navbar .theme-toggle-btn {
+    color: var(--text-primary) !important;
+}
+.av-navbar .brand-sub {
+    color: var(--text-secondary) !important;
+}
+.av-navbar .nav-link:hover,
+.av-navbar .nav-link.active {
+    color: var(--accent-gold) !important;
+}
+
+/* High-contrast gold CTAs on dark photo surfaces (Hero, CTA card, Footer) */
+.av-hero .av-btn-dark,
+.av-horizon-cta-card .av-btn-dark,
+.av-footer .av-btn-dark {
+    background: #E2BE4E !important;
+    color: #0B0A08 !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28) !important;
+}
+.av-hero .av-btn-dark:hover,
+.av-horizon-cta-card .av-btn-dark:hover,
+.av-footer .av-btn-dark:hover {
+    background: #F0D475 !important;
+    color: #0B0A08 !important;
+}
+.av-hero .av-btn-white,
+.av-footer .av-btn-white {
+    background: #FFFFFF !important;
+    color: #0B0A08 !important;
+    border-color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Ensure crisp readability on dark glass & hero copy */
+.av-hero-title {
+    color: #FFFFFF !important;
+    text-shadow: 0 4px 28px rgba(0, 0, 0, 0.55) !important;
+}
+.av-hero-subtitle,
+.av-hero-trust-strip,
+.av-wing-sub,
+.av-glass-card p,
+.av-deck-desc,
+.av-footer-center p,
+.av-horizon-cta-content p {
+    color: rgba(255, 255, 255, 0.92) !important;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+.av-eyebrow-light {
+    color: #FFFFFF !important;
+    background: rgba(11, 10, 8, 0.42) !important;
+    border-color: rgba(226, 190, 78, 0.55) !important;
+}
+
+/* Crisp form inputs & placeholders in both modes */
+.av-search-card input,
+.av-search-card select,
+.av-track-card input,
+.page-hero input,
+.page-hero select,
+.page-hero textarea {
+    color: var(--text-primary) !important;
+}
+.av-search-card input::placeholder,
+.av-track-card input::placeholder,
+.page-hero input::placeholder,
+.page-hero textarea::placeholder {
+    color: var(--text-tertiary) !important;
+    opacity: 1 !important;
+}
+.field-label,
+.metric-title,
+.av-metric-label,
+.av-impact-label,
+.av-card-desc,
+.av-route-desc,
+.av-body-copy,
+.av-section-sub-sm {
+    color: var(--text-secondary) !important;
+}
+.av-route-meta {
+    color: var(--accent-gold) !important;
+    font-weight: 700 !important;
+}
+
+/* 4-Tile Editorial Visual Gallery Strip */
+.av-gallery-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+.av-gallery-tile {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    border: 1px solid var(--border-hairline);
+    cursor: pointer;
+}
+.av-gallery-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.av-gallery-tile:hover img {
+    transform: scale(1.06);
+}
+.av-gallery-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 36px 16px 16px;
+    background: linear-gradient(180deg, rgba(7, 8, 11, 0) 0%, rgba(7, 8, 11, 0.86) 100%);
+    color: #FFFFFF;
+}
+.av-gallery-caption strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+.av-gallery-caption span {
+    display: block;
+    font-size: 0.76rem;
+    color: #E2BE4E;
+    margin-top: 2px;
+}
+@media (max-width: 1024px) {
+    .av-gallery-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+    .av-gallery-grid-4 { grid-template-columns: 1fr; }
+}
+
 
 
 
