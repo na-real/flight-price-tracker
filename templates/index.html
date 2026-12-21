@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SkyTracker — The World, Without The Noise | Haute Flight Intelligence</title>
+    <title>SkyTracker — Go Beyond the Expected | Flight Intelligence</title>
     <meta name="description"
-        content="An immersive, surreal digital flight experience. Precision multi-provider fare intelligence, quiet luxury route curation, and real-time radar price tracking.">
+        content="Discover world routes, compare verified fares across global airlines and booking platforms, and track flight price drops effortlessly.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://skytrack-flights.onrender.com/">
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -18,18 +18,18 @@
 
     <!-- Open Graph Metadata -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="SkyTracker — The World, Without The Noise">
+    <meta property="og:title" content="SkyTracker — Go Beyond the Expected">
     <meta property="og:description"
-        content="Surreal quiet luxury flight intelligence. Experience spatial 3D motion design, ethereal travel curation, and transparent provider fare tracking.">
+        content="Minimalist flight intelligence. Compare verified airline fares and track real-time price drops.">
     <meta property="og:url" content="https://skytrack-flights.onrender.com/">
     <meta property="og:site_name" content="SkyTracker">
     <meta property="og:locale" content="en_US">
 
     <!-- Twitter Card Metadata -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="SkyTracker — The World, Without The Noise">
+    <meta name="twitter:title" content="SkyTracker — Go Beyond the Expected">
     <meta name="twitter:description"
-        content="Surreal quiet luxury flight intelligence and 3D spatial flight tracking.">
+        content="Minimalist flight intelligence and real-time fare tracking.">
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -40,7 +40,7 @@
         "url": "https://skytrack-flights.onrender.com/",
         "applicationCategory": "TravelApplication",
         "operatingSystem": "All",
-        "description": "Surreal luxury flight intelligence, multi-provider fare arbitrage, and real-time radar alerts.",
+        "description": "Flight intelligence, multi-provider fare comparison, and real-time price drop alerts.",
         "offers": {
             "@type": "Offer",
             "price": "0",
@@ -49,22 +49,22 @@
     }
     </script>
 
-    <!-- Typography: Cormorant Garamond (High-fashion Serif) + Cinzel (Classical Roman) + Plus Jakarta Sans + Space Mono -->
+    <!-- Typography: Cormorant Garamond (Horizon Wordmark) + Plus Jakarta Sans (Editorial UI) + Space Mono (Codes/Fares) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
         rel="stylesheet">
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="/static/style.css?v=2.4.1">
+    <!-- Master Stylesheet -->
+    <link rel="stylesheet" href="/static/style.css?v={{ asset_version }}">
 
     <!-- PWA Web App Manifest -->
     <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="color-scheme" content="dark light">
-    <meta name="theme-color" content="#04060b">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#1E5AA8">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="SkyTracker">
 
     <!-- Appearance Preferences Synchronous FOUC Prevention -->
@@ -101,83 +101,50 @@
         })();
     </script>
 
-    <!-- External 3D & Chart Libraries -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Chart Engine -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
-<body class="luxury-experience">
+<body class="aerovella-experience">
 
-    <!-- Fluid Ethereal Magnetic Cursor -->
-    <div id="luxuryCursor" class="luxury-cursor"></div>
-    <div id="luxuryCursorFollower" class="luxury-cursor-follower"></div>
+    <canvas id="dynamicBackdropCanvas" class="dynamic-backdrop-canvas" aria-hidden="true" style="display:none;"></canvas>
 
-    <!-- Ethereal Spatial Ambient Canvas & Atmosphere -->
-    <div class="spatial-bg-atmosphere" aria-hidden="true">
-        <canvas id="heroScene3D" class="hero-scene-3d"></canvas>
-        <canvas id="dynamicBackdropCanvas" class="dynamic-backdrop-canvas"></canvas>
-        <div class="cosmic-vignette"></div>
-        <div class="aurora-glow glow-1"></div>
-        <div class="aurora-glow glow-2"></div>
-        <div class="fine-grid-overlay"></div>
-    </div>
-
-    <!-- Master Web Experience Wrapper -->
-    <div class="app-surreal">
+    <div class="app-aerovella">
 
         <!-- =====================================================
-             NAVIGATION — QUIET LUXURY
+             FLOATING EDITORIAL NAVIGATION
         ====================================================== -->
-        <header class="navbar-wrapper">
-            <nav class="navbar" id="navbar">
-                <!-- Redesigned SkyTracker Brand Logo -->
+        <header class="navbar-wrapper av-nav-wrapper">
+            <nav class="navbar av-navbar" id="navbar">
                 <a href="/" class="brand-monogram" aria-label="SkyTracker Home">
                     <span class="brand-glyph" aria-hidden="true">
-                        <svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="currentColor">
-                            <ellipse cx="24" cy="24" rx="19" ry="8.5" transform="rotate(-28 24 24)" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                            <path d="M 33 13 C 26 8, 16 11, 16 19 C 16 26, 32 22, 32 29 C 32 37, 22 40, 15 35" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                            <circle cx="34" cy="15" r="2.2" fill="currentColor"/>
+                        <svg width="24" height="24" viewBox="0 0 48 48" fill="none" stroke="currentColor">
+                            <ellipse cx="24" cy="24" rx="19" ry="8.5" transform="rotate(-28 24 24)" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M 33 13 C 26 8, 16 11, 16 19 C 16 26, 32 22, 32 29 C 32 37, 22 40, 15 35" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                            <circle cx="34" cy="15" r="2.4" fill="currentColor"/>
                         </svg>
                     </span>
                     <span class="brand-text">
                         <span class="brand-name">SKYTRACKER</span>
-                        <span class="brand-sub">FLIGHT INTELLIGENCE</span>
                     </span>
                 </a>
 
-                <!-- Nav Links: Genuine Multipage Routing -->
                 <div class="nav-links">
-                    <a href="/" class="nav-link active">
-                        <span>Home</span>
-                    </a>
-                    <a href="/flights" class="nav-link">
-                        <span>Flights</span>
-                    </a>
-                    <a href="/compare" class="nav-link">
-                        <span>Compare</span>
-                    </a>
-                    <a href="/tracking" class="nav-link">
-                        <span>Tracking</span>
-                    </a>
-                    <a href="/about" class="nav-link">
-                        <span>About</span>
-                    </a>
-                    <a href="/contact" class="nav-link">
-                        <span>Contact</span>
-                    </a>
-                    <a href="/settings/appearance" class="nav-link" title="Appearance & Themes">
-                        <span>Settings</span>
-                    </a>
+                    <a href="/" class="nav-link active"><span>Home</span></a>
+                    <a href="/flights" class="nav-link"><span>Flights</span></a>
+                    <a href="/compare" class="nav-link"><span>Compare</span></a>
+                    <a href="/tracking" class="nav-link"><span>Tracking</span></a>
+                    <a href="/about" class="nav-link"><span>About</span></a>
+                    <a href="/contact" class="nav-link"><span>Contact</span></a>
+                    <a href="/settings/appearance" class="nav-link" title="Appearance &amp; Themes"><span>Settings</span></a>
                 </div>
 
-                <!-- Nav Actions: Theme, Auth, & Mobile Toggle -->
                 <div class="nav-actions">
-                    <!-- Theme Toggle (Obsidian / Warm Alabaster) -->
                     <button type="button" id="themeToggle" class="theme-toggle-btn"
-                        aria-label="Toggle Obsidian / Alabaster Theme" title="Toggle theme">
+                        aria-label="Toggle Light / Dark Theme" title="Toggle theme">
                         <span class="theme-icon sun-icon" aria-hidden="true">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="5"></circle>
                                 <line x1="12" y1="1" x2="12" y2="3"></line>
                                 <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -191,15 +158,14 @@
                         </span>
                         <span class="theme-icon moon-icon" aria-hidden="true">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                             </svg>
                         </span>
                     </button>
 
-                    <!-- Authentication / Member Dashboard CTA -->
                     {% if logged_in_user %}
-                    <a href="/dashboard" class="nav-cta-minimal">
+                    <a href="/dashboard" class="nav-cta-minimal av-nav-pill">
                         <span>Dashboard</span>
                     </a>
                     <form method="POST" action="/logout" style="display: inline; margin: 0; padding: 0;">
@@ -213,12 +179,11 @@
                         </button>
                     </form>
                     {% else %}
-                    <a href="/login" class="nav-cta-minimal">
+                    <a href="/login" class="nav-cta-minimal av-nav-pill">
                         <span>Sign In</span>
                     </a>
                     {% endif %}
 
-                    <!-- Mobile Menu Hamburger -->
                     <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle"
                         aria-label="Toggle navigation menu" aria-expanded="false">
                         <span class="burger-line"></span>
@@ -230,7 +195,7 @@
             <!-- Accessible Mobile Drawer Menu -->
             <div id="mobileMenuDrawer" class="mobile-menu-drawer" role="dialog" aria-modal="true" aria-label="Navigation Menu" aria-hidden="true">
                 <div class="mobile-drawer-top">
-                    <span class="drawer-meta-title">NAVIGATION INDEX</span>
+                    <span class="drawer-meta-title">NAVIGATION</span>
                     <button type="button" id="mobileMenuCloseBtn" class="mobile-drawer-close-btn" aria-label="Close navigation menu">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -239,296 +204,119 @@
                     </button>
                 </div>
                 <div class="mobile-drawer-content">
-                    <a href="/" class="mobile-nav-link active">01 // Home Overview</a>
-                    <a href="/flights" class="mobile-nav-link">02 // Explore Flights</a>
-                    <a href="/compare" class="mobile-nav-link">03 // Fare Comparison Matrix</a>
-                    <a href="/tracking" class="mobile-nav-link">04 // Radar Price Tracking</a>
-                    <a href="/about" class="mobile-nav-link">05 // Haute Philosophy</a>
-                    <a href="/contact" class="mobile-nav-link">06 // Concierge Desk</a>
-                    <a href="/settings/appearance" class="mobile-nav-link">07 // Appearance & Themes</a>
+                    <a href="/" class="mobile-nav-link active">Home</a>
+                    <a href="/flights" class="mobile-nav-link">Flights</a>
+                    <a href="/compare" class="mobile-nav-link">Compare Fares</a>
+                    <a href="/tracking" class="mobile-nav-link">Price Tracking</a>
+                    <a href="/about" class="mobile-nav-link">About</a>
+                    <a href="/contact" class="mobile-nav-link">Contact</a>
+                    <a href="/settings/appearance" class="mobile-nav-link">Appearance &amp; Themes</a>
                     {% if logged_in_user %}
-                    <a href="/dashboard" class="mobile-nav-link">08 // Member Dashboard</a>
+                    <a href="/dashboard" class="mobile-nav-link">Member Dashboard</a>
                     <form method="POST" action="/logout" style="display: block; margin: 0; padding: 0;">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                        <button type="submit" class="mobile-nav-link" style="background: none; border: none; width: 100%; text-align: left; cursor: pointer; font: inherit; padding: 14px 0;">09 // Sign Out</button>
+                        <button type="submit" class="mobile-nav-link" style="background: none; border: none; width: 100%; text-align: left; cursor: pointer; font: inherit; padding: 14px 0;">Sign Out</button>
                     </form>
                     {% else %}
-                    <a href="/login" class="mobile-nav-link">08 // Member Sign In</a>
-                    <a href="/signup" class="mobile-nav-link">09 // Create an Account</a>
+                    <a href="/login" class="mobile-nav-link">Sign In</a>
+                    <a href="/signup" class="mobile-nav-link">Create Account</a>
                     {% endif %}
-                    <a href="/privacy" class="mobile-nav-link">10 // Privacy Manifesto</a>
-                    <a href="/terms" class="mobile-nav-link">11 // Terms of Service</a>
-                    <div class="mobile-drawer-footer">
-                        <span class="drawer-status-dot"></span>
-                        <span class="drawer-status-text">FLIGHT RADAR ACTIVE</span>
-                    </div>
+                    <a href="/privacy" class="mobile-nav-link">Privacy Policy</a>
+                    <a href="/terms" class="mobile-nav-link">Terms of Service</a>
                 </div>
             </div>
         </header>
 
-
         <!-- =====================================================
-             CINEMATIC SCROLL VIEWPORT & VIRTUAL CAMERA STAGE
+             HERO: AEROVELLA SKY-HORIZON + KINETIC FLIGHT ARC
         ====================================================== -->
-        <div class="cinema-viewport-container" id="cinemaViewport">
-            <!-- Dynamic Shared Panoramic Backdrop Stage -->
-            <div class="cinema-backdrop-stage" id="cinemaBackdropStage" aria-hidden="true">
-                <div class="cinema-backdrop-image" id="cinemaBackdropImage" style="background-image: url('/static/images/kyoto.jpg');" data-active-src="/static/images/kyoto.jpg"></div>
-                <div class="cinema-backdrop-veil"></div>
-                <div class="cinema-horizon-glow"></div>
+        <section class="av-hero" id="chapter-portal">
+            <div class="av-hero-bg" aria-hidden="true">
+                <img src="/static/images/horizon-sky.jpg" alt="" class="av-hero-img" id="avHeroParallax">
+                <div class="av-hero-sky-overlay"></div>
             </div>
 
-            <!-- Virtual 3D Camera Rig -->
-            <div class="cinema-camera-rig" id="cinemaCamera">
+            <!-- Kinetic Motion Graphics: SVG Flight Arc & Radar Pulse -->
+            <svg class="av-hero-flight-arc" viewBox="0 0 1200 320" fill="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="avArcGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                        <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+                        <stop offset="30%" stop-color="rgba(255,255,255,0.28)" />
+                        <stop offset="70%" stop-color="rgba(255,255,255,0.45)" />
+                        <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+                    </linearGradient>
+                </defs>
+                <path id="avFlightTrajectory" d="M -40 240 Q 600 10 1240 210" stroke="url(#avArcGrad)" stroke-width="1.2" stroke-dasharray="6 6" />
+                <circle r="4.5" fill="#FFFFFF" class="av-arc-plane-dot">
+                    <animateMotion dur="9s" repeatCount="indefinite" path="M -40 240 Q 600 10 1240 210" />
+                </circle>
+            </svg>
 
-                <!-- CHAPTER 01: THE PORTAL -->
-                <div class="cinema-layer" data-chapter="0">
-                    <!-- Remove redundant inner backdrop — cinemaBackdropImage owns the dawn horizon -->
-
-                    <section class="hero-signature" id="chapter-portal">
-                        <div class="hero-inner hero-cinematic-center">
-                            <div class="hero-content-cluster">
-                                <div class="hero-editorial-badge font-mono">
-                                    <span class="badge-dot" aria-hidden="true"></span>
-                                    <span>HAUTE FLIGHT INTELLIGENCE // GLOBAL TRAVEL CORRIDORS</span>
-                                </div>
-
-                                <h1 class="hero-editorial-title">
-                                    <span class="serif-display">Find your flight.</span>
-                                    <span class="serif-display font-italic accent-gold">Follow the sky.</span>
-                                </h1>
-
-                                <p class="hero-supporting-statement">
-                                    Discover world routes, compare verified fares across global airlines and booking channels, and track flight prices with effortless clarity.
-                                </p>
-
-                                <div class="hero-action-cluster">
-                                    <a href="/flights" class="cta-primary" id="ctaExploreDestinations">
-                                        <span class="cta-label">Explore Flights</span>
-                                        <span class="cta-icon-wrap" aria-hidden="true">
-                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                                <line x1="5" y1="12" x2="19" y2="12"></line>
-                                                <polyline points="12 5 19 12 12 19"></polyline>
-                                            </svg>
-                                        </span>
-                                    </a>
-
-                                    <a href="/compare" class="cta-secondary" id="ctaDiscoverSkyTracker">
-                                        <span class="cta-label">Compare Fares</span>
-                                    </a>
-                                </div>
-
-                                <!-- Curated Flight Corridors Strip (Discovery only, no fake prices) -->
-                                <div class="hero-sanctuary-strip" role="region" aria-label="Curated Travel Corridors">
-                                    <span class="sanctuary-label font-mono">FEATURED FLIGHT CORRIDORS</span>
-                                    <div class="sanctuary-corridors">
-                                        <button type="button" class="sanctuary-item" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(1) : null">
-                                            <span class="sanctuary-city">Kyoto</span>
-                                            <span class="sanctuary-code font-mono">ITM · Japan</span>
-                                        </button>
-                                        <span class="sanctuary-divider" aria-hidden="true">/</span>
-                                        <button type="button" class="sanctuary-item" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(1) : null">
-                                            <span class="sanctuary-city">Reykjavík</span>
-                                            <span class="sanctuary-code font-mono">KEF · Iceland</span>
-                                        </button>
-                                        <span class="sanctuary-divider" aria-hidden="true">/</span>
-                                        <button type="button" class="sanctuary-item" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(1) : null">
-                                            <span class="sanctuary-city">Engadin</span>
-                                            <span class="sanctuary-code font-mono">ZRH · Swiss Alps</span>
-                                        </button>
-                                        <span class="sanctuary-divider" aria-hidden="true">/</span>
-                                        <button type="button" class="sanctuary-item" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(1) : null">
-                                            <span class="sanctuary-city">Amalfi</span>
-                                            <span class="sanctuary-code font-mono">NAP · Italy</span>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Scroll to Discover Destinations Indicator -->
-                        <div class="scroll-cinema-indicator" id="scrollIndicator" role="button" tabindex="0" aria-label="Scroll to discover destinations">
-                            <span class="font-mono">Scroll to Discover Destinations</span>
-                            <div class="scroll-indicator-line" aria-hidden="true"></div>
-                        </div>
-                    </section>
+            <div class="av-hero-inner">
+                <div class="av-eyebrow-pill av-eyebrow-light">
+                    <span class="av-dot-pulse"></span>
+                    <span>LIVE FLIGHT INTELLIGENCE</span>
                 </div>
 
+                <h1 class="av-hero-title">Find your flight.<br>Follow the sky.</h1>
 
-                <!-- =====================================================
-                     CHAPTER 02: THE WORLD OPENS (CURATED HORIZONS)
-                ====================================================== -->
-                <!-- CHAPTER 02: THE WORLD OPENS (CURATED HORIZONS) -->
-                <div class="cinema-layer" data-chapter="1">
-                    <span id="destinations" class="sr-only">Destinations Anchor</span>
-                    <div class="chapter-watermark" aria-hidden="true">CH. 02 // HORIZONS</div>
+                <p class="av-hero-subtitle">
+                    Discover world routes, compare verified fares across global airlines and booking platforms, and track flight prices with effortless clarity.
+                </p>
 
-                    <div class="chapter-header-editorial">
-                        <div class="section-badge-minimal">
-                            <span class="badge-index">02</span>
-                            <span class="badge-title">CURATED HORIZONS</span>
-                        </div>
-                        <h2 class="chapter-heading">Voyages in silence.</h2>
-                        <p class="chapter-desc">
-                            Sanctuaries chosen for architectural stillness, poetic light, and singular travel experiences.
-                        </p>
-                    </div>
-
-                    <div class="destinations-editorial-grid">
-                        <!-- Destination 1: Kyoto -->
-                        <article class="destination-card" data-tilt="true" tabindex="0">
-                            <div class="destination-image-box">
-                                <img src="/static/images/kyoto.jpg" alt="Kyoto floating pavilion sanctuary"
-                                    loading="lazy" class="dest-img">
-                                <div class="dest-gradient-veil"></div>
-                                <span class="dest-code-badge font-mono">KYOTO // 35°01'N</span>
-                            </div>
-                            <div class="destination-body">
-                                <div class="dest-meta-row">
-                                    <span class="dest-country font-mono">JAPAN · ITM CORRIDOR</span>
-                                    <span class="dest-indicative-fare font-mono"><span class="status-dot status-active" aria-hidden="true"></span>Active Corridor</span>
-                                </div>
-                                <h3 class="dest-title">Kyoto Sanctuary</h3>
-                                <p class="dest-narrative">
-                                    A pavilion floating over tranquil mist. Bamboo whispers, timber joinery, and dawn reflections.
-                                </p>
-                                <div class="dest-footer">
-                                    <span class="dest-flight-time font-mono">11H 40M · FLIGHT</span>
-                                    <button type="button" class="btn-select-route" data-to-city="Kyoto" data-to-iata="ITM">
-                                        <span>Select Route</span>
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                            stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                                    </button>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Destination 2: Reykjavik -->
-                        <article class="destination-card" data-tilt="true" tabindex="0">
-                            <div class="destination-image-box">
-                                <img src="/static/images/reykjavik.jpg" alt="Reykjavik basalt stone and aurora borealis"
-                                    loading="lazy" class="dest-img">
-                                <div class="dest-gradient-veil"></div>
-                                <span class="dest-code-badge font-mono">KEF // 64°08'N</span>
-                            </div>
-                            <div class="destination-body">
-                                <div class="dest-meta-row">
-                                    <span class="dest-country font-mono">ICELAND · KEF CORRIDOR</span>
-                                    <span class="dest-indicative-fare font-mono"><span class="status-dot status-active" aria-hidden="true"></span>Active Corridor</span>
-                                </div>
-                                <h3 class="dest-title">Basalt & Aurora</h3>
-                                <p class="dest-narrative">
-                                    Sculpted volcanic towers rising into emerald magnetic skies over mirror glacial lagoons.
-                                </p>
-                                <div class="dest-footer">
-                                    <span class="dest-flight-time font-mono">03H 10M · DIRECT</span>
-                                    <button type="button" class="btn-select-route" data-to-city="Reykjavik" data-to-iata="KEF">
-                                        <span>Select Route</span>
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                            stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                                    </button>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Destination 3: St. Moritz -->
-                        <article class="destination-card" data-tilt="true" tabindex="0">
-                            <div class="destination-image-box">
-                                <img src="/static/images/stmoritz.jpg" alt="St Moritz high alpine glass pavilion"
-                                    loading="lazy" class="dest-img">
-                                <div class="dest-gradient-veil"></div>
-                                <span class="dest-code-badge font-mono">ZRH // 46°30'N</span>
-                            </div>
-                            <div class="destination-body">
-                                <div class="dest-meta-row">
-                                    <span class="dest-country font-mono">SWITZERLAND · ZRH CORRIDOR</span>
-                                    <span class="dest-indicative-fare font-mono"><span class="status-dot status-active" aria-hidden="true"></span>Active Corridor</span>
-                                </div>
-                                <h3 class="dest-title">Alpine Solitude</h3>
-                                <p class="dest-narrative">
-                                    A glass pavilion perched above powder-covered granite peaks under cold diamond constellations.
-                                </p>
-                                <div class="dest-footer">
-                                    <span class="dest-flight-time font-mono">01H 45M · FLIGHT</span>
-                                    <button type="button" class="btn-select-route" data-to-city="Zurich" data-to-iata="ZRH">
-                                        <span>Select Route</span>
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                            stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                                    </button>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- Destination 4: Amalfi -->
-                        <article class="destination-card" data-tilt="true" tabindex="0">
-                            <div class="destination-image-box">
-                                <img src="/static/images/amalfi.jpg" alt="Amalfi brutalist cliff sanctuary"
-                                    loading="lazy" class="dest-img">
-                                <div class="dest-gradient-veil"></div>
-                                <span class="dest-code-badge font-mono">NAP // 40°38'N</span>
-                            </div>
-                            <div class="destination-body">
-                                <div class="dest-meta-row">
-                                    <span class="dest-country font-mono">ITALY · NAP CORRIDOR</span>
-                                    <span class="dest-indicative-fare font-mono"><span class="status-dot status-active" aria-hidden="true"></span>Active Corridor</span>
-                                </div>
-                                <h3 class="dest-title">Cobalt Terraces</h3>
-                                <p class="dest-narrative">
-                                    Brutalist travertine carved into vertical cliffs plunging into deep indigo Mediterranean water.
-                                </p>
-                                <div class="dest-footer">
-                                    <span class="dest-flight-time font-mono">02H 35M · DIRECT</span>
-                                    <button type="button" class="btn-select-route" data-to-city="Naples" data-to-iata="NAP">
-                                        <span>Select Route</span>
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                            stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                                    </button>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
+                <div class="av-hero-actions">
+                    <a href="#search-instrument" class="av-btn-dark" id="ctaExploreDestinations"
+                       onclick="document.getElementById('search-instrument').scrollIntoView({behavior:'smooth'}); return false;">
+                        <span>Search Flights</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                    <a href="/compare" class="av-btn-white" id="ctaDiscoverSkyTracker">
+                        <span>Compare Fares</span>
+                    </a>
                 </div>
+            </div>
 
+            <!-- Monumental Full-Width Horizon Wordmark -->
+            <div class="av-horizon-wordmark" aria-hidden="true">SKYTRACKER</div>
 
-                <!-- =====================================================
-                     CHAPTER 03: FLIGHT SEARCH AS AN INTERACTIVE INSTRUMENT
-                ====================================================== -->
-                <!-- CHAPTER 03: FLIGHT SEARCH AS AN INTERACTIVE INSTRUMENT -->
-                <div class="cinema-layer" data-chapter="2">
-                    <span id="search" class="sr-only">Search Anchor</span>
-                    <div class="chapter-watermark" aria-hidden="true">CH. 03 // FLIGHT SEARCH</div>
+            <div class="av-hero-trust-strip">
+                <span>Verified Airlines</span>
+                <span class="av-trust-sep">·</span>
+                <span>Transparent Pricing</span>
+                <span class="av-trust-sep">·</span>
+                <span>Instant Fare Alerts</span>
+            </div>
+        </section>
 
-            <div class="search-card spatial-glass-panel">
-                <div class="search-card-header">
-                    <div class="header-left">
-                        <div class="hero-editorial-badge font-mono" style="margin-bottom: 8px;">
-                            <span>03 // FLIGHT SEARCH INSTRUMENT</span>
+        <!-- =====================================================
+             INTERACTIVE FLIGHT SEARCH INSTRUMENT (FLOATING CARD)
+        ====================================================== -->
+        <section class="av-search-section" id="search-instrument">
+            <div class="av-container">
+                <div class="av-search-card search-card-luxury" data-reveal>
+                    <div class="av-search-card-head">
+                        <div>
+                            <div class="av-eyebrow-pill">
+                                <span class="av-dot-solid"></span>
+                                <span>REAL-TIME SEARCH</span>
+                            </div>
+                            <h2 class="av-section-title-sm">Find your next flight.</h2>
                         </div>
-                        <h2 class="chapter-heading font-serif" style="font-size: clamp(2.2rem, 3.8vw, 3.2rem); font-weight: 300; letter-spacing: -0.02em;">
-                            <span>Search</span>
-                            <span class="accent-gold font-italic">Flights.</span>
-                        </h2>
-                        <p class="chapter-desc">Search verified airline inventory, real-time airfares, and direct flight routes.</p>
+                        <p class="av-section-sub-sm">Live inventory across airlines and global booking channels.</p>
                     </div>
 
                     <!-- Trip Type, Passengers & Cabin Class Controls -->
                     <div class="search-controls-bar">
-                        <!-- Trip Type Segmented Control -->
                         <div class="segmented-control" id="tripTypeControl" role="radiogroup" aria-label="Trip type">
-                            <button type="button" class="segment-btn active" data-trip="round_trip" id="btnRoundTrip">
-                                Round trip
-                            </button>
-                            <button type="button" class="segment-btn" data-trip="one_way" id="btnOneWay">
-                                One way
-                            </button>
-                            <button type="button" class="segment-btn" data-trip="multi_city" id="btnMultiCity">
-                                Multi-city
-                            </button>
+                            <button type="button" class="segment-btn active" data-trip="round_trip" id="btnRoundTrip">Round trip</button>
+                            <button type="button" class="segment-btn" data-trip="one_way" id="btnOneWay">One way</button>
+                            <button type="button" class="segment-btn" data-trip="multi_city" id="btnMultiCity">Multi-city</button>
                         </div>
 
                         <div class="search-options-group">
-                            <!-- Passenger Selector Popover -->
                             <div class="passenger-picker-wrapper" id="passengerPickerWrapper">
                                 <button type="button" class="passenger-trigger-btn" id="passengerTriggerBtn"
                                     aria-expanded="false" aria-haspopup="true">
@@ -539,8 +327,7 @@
                                     </svg>
                                     <span id="passengerSummaryText">1 Adult</span>
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                        class="chevron-indicator">
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chevron-indicator">
                                         <polyline points="6 9 12 15 18 9"></polyline>
                                     </svg>
                                 </button>
@@ -552,21 +339,12 @@
                                             <span class="passenger-type-desc">Age 12+</span>
                                         </div>
                                         <div class="passenger-stepper">
-                                            <button type="button" class="stepper-btn" id="btnAdultMinus"
-                                                aria-label="Decrease adults" disabled>
-                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
-                                                    stroke="currentColor" stroke-width="2">
-                                                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                                                </svg>
+                                            <button type="button" class="stepper-btn" id="btnAdultMinus" aria-label="Decrease adults" disabled>
+                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                                             </button>
                                             <span class="stepper-count" id="adultCountDisplay">1</span>
-                                            <button type="button" class="stepper-btn" id="btnAdultPlus"
-                                                aria-label="Increase adults">
-                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
-                                                    stroke="currentColor" stroke-width="2">
-                                                    <line x1="12" y1="5" x2="12" y2="19"></line>
-                                                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                                                </svg>
+                                            <button type="button" class="stepper-btn" id="btnAdultPlus" aria-label="Increase adults">
+                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                                             </button>
                                         </div>
                                     </div>
@@ -576,21 +354,12 @@
                                             <span class="passenger-type-desc">Age 2–11</span>
                                         </div>
                                         <div class="passenger-stepper">
-                                            <button type="button" class="stepper-btn" id="btnChildMinus"
-                                                aria-label="Decrease children" disabled>
-                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
-                                                    stroke="currentColor" stroke-width="2">
-                                                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                                                </svg>
+                                            <button type="button" class="stepper-btn" id="btnChildMinus" aria-label="Decrease children" disabled>
+                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                                             </button>
                                             <span class="stepper-count" id="childCountDisplay">0</span>
-                                            <button type="button" class="stepper-btn" id="btnChildPlus"
-                                                aria-label="Increase children">
-                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
-                                                    stroke="currentColor" stroke-width="2">
-                                                    <line x1="12" y1="5" x2="12" y2="19"></line>
-                                                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                                                </svg>
+                                            <button type="button" class="stepper-btn" id="btnChildPlus" aria-label="Increase children">
+                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                                             </button>
                                         </div>
                                     </div>
@@ -600,33 +369,22 @@
                                             <span class="passenger-type-desc">Under 2 (in lap)</span>
                                         </div>
                                         <div class="passenger-stepper">
-                                            <button type="button" class="stepper-btn" id="btnInfantMinus"
-                                                aria-label="Decrease infants" disabled>
-                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
-                                                    stroke="currentColor" stroke-width="2">
-                                                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                                                </svg>
+                                            <button type="button" class="stepper-btn" id="btnInfantMinus" aria-label="Decrease infants" disabled>
+                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                                             </button>
                                             <span class="stepper-count" id="infantCountDisplay">0</span>
-                                            <button type="button" class="stepper-btn" id="btnInfantPlus"
-                                                aria-label="Increase infants">
-                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
-                                                    stroke="currentColor" stroke-width="2">
-                                                    <line x1="12" y1="5" x2="12" y2="19"></line>
-                                                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                                                </svg>
+                                            <button type="button" class="stepper-btn" id="btnInfantPlus" aria-label="Increase infants">
+                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                                             </button>
                                         </div>
                                     </div>
                                     <div class="passenger-popover-footer">
                                         <span class="passenger-max-note">Max 9 passengers</span>
-                                        <button type="button" class="passenger-done-btn"
-                                            id="btnPassengerDone">Done</button>
+                                        <button type="button" class="passenger-done-btn" id="btnPassengerDone">Done</button>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Cabin Class Selector -->
                             <div class="class-picker-wrapper">
                                 <select id="travelClass" class="class-select" aria-label="Cabin Class">
                                     <option value="1">Economy</option>
@@ -637,796 +395,804 @@
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- SEARCH FORM -->
-                <form id="searchForm" novalidate>
-                    <!-- Hidden fallback passengers input -->
-                    <input type="hidden" id="passengers" value="1">
-                    <input type="hidden" id="tripTypeInput" name="trip_type" value="round_trip">
-                    <!-- Standard Flight Inputs (One-way and Round-trip) -->
-                    <div id="standardFlightInputs">
-                        <div class="search-grid">
+                    <!-- SEARCH FORM -->
+                    <form id="searchForm" novalidate>
+                        <input type="hidden" id="passengers" value="1">
+                        <input type="hidden" id="tripTypeInput" name="trip_type" value="round_trip">
 
-                            <!-- ORIGIN (FROM) -->
-                            <div class="field-group field-origin">
-                                <label for="departure" class="field-label">
-                                    <span class="label-idx font-mono">DEP</span>
-                                    <span>Origin City or Airport</span>
-                                </label>
-                                <div class="airport-input-wrapper">
-                                    <span class="input-icon">
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                                            stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <circle cx="12" cy="12" r="10"></circle>
-                                            <circle cx="12" cy="12" r="3"></circle>
-                                        </svg>
-                                    </span>
-                                    <input id="departure" type="text" placeholder="Enter origin city or airport"
-                                        autocomplete="off" required>
-                                    <div id="departureSuggestions" class="airport-suggestions" role="listbox"></div>
-                                </div>
-
-                                <!-- NEARBY DEPARTURE -->
-                                <div class="nearby-option">
-                                    <label class="checkbox-chip">
-                                        <input type="checkbox" id="nearbyDeparture">
-                                        <span class="checkbox-visual">
-                                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none"
-                                                stroke="currentColor" stroke-width="3" stroke-linecap="round"
-                                                stroke-linejoin="round">
-                                                <polyline points="20 6 9 17 4 12"></polyline>
+                        <div id="standardFlightInputs">
+                            <div class="search-grid">
+                                <div class="field-group field-origin">
+                                    <label for="departure" class="field-label">
+                                        <span class="label-idx font-mono">FROM</span>
+                                        <span>Origin City or Airport</span>
+                                    </label>
+                                    <div class="airport-input-wrapper">
+                                        <span class="input-icon">
+                                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="12" cy="12" r="10"></circle>
+                                                <circle cx="12" cy="12" r="3"></circle>
                                             </svg>
                                         </span>
-                                        <span class="checkbox-label">Include nearby airports (+100 km)</span>
+                                        <input id="departure" type="text" placeholder="Enter origin city or airport" autocomplete="off" required>
+                                        <div id="departureSuggestions" class="airport-suggestions" role="listbox"></div>
+                                    </div>
+                                    <div class="nearby-option">
+                                        <label class="checkbox-chip">
+                                            <input type="checkbox" id="nearbyDeparture">
+                                            <span class="checkbox-visual">
+                                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                            </span>
+                                            <span class="checkbox-label">Include nearby airports (+100 km)</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="swap-action-wrapper">
+                                    <button type="button" id="swapAirports" class="swap-btn"
+                                        title="Swap origin and destination" aria-label="Swap origin and destination">
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M8 3 4 7l4 4" />
+                                            <path d="M4 7h16" />
+                                            <path d="m16 21 4-4-4-4" />
+                                            <path d="M20 17H4" />
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <div class="field-group field-destination">
+                                    <label for="arrival" class="field-label">
+                                        <span class="label-idx font-mono">TO</span>
+                                        <span>Destination City or Airport</span>
                                     </label>
+                                    <div class="airport-input-wrapper">
+                                        <span class="input-icon">
+                                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path>
+                                                <circle cx="12" cy="10" r="3"></circle>
+                                            </svg>
+                                        </span>
+                                        <input id="arrival" type="text" placeholder="Enter destination city or airport" autocomplete="off" required>
+                                        <div id="arrivalSuggestions" class="airport-suggestions" role="listbox"></div>
+                                    </div>
+                                    <div class="nearby-option">
+                                        <label class="checkbox-chip">
+                                            <input type="checkbox" id="nearbyArrival">
+                                            <span class="checkbox-visual">
+                                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                            </span>
+                                            <span class="checkbox-label">Include nearby airports</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="field-group field-date">
+                                    <label for="outbound_date" class="field-label">
+                                        <span class="label-idx font-mono">DEP</span>
+                                        <span>Departure</span>
+                                    </label>
+                                    <div class="date-input-wrapper">
+                                        <span class="input-icon">
+                                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                                            </svg>
+                                        </span>
+                                        <input id="outbound_date" type="date" required min="" placeholder="Select departure date" aria-label="Select departure date">
+                                    </div>
+                                </div>
+
+                                <div class="field-group field-date" id="returnDateFieldGroup">
+                                    <label for="return_date" class="field-label">
+                                        <span class="label-idx font-mono">RET</span>
+                                        <span>Return</span>
+                                    </label>
+                                    <div class="date-input-wrapper">
+                                        <span class="input-icon">
+                                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                                            </svg>
+                                        </span>
+                                        <input id="return_date" type="date" min="" placeholder="Select return date" aria-label="Select return date">
+                                    </div>
                                 </div>
                             </div>
+                        </div>
 
-                            <!-- SWAP BUTTON WITH INTERACTIVE ROUTE CONNECTOR -->
-                            <div class="swap-action-wrapper">
-                                <svg class="interactive-route-connector" viewBox="0 0 60 20" fill="none" aria-hidden="true">
-                                    <path class="route-line-track" d="M 5 10 Q 30 2 55 10" />
-                                    <path class="route-line-pulse" d="M 5 10 Q 30 2 55 10" />
-                                </svg>
-                                <button type="button" id="swapAirports" class="swap-btn"
-                                    title="Swap origin and destination" aria-label="Swap origin and destination">
-                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
-                                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                                        stroke-linejoin="round">
-                                        <path d="M8 3 4 7l4 4" />
-                                        <path d="M4 7h16" />
-                                        <path d="m16 21 4-4-4-4" />
-                                        <path d="M20 17H4" />
+                        <div id="multiCityContainer" class="multi-city-container" style="display: none;">
+                            <div class="multi-city-header">
+                                <div class="multi-city-info">
+                                    <span class="multi-city-title">Multi-City Legs</span>
+                                    <span class="multi-city-counter" id="multiCityLegCountBadge">2 of 5 legs</span>
+                                </div>
+                                <button type="button" class="btn-add-leg" id="btnAddLeg">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
                                     </svg>
+                                    <span>Add flight leg</span>
                                 </button>
                             </div>
-
-                            <!-- DESTINATION (TO) -->
-                            <div class="field-group field-destination">
-                                <label for="arrival" class="field-label">
-                                    <span class="label-idx font-mono">ARR</span>
-                                    <span>Destination City or Airport</span>
-                                </label>
-                                <div class="airport-input-wrapper">
-                                    <span class="input-icon">
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                                            stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z">
-                                            </path>
-                                            <circle cx="12" cy="10" r="3"></circle>
-                                        </svg>
-                                    </span>
-                                    <input id="arrival" type="text" placeholder="Enter destination city or airport"
-                                        autocomplete="off" required>
-                                    <div id="arrivalSuggestions" class="airport-suggestions" role="listbox"></div>
-                                </div>
-
-                                <!-- NEARBY ARRIVAL -->
-                                <div class="nearby-option">
-                                    <label class="checkbox-chip">
-                                        <input type="checkbox" id="nearbyArrival">
-                                        <span class="checkbox-visual">
-                                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none"
-                                                stroke="currentColor" stroke-width="3" stroke-linecap="round"
-                                                stroke-linejoin="round">
-                                                <polyline points="20 6 9 17 4 12"></polyline>
-                                            </svg>
-                                        </span>
-                                        <span class="checkbox-label">Include nearby airports</span>
-                                    </label>
-                                </div>
-                            </div>
-
-                            <!-- DEPARTURE DATE -->
-                            <div class="field-group field-date">
-                                <label for="outbound_date" class="field-label">
-                                    <span class="label-idx font-mono">DATE</span>
-                                    <span>Departure</span>
-                                </label>
-                                <div class="date-input-wrapper">
-                                    <span class="input-icon">
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                                            stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                                            <line x1="16" y1="2" x2="16" y2="6"></line>
-                                            <line x1="8" y1="2" x2="8" y2="6"></line>
-                                            <line x1="3" y1="10" x2="21" y2="10"></line>
-                                        </svg>
-                                    </span>
-                                    <input id="outbound_date" type="date" required min="" placeholder="Select departure date" aria-label="Select departure date">
-                                </div>
-                            </div>
-
-                            <!-- RETURN DATE -->
-                            <div class="field-group field-date" id="returnDateFieldGroup">
-                                <label for="return_date" class="field-label">
-                                    <span class="label-idx font-mono">RET</span>
-                                    <span>Return</span>
-                                </label>
-                                <div class="date-input-wrapper">
-                                    <span class="input-icon">
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                                            stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                                            <line x1="16" y1="2" x2="16" y2="6"></line>
-                                            <line x1="8" y1="2" x2="8" y2="6"></line>
-                                            <line x1="3" y1="10" x2="21" y2="10"></line>
-                                        </svg>
-                                    </span>
-                                    <input id="return_date" type="date" min="" placeholder="Select return date" aria-label="Select return date">
-                                </div>
-                            </div>
-
+                            <div id="multiCityLegsList" class="multi-city-legs-list"></div>
                         </div>
-                    </div>
 
-                    <!-- Multi-City Container -->
-                    <div id="multiCityContainer" class="multi-city-container" style="display: none;">
-                        <div class="multi-city-header">
-                            <div class="multi-city-info">
-                                <span class="multi-city-title">Flight Legs</span>
-                                <span class="multi-city-counter" id="multiCityLegCountBadge">2 of 5 legs</span>
-                            </div>
-                            <button type="button" class="btn-add-leg" id="btnAddLeg">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <line x1="12" y1="5" x2="12" y2="19"></line>
-                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <div class="search-submit-bar">
+                            <button type="submit" id="searchSubmitBtn" class="primary-btn search-launch-btn av-btn-dark">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                                 </svg>
-                                <span>Add flight leg</span>
+                                <span>Search Verified Fares</span>
                             </button>
                         </div>
-                        <div id="multiCityLegsList" class="multi-city-legs-list">
-                            <!-- Populated dynamically -->
+                    </form>
+
+                    <div id="statusWrapper" class="status-wrapper" style="display: none;">
+                        <div class="status-indicator-dot"></div>
+                        <p id="status" class="status" role="status" aria-live="polite"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             LIVE FLIGHT RESULTS & COMPARISON WORKSPACE
+        ====================================================== -->
+        <section class="av-workspace-section" id="results-section">
+            <div class="av-container">
+                <div class="av-workspace-head">
+                    <div>
+                        <div class="av-eyebrow-pill">
+                            <span class="av-dot-solid"></span>
+                            <span>REAL-TIME OFFERS</span>
+                        </div>
+                        <h2 class="av-section-title-sm">Available flights</h2>
+                        <p id="resultSummary" class="av-section-sub-sm">Search above to inspect live airline schedules and verified fares.</p>
+                    </div>
+                </div>
+
+                <div id="flightStatusStrip" class="flight-status-strip" style="display: none; margin-bottom: 24px;">
+                    <div class="status-strip-left">
+                        <span class="status-pulse-dot" id="statusStripPulse"></span>
+                        <div class="status-route-meta">
+                            <span class="status-route-name font-mono" id="statusStripRoute"></span>
+                            <span class="status-provider-tag font-mono" id="statusStripProvider"></span>
+                        </div>
+                    </div>
+                    <div class="status-strip-right">
+                        <div class="status-metric-group" id="statusStripPriceGroup">
+                            <span class="metric-label font-mono">OBSERVED FARE</span>
+                            <span class="metric-value font-mono" id="statusStripPrice"></span>
+                        </div>
+                        <div class="status-metric-group" id="statusStripCacheGroup" style="display: none;">
+                            <span class="metric-label font-mono">RETRIEVAL</span>
+                            <span class="metric-value font-mono" id="statusStripCacheTime"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="flightFilters" class="flight-filters" style="display: none;">
+                    <div class="filter-group">
+                        <label for="sortFlights">Sort by</label>
+                        <div class="select-styled">
+                            <select id="sortFlights">
+                                <option value="cheapest">Cheapest</option>
+                                <option value="fastest">Fastest</option>
+                            </select>
+                            <span class="select-arrow">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
                         </div>
                     </div>
 
-                    <!-- SUBMIT BAR -->
-                    <div class="search-submit-bar">
-                        <button type="submit" id="searchSubmitBtn" class="primary-btn search-launch-btn">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <div class="filter-group">
+                        <label>Stops</label>
+                        <div class="filter-options">
+                            <label class="filter-pill"><input type="checkbox" id="filterNonstop"><span>Non-stop</span></label>
+                            <label class="filter-pill"><input type="checkbox" id="filterOneStop"><span>1 stop</span></label>
+                            <label class="filter-pill"><input type="checkbox" id="filterTwoPlus"><span>2+ stops</span></label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="maxPrice">Maximum price</label>
+                        <div class="price-input-wrapper">
+                            <span class="currency-prefix">&#8377;</span>
+                            <input id="maxPrice" type="number" min="0" placeholder="25,000">
+                        </div>
+                    </div>
+
+                    <div class="filter-group airline-filter-group">
+                        <div class="airline-filter-title">Airlines</div>
+                        <div id="airlineFilters" class="airline-filters"></div>
+                    </div>
+
+                    <div class="filter-group reset-group">
+                        <button type="button" id="resetFilters" class="reset-filter-btn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="1 4 1 10 7 10"></polyline>
+                                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
                             </svg>
-                            <span>Search Verified Fares</span>
+                            <span>Reset</span>
                         </button>
                     </div>
-                </form>
-
-                <!-- SEARCH STATUS -->
-                <div id="statusWrapper" class="status-wrapper" style="display: none;">
-                    <div class="status-indicator-dot"></div>
-                    <p id="status" class="status" role="status" aria-live="polite"></p>
-                </div>
-            </div>
-        </div>
-
-
-        <!-- =====================================================
-             CHAPTER 04: FLIGHT RESULTS IN MOTION
-        ====================================================== -->
-                <!-- CHAPTER 04: FLIGHT RESULTS IN MOTION -->
-                <div class="cinema-layer" data-chapter="3">
-                    <span id="results-section" class="sr-only">Results Anchor</span>
-            <div class="chapter-watermark" aria-hidden="true">CH. 04 // FLIGHT RESULTS</div>
-            <div class="results-header">
-                <div>
-                    <div class="section-badge-minimal">
-                        <span class="badge-index">04</span>
-                        <span class="badge-title">REAL-TIME FLIGHT OFFERS</span>
-                    </div>
-                    <h2 class="chapter-heading">Available flights</h2>
-                    <p id="resultSummary" class="chapter-desc">Search to see available flights and intelligent route comparisons.</p>
-                </div>
-            </div>
-
-            <!-- FLIGHT INTELLIGENCE STATUS STRIP -->
-            <div id="flightStatusStrip" class="flight-status-strip glass-panel" style="display: none; margin-bottom: 24px;">
-                <div class="status-strip-left">
-                    <span class="status-pulse-dot" id="statusStripPulse"></span>
-                    <div class="status-route-meta">
-                        <span class="status-route-name font-mono" id="statusStripRoute"></span>
-                        <span class="status-provider-tag font-mono" id="statusStripProvider"></span>
-                    </div>
-                </div>
-                <div class="status-strip-right">
-                    <div class="status-metric-group" id="statusStripPriceGroup">
-                        <span class="metric-label font-mono">OBSERVED FARE</span>
-                        <span class="metric-value font-mono text-gold" id="statusStripPrice"></span>
-                    </div>
-                    <div class="status-metric-group" id="statusStripCacheGroup" style="display: none;">
-                        <span class="metric-label font-mono">RETRIEVAL</span>
-                        <span class="metric-value font-mono" id="statusStripCacheTime"></span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- FILTER BAR -->
-            <div id="flightFilters" class="flight-filters" style="display: none;">
-                <!-- SORT -->
-                <div class="filter-group">
-                    <label for="sortFlights">Sort by</label>
-                    <div class="select-styled">
-                        <select id="sortFlights">
-                            <option value="cheapest">Cheapest</option>
-                            <option value="fastest">Fastest</option>
-                        </select>
-                        <span class="select-arrow">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
-                        </span>
-                    </div>
                 </div>
 
-                <!-- STOPS -->
-                <div class="filter-group">
-                    <label>Stops</label>
-                    <div class="filter-options">
-                        <label class="filter-pill">
-                            <input type="checkbox" id="filterNonstop">
-                            <span>Non-stop</span>
-                        </label>
-                        <label class="filter-pill">
-                            <input type="checkbox" id="filterOneStop">
-                            <span>1 stop</span>
-                        </label>
-                        <label class="filter-pill">
-                            <input type="checkbox" id="filterTwoPlus">
-                            <span>2+ stops</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- MAX PRICE -->
-                <div class="filter-group">
-                    <label for="maxPrice">Maximum price</label>
-                    <div class="price-input-wrapper">
-                        <span class="currency-prefix">&#8377;</span>
-                        <input id="maxPrice" type="number" min="0" placeholder="25,000">
-                    </div>
-                </div>
-
-                <!-- AIRLINES -->
-                <div class="filter-group airline-filter-group">
-                    <div class="airline-filter-title">Airlines</div>
-                    <div id="airlineFilters" class="airline-filters"></div>
-                </div>
-
-                <!-- RESET -->
-                <div class="filter-group reset-group">
-                    <button type="button" id="resetFilters" class="reset-filter-btn">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="1 4 1 10 7 10"></polyline>
-                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                <div id="resultsIdlePrompt" class="av-idle-card">
+                    <span class="av-idle-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path>
                         </svg>
-                        <span>Reset</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- RESULTS AWAITING SEARCH IDLE PROMPT -->
-            <div id="resultsIdlePrompt" class="results-idle-prompt spatial-glass-panel" style="text-align: center; max-width: 620px; margin: 32px auto 0; padding: 40px 28px;">
-                <div class="section-badge-minimal" style="margin: 0 auto 14px;">
-                    <span class="badge-index">04</span>
-                    <span class="badge-title">REAL-TIME INVENTORY SEARCH</span>
-                </div>
-                <h3 class="font-serif" style="font-size: clamp(1.6rem, 2.8vw, 2.2rem); font-weight: 300; margin-bottom: 12px; color: var(--text-primary);">
-                    No flight route queried yet
-                </h3>
-                <p class="chapter-desc" style="max-width: 500px; margin: 0 auto 24px; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6;">
-                    Configure your journey in the flight search instrument to inspect live airline inventories, non-stop schedules, and comprehensive fare comparisons.
-                </p>
-                <button type="button" class="cta-primary" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 auto;" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(2) : null">
-                    <span>Configure Flight Search</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                </button>
-            </div>
-
-            <!-- RESULTS LIST -->
-            <div id="results" class="results-container"></div>
-        </div>
-
-
-        <!-- =====================================================
-             CHAPTER 05: THE FARE COMPARISON CHAMBER
-        ====================================================== -->
-                <!-- CHAPTER 05: THE FARE COMPARISON CHAMBER -->
-                <div class="cinema-layer" data-chapter="4">
-                    <div class="chapter-watermark" aria-hidden="true">CH. 05 // FARE COMPARISON</div>
-
-            <!-- Idle Chamber Intro (visible until active flight comparison) -->
-            <div id="comparisonIdlePrompt" class="comparison-idle-prompt" style="text-align: center; padding: 48px 24px;">
-                <div class="section-badge-minimal" style="margin: 0 auto 16px;">
-                    <span class="badge-index">05</span>
-                    <span class="badge-title">MULTI-AIRLINE FARE COMPARISON</span>
-                </div>
-                <h2 class="chapter-heading" style="margin-bottom: 12px;">Compare Airline Fares</h2>
-                <p class="chapter-desc" style="max-width: 540px; margin: 0 auto 24px;">Select any flight from your search results to compare verified booking channels, seat classes, and baggage inclusions side by side.</p>
-                <button type="button" class="cta-secondary" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(2) : null">Search Flights to Compare</button>
-            </div>
-
-            <!-- Active Comparison Chamber Container -->
-            <div id="comparison-section" class="comparison-active-wrap" style="display: none;">
-                <!-- BACK NAVIGATION BAR -->
-                <div class="comparison-nav-bar" id="comparisonNavBar">
-                    <button type="button" id="btnBackToResults" class="back-to-results-btn" title="Back to flight results">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="19" y1="12" x2="5" y2="12"></line>
-                            <polyline points="12 19 5 12 12 5"></polyline>
-                        </svg>
-                        <span>Back to all flight results</span>
-                    </button>
-                </div>
-
-                <!-- SELECTED FLIGHT SUMMARY HERO -->
-                <div class="selected-flight-summary-card" id="selectedFlightSummaryCard" style="display: none;">
-                    <!-- Populated dynamically with exact itinerary -->
-                </div>
-
-                <!-- EXACT FLIGHT OFFERS HEADER -->
-                <div class="exact-offers-header" id="exactOffersHeader" style="display: none;">
-                    <div class="section-badge-minimal">
-                        <span class="badge-index">ARBITRAGE</span>
-                        <span class="badge-title">BOOKING PROVIDER COMPARISON</span>
-                    </div>
-                    <h2 class="chapter-heading">Compare booking prices</h2>
-                    <p id="exactOffersSubhead" class="chapter-desc">Live verified offers for this exact itinerary across authorized booking channels.</p>
-                </div>
-
-                <!-- EXACT FLIGHT OFFERS TABLE / CARDS -->
-                <div id="exactFlightOffersContainer" class="exact-flight-offers-container" style="display: none;"></div>
-
-                <div class="comparison-header" id="allComparisonsHeader">
-                    <div class="comparison-header-content">
-                        <div class="section-badge-minimal">
-                            <span class="badge-index">DISCRETION</span>
-                            <span class="badge-title">MULTI-PROVIDER INTELLIGENCE</span>
-                        </div>
-                        <h2 id="comparisonSectionTitle" class="chapter-heading">Compare prices across providers</h2>
-                        <p id="comparisonSummary" class="chapter-desc">Compare real offers for equivalent flight schedules across airlines and booking platforms.</p>
-                    </div>
-
-                    <!-- Comparison View Segmented Controls & Sort -->
-                    <div class="comparison-controls-bar">
-                        <div class="segmented-control" id="comparisonViewControl" role="radiogroup"
-                            aria-label="Comparison view mode">
-                            <button type="button" class="segment-btn active" data-view="grouped" id="btnViewGrouped">
-                                Grouped by flight
-                            </button>
-                            <button type="button" class="segment-btn" data-view="table" id="btnViewTable">
-                                Comparison table
-                            </button>
-                        </div>
-
-                        <div class="comparison-sort-wrapper">
-                            <label for="sortComparison" class="sr-only">Sort comparison</label>
-                            <div class="select-styled compact-select">
-                                <select id="sortComparison" aria-label="Sort comparison">
-                                    <option value="cheapest">Price: Low to High</option>
-                                    <option value="fastest">Duration: Short to Long</option>
-                                </select>
-                                <span class="select-arrow">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="6 9 12 15 18 9"></polyline>
-                                    </svg>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PROVIDER TRANSPARENCY CARD -->
-                <div class="provider-transparency-card" id="providerTransparencyCard">
-                    <div class="transparency-header">
-                        <div class="transparency-title">
-                            <span class="live-dot pulse"></span>
-                            <span id="providerCountSummary">Comparing booking providers</span>
-                        </div>
-                        <div class="provider-stats-pill" id="providerSavingsPill">
-                            <span class="savings-amount" id="savingsAmountText">Potential savings available</span>
-                        </div>
-                    </div>
-                    <div class="provider-status-chips" id="providerStatusChips"></div>
-                    <div class="provider-notice-message" id="providerNoticeMessage" style="display: none;"></div>
-                </div>
-
-                <!-- PROVIDER FILTER CHIPS -->
-                <div class="provider-filter-wrapper">
-                    <span class="filter-label font-mono">FILTER CHANNEL:</span>
-                    <div class="provider-chips-scroll" id="providerFilterChips">
-                        <button type="button" class="provider-chip active" data-provider="all">All providers</button>
-                    </div>
-                </div>
-
-                <!-- COMPARISON GROUPED FLIGHTS VIEW -->
-                <div id="comparisonGroupedContainer" class="comparison-grouped-container"></div>
-
-                <!-- COMPARISON ALL OFFERS TABLE -->
-                <div id="comparisonTableContainer" class="comparison-table-wrapper" style="display: none;">
-                    <table class="comparison-table" id="comparisonTable">
-                        <thead>
-                            <tr>
-                                <th>Airline & Flight</th>
-                                <th>Schedule & Route</th>
-                                <th>Stops</th>
-                                <th>Provider</th>
-                                <th>Baggage</th>
-                                <th>Total Price</th>
-                                <th>Booking</th>
-                            </tr>
-                        </thead>
-                        <tbody id="comparisonTableBody"></tbody>
-                    </table>
-                </div>
-            </div><!-- /#comparison-section -->
-        </div>
-
-
-        <!-- =====================================================
-             CHAPTER 06: THE PRICE TRACKING OBSERVATORY
-        ====================================================== -->
-                <!-- CHAPTER 06: THE PRICE TRACKING OBSERVATORY -->
-                <div class="cinema-layer" data-chapter="5">
-                    <span id="tracked-section" class="sr-only">Tracking Anchor</span>
-            <span id="trends-section" class="sr-only">Trends Anchor</span>
-            <div class="chapter-watermark" aria-hidden="true">CH. 06 // PRICE TRACKING</div>
-
-            <!-- PRICE TRACKING CARD -->
-            <div class="track-card spatial-glass-panel" id="track-card">
-                <div class="track-card-header">
-                    <div class="section-badge-minimal">
-                        <span class="badge-index">06</span>
-                        <span class="badge-title">INTELLIGENT FARE TRACKING</span>
-                    </div>
-                    <h2 class="chapter-heading">Want us to watch this flight?</h2>
-                    <p class="chapter-desc">Set a target price and receive instant notifications when the fare reaches it.</p>
-                </div>
-
-                <!-- TRACK FORM -->
-                <form id="trackForm">
-                    <div class="track-grid">
-                        <!-- TARGET PRICE -->
-                        <div class="field-group">
-                            <label for="target_price" class="field-label">
-                                <span class="label-idx font-mono">TARGET</span>
-                                <span>Desired Target Price (&#8377;)</span>
-                            </label>
-                            <div class="price-input-wrapper">
-                                <span class="currency-prefix">&#8377;</span>
-                                <input id="target_price" type="number" min="1" placeholder="8,000" required>
-                            </div>
-                        </div>
-
-                        <!-- EMAIL -->
-                        <div class="field-group">
-                            <label for="email" class="field-label">
-                                <span class="label-idx font-mono">DISPATCH</span>
-                                <span>Email for Price Drop Alerts</span>
-                            </label>
-                            <div class="airport-input-wrapper">
-                                <span class="input-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                                        <path
-                                            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
-                                        </path>
-                                        <polyline points="22,6 12,13 2,6"></polyline>
-                                    </svg>
-                                </span>
-                                <input id="email" type="email" placeholder="concierge@atelier.com" required>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- TRACK BUTTON -->
-                    <button type="submit" class="primary-btn track-submit-btn">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-                        </svg>
-                        <span>Arm Price Radar</span>
-                    </button>
-                </form>
-
-                <!-- TRACKING STATUS -->
-                <p id="trackStatus" class="status" role="status" aria-live="polite"></p>
-            </div>
-
-            <!-- DASHBOARD METRIC CARDS WITH 3D SPATIAL INTERACTION -->
-            <div class="price-watch-header">
-                <div class="section-badge-minimal">
-                    <span class="badge-index">LIVE FARES</span>
-                    <span class="badge-title">YOUR TRACKED FLIGHTS</span>
-                </div>
-                <h2 class="chapter-heading">Price watch</h2>
-                <p class="chapter-desc">Your saved routes, price movements, and target fares — all in one place.</p>
-            </div>
-
-            <div id="dashboard-metrics" class="metrics-grid">
-                <!-- Metric 1: Active Routes -->
-                <div class="metric-card" data-tilt="true" tabindex="0" role="region" aria-label="Active routes metric">
-                    <div class="metric-header">
-                        <span class="metric-title">Active routes</span>
-                        <span class="metric-icon" aria-hidden="true">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <polyline points="12 6 12 12 16 14"></polyline>
-                            </svg>
-                        </span>
-                    </div>
-                    <div class="metric-value font-mono" id="metricActiveRoutes">0</div>
-                    <div class="metric-subtitle">Routes being monitored</div>
-                </div>
-
-                <!-- Metric 2: Lowest Tracked Price -->
-                <div class="metric-card" data-tilt="true" tabindex="0" role="region"
-                    aria-label="Lowest tracked price metric">
-                    <div class="metric-header">
-                        <span class="metric-title">Lowest tracked price</span>
-                        <span class="metric-icon" aria-hidden="true">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
-                                <polyline points="16 7 22 7 22 13"></polyline>
-                            </svg>
-                        </span>
-                    </div>
-                    <div class="metric-value font-mono" id="metricLowestPrice">&#8212;</div>
-                    <div class="metric-subtitle">Lowest price across saved routes</div>
-                </div>
-
-                <!-- Metric 3: Target Goal Status -->
-                <div class="metric-card" data-tilt="true" tabindex="0" role="region"
-                    aria-label="Target goal status metric">
-                    <div class="metric-header">
-                        <span class="metric-title">Target goal status</span>
-                        <span class="metric-icon" aria-hidden="true">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <circle cx="12" cy="12" r="6"></circle>
-                                <circle cx="12" cy="12" r="2"></circle>
-                            </svg>
-                        </span>
-                    </div>
-                    <div class="metric-value font-mono" id="metricTargetStatus">&#8212;</div>
-                    <div class="metric-subtitle">Routes at or below target</div>
-                </div>
-
-                <!-- Metric 4: Radar Status -->
-                <div class="metric-card" data-tilt="true" tabindex="0" role="region" aria-label="Radar status metric">
-                    <div class="metric-header">
-                        <span class="metric-title">Radar status</span>
-                        <span class="metric-icon" aria-hidden="true">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z">
-                                </path>
-                                <path d="M12 6a6 6 0 1 0 6 6 6 6 0 0 0-6-6zm0 10a4 4 0 1 1 4-4 4 4 0 0 1-4 4z"></path>
-                            </svg>
-                        </span>
-                    </div>
-                    <div class="metric-value radar-status-val font-mono" id="metricRadarStatus">
-                        <span class="status-dot status-active" id="radarStatusDot"></span>
-                        <span id="radarStatusText">Active</span>
-                    </div>
-                    <div class="metric-subtitle" id="metricRadarSubtitle">Automated price checks</div>
-                </div>
-            </div>
-
-            <!-- TRACKED FLIGHTS LIST -->
-            <div id="tracked" class="tracked-list">
-                <div class="tracked-skeleton">
-                    <div class="skeleton-line title"></div>
-                    <div class="skeleton-line meta"></div>
-                </div>
-            </div>
-            <!-- CHAPTER 06 PART B: TEMPORAL PRICE CHRONICLE & VOLATILITY -->
-            <div class="trends-card spatial-glass-panel" style="margin-top: 48px;">
-                <div class="trends-header">
+                    </span>
                     <div>
-                        <div class="section-badge-minimal">
-                            <span class="badge-index">06 // VOLATILITY</span>
-                            <span class="badge-title">TEMPORAL PRICE RADAR</span>
-                        </div>
-                        <h2 class="chapter-heading">Seasonal fare dynamics</h2>
-                        <p class="chapter-desc">
-                            Historical volatility and predictive low-fare projection model across major international flight corridors.
-                        </p>
-                    </div>
-                    <div class="trend-stats-summary font-mono">
-                        <div class="trend-stat-box">
-                            <span class="stat-tag">PREDICTED TROUGH</span>
-                            <span class="stat-number accent-gold">NOV 25 · ₹ 36,200</span>
-                        </div>
-                        <div class="trend-stat-box">
-                            <span class="stat-tag">VOLATILITY INDEX</span>
-                            <span class="stat-number">± 8.4% (MILD)</span>
-                        </div>
+                        <h3 class="av-idle-title">Ready when you are</h3>
+                        <p class="av-idle-desc">Enter your origin, destination, and dates above to compare live airline fares and non-stop options.</p>
                     </div>
                 </div>
 
-                <div class="trend-chart-canvas-wrapper">
-                    <canvas id="priceTrendCanvas" height="280"></canvas>
-                </div>
-            </div>
-        </div>
+                <div id="results" class="results-container"></div>
 
-
-        <!-- =====================================================
-             CHAPTER 07: THE RETURN (EPILOGUE & QUIET LUXURY PAVILION)
-        ====================================================== -->
-                <!-- CHAPTER 07: THE RETURN (EPILOGUE & QUIET LUXURY PAVILION) -->
-                <div class="cinema-layer" data-chapter="6">
-                    <footer class="luxury-footer">
-                    <span id="return-anchor" class="sr-only">Return Epilogue Anchor</span>
-            <div class="return-nav-cluster" role="navigation" aria-label="Quick Return Routes">
-                <button type="button" class="return-chip" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(0) : null">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
-                    <span>Discover</span>
-                </button>
-                <button type="button" class="return-chip" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(1) : null">
-                    <span>Destinations</span>
-                </button>
-                <button type="button" class="return-chip" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(2) : null">
-                    <span>Search Flights</span>
-                </button>
-                <button type="button" class="return-chip" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(3) : null">
-                    <span>Flight Results</span>
-                </button>
-                <button type="button" class="return-chip" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(4) : null">
-                    <span>Compare Fares</span>
-                </button>
-                <button type="button" class="return-chip" onclick="window.SkyTrackerCinema ? window.SkyTrackerCinema.jumpToChapter(5) : null">
-                    <span>Track Prices</span>
-                </button>
-            </div>
-
-            <div class="footer-grid">
-                <!-- Col 1: Brand & Philosophy -->
-                <div class="footer-brand-col">
-                    <div class="brand-monogram">
-                        <span class="brand-glyph" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="currentColor">
-                                <ellipse cx="24" cy="24" rx="19" ry="8.5" transform="rotate(-28 24 24)" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                                <path d="M 33 13 C 26 8, 16 11, 16 19 C 16 26, 32 22, 32 29 C 32 37, 22 40, 15 35" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                                <circle cx="34" cy="15" r="2.2" fill="currentColor"/>
+                <!-- COMPARISON CHAMBER -->
+                <div id="comparisonIdlePrompt" style="display: none;"></div>
+                <div id="comparison-section" class="comparison-active-wrap" style="display: none; margin-top: 32px;">
+                    <div class="comparison-nav-bar" id="comparisonNavBar">
+                        <button type="button" id="btnBackToResults" class="back-to-results-btn" title="Back to flight results">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="19" y1="12" x2="5" y2="12"></line>
+                                <polyline points="12 19 5 12 12 5"></polyline>
                             </svg>
-                        </span>
-                        <span class="brand-text">
-                            <span class="brand-name">SKYTRACKER</span>
-                            <span class="brand-sub">FLIGHT INTELLIGENCE</span>
-                        </span>
+                            <span>Back to all flight results</span>
+                        </button>
                     </div>
 
-                    <p class="footer-philosophy font-sans" style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-top: 14px; max-width: 320px;">
-                        Minimalist flight intelligence engineered for quiet luxury travel, multi-provider airline fare comparisons, and route intelligence.
-                    </p>
+                    <div class="selected-flight-summary-card" id="selectedFlightSummaryCard" style="display: none;"></div>
 
-                    <p class="footer-accreditation font-mono" style="font-size: 0.68rem; color: var(--text-tertiary); margin-top: 16px; letter-spacing: 0.08em;">
-                        SKYTRACKER FLIGHT INTELLIGENCE · DESIGNED FOR EFFORTLESS NAVIGATION.
-                    </p>
-                </div>
+                    <div class="exact-offers-header" id="exactOffersHeader" style="display: none;">
+                        <h2 class="av-section-title-sm">Compare booking prices</h2>
+                        <p id="exactOffersSubhead" class="av-section-sub-sm">Live verified offers for this exact itinerary across booking channels.</p>
+                    </div>
 
-                <!-- Col 2: Worldwide Real-Time Clocks -->
-                <div class="footer-clocks-col">
-                    <span class="footer-col-title font-mono">WORLDWIDE CHRONOMETERS</span>
-                    <div class="clock-rows font-mono">
-                        <div class="clock-row">
-                            <span class="city-name">TOKYO (JST)</span>
-                            <span class="city-time" id="clockTokyo">--:--:--</span>
+                    <div id="exactFlightOffersContainer" class="exact-flight-offers-container" style="display: none;"></div>
+
+                    <div class="comparison-header" id="allComparisonsHeader">
+                        <div class="comparison-header-content">
+                            <h2 id="comparisonSectionTitle" class="av-section-title-sm">Compare prices across providers</h2>
+                            <p id="comparisonSummary" class="av-section-sub-sm">Compare real offers for equivalent flight schedules across airlines and booking platforms.</p>
                         </div>
-                        <div class="clock-row">
-                            <span class="city-name">LONDON (GMT)</span>
-                            <span class="city-time" id="clockLondon">--:--:--</span>
-                        </div>
-                        <div class="clock-row">
-                            <span class="city-name">NEW YORK (EST)</span>
-                            <span class="city-time" id="clockNewYork">--:--:--</span>
-                        </div>
-                        <div class="clock-row">
-                            <span class="city-name">PARIS (CET)</span>
-                            <span class="city-time" id="clockParis">--:--:--</span>
+
+                        <div class="comparison-controls-bar">
+                            <div class="segmented-control" id="comparisonViewControl" role="radiogroup" aria-label="Comparison view mode">
+                                <button type="button" class="segment-btn active" data-view="grouped" id="btnViewGrouped">Grouped by flight</button>
+                                <button type="button" class="segment-btn" data-view="table" id="btnViewTable">Comparison table</button>
+                            </div>
+                            <div class="comparison-sort-wrapper">
+                                <label for="sortComparison" class="sr-only">Sort comparison</label>
+                                <div class="select-styled compact-select">
+                                    <select id="sortComparison" aria-label="Sort comparison">
+                                        <option value="cheapest">Price: Low to High</option>
+                                        <option value="fastest">Duration: Short to Long</option>
+                                    </select>
+                                    <span class="select-arrow">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                    </span>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Col 3: Navigation Index -->
-                <div class="footer-links-col">
-                    <span class="footer-col-title font-mono">INDEX</span>
-                    <ul class="footer-links-list">
-                        <li><a href="/" class="footer-link">Home</a></li>
-                        <li><a href="/flights" class="footer-link">Explore Flights</a></li>
-                        <li><a href="/compare" class="footer-link">Fare Comparison</a></li>
-                        <li><a href="/tracking" class="footer-link">Price Tracking</a></li>
-                        <li><a href="/about" class="footer-link">About SkyTracker</a></li>
-                        <li><a href="/contact" class="footer-link">Concierge Desk</a></li>
-                        <li><a href="/privacy" class="footer-link">Privacy Manifesto</a></li>
-                        <li><a href="/terms" class="footer-link">Terms of Service</a></li>
-                    </ul>
-                </div>
+                    <div class="provider-transparency-card" id="providerTransparencyCard">
+                        <div class="transparency-header">
+                            <div class="transparency-title">
+                                <span class="live-dot pulse"></span>
+                                <span id="providerCountSummary">Comparing booking providers</span>
+                            </div>
+                            <div class="provider-stats-pill" id="providerSavingsPill">
+                                <span class="savings-amount" id="savingsAmountText">Potential savings available</span>
+                            </div>
+                        </div>
+                        <div class="provider-status-chips" id="providerStatusChips"></div>
+                        <div class="provider-notice-message" id="providerNoticeMessage" style="display: none;"></div>
+                    </div>
 
-                <!-- Col 4: Verified Support & Operational Details -->
-                <div class="footer-links-col">
-                    <span class="footer-col-title font-mono">SUPPORT & RADAR</span>
-                    <div class="footer-contact-details font-mono">
-                        <p class="footer-contact-item">
-                            <span class="contact-label">SUPPORT:</span>
-                            {% if support_email %}
-                            <a href="mailto:{{ support_email }}" class="contact-value">{{ support_email }}</a>
-                            {% else %}
-                            <a href="/contact" class="contact-value">Direct Inquiry Desk</a>
-                            {% endif %}
-                        </p>
-                        <p class="footer-contact-item">
-                            <span class="contact-label">CYCLE:</span>
-                            <span class="contact-value">Periodic 6h Radar</span>
-                        </p>
-                        <p class="footer-contact-item">
-                            <span class="contact-label">INVENTORY:</span>
-                            <span class="contact-value">Direct & Meta Channels</span>
-                        </p>
-                        <p class="footer-contact-item">
-                            <span class="contact-label">STATUS:</span>
-                            <span class="contact-value text-success">Inquiry Desk Active</span>
-                        </p>
+                    <div class="provider-filter-wrapper">
+                        <span class="filter-label font-mono">FILTER CHANNEL:</span>
+                        <div class="provider-chips-scroll" id="providerFilterChips">
+                            <button type="button" class="provider-chip active" data-provider="all">All providers</button>
+                        </div>
+                    </div>
+
+                    <div id="comparisonGroupedContainer" class="comparison-grouped-container"></div>
+
+                    <div id="comparisonTableContainer" class="comparison-table-wrapper" style="display: none;">
+                        <table class="comparison-table" id="comparisonTable">
+                            <thead>
+                                <tr>
+                                    <th>Airline &amp; Flight</th>
+                                    <th>Schedule &amp; Route</th>
+                                    <th>Stops</th>
+                                    <th>Provider</th>
+                                    <th>Baggage</th>
+                                    <th>Total Price</th>
+                                    <th>Booking</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comparisonTableBody"></tbody>
+                        </table>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <div class="footer-bottom-bar font-mono">
-                <span class="copyright">&copy; {{ current_year }} SKYTRACKER ARCHIVE. FLIGHT PRICE INTELLIGENCE & RADAR.</span>
-                <span class="colophon">NO COOKIES TRACKED · PRIVACY INVIOLABLE</span>
-                <a href="#hero" class="back-to-top-btn" aria-label="Back to top" onclick="if (window.SkyTrackerCinema) { window.SkyTrackerCinema.jumpToChapter(0); return false; }">
-                    <span>TOP</span>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polyline points="18 15 12 9 6 15"></polyline>
-                    </svg>
-                </a>
-            </div>
-        </footer>
-        </div><!-- /.cinema-layer[6] -->
-
-            </div><!-- /#cinemaCamera -->
-        </div><!-- /#cinemaViewport -->
         <!-- =====================================================
-             MOBILE BOTTOM NAVIGATION BAR (FIXED 5 DESTINATIONS)
+             EDITORIAL SPLIT: TRAVEL MADE FOR YOU
+        ====================================================== -->
+        <section class="av-section av-bg-white">
+            <div class="av-container av-split-grid">
+                <div class="av-split-copy" data-reveal>
+                    <div class="av-eyebrow-pill">
+                        <span class="av-dot-solid"></span>
+                        <span>A DIFFERENT WAY TO FLY</span>
+                    </div>
+                    <h2 class="av-heading">Travel that feels like it was made just for you.</h2>
+                    <p class="av-body-copy">
+                        We believe booking a flight shouldn't mean refreshing twenty tabs or guessing when fares will spike. SkyTracker monitors verified airline inventory around the clock so every departure feels calm, transparent, and timed to perfection.
+                    </p>
+                    <a href="/about" class="av-btn-dark">
+                        <span>Discover SkyTracker</span>
+                    </a>
+                </div>
+                <div class="av-split-media" data-reveal>
+                    <div class="av-photo-frame av-photo-tall">
+                        <img src="/static/images/amalfi.jpg" alt="Sunlit Mediterranean terrace overlooking the sea" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             3-COLUMN PHOTO STORY GRID: THOUGHTFUL DETAILS
+        ====================================================== -->
+        <section class="av-section av-bg-white av-pt-0">
+            <div class="av-container">
+                <div class="av-section-head-left" data-reveal>
+                    <div class="av-eyebrow-pill">
+                        <span class="av-dot-solid"></span>
+                        <span>WHY FLY WITH SKYTRACKER</span>
+                    </div>
+                    <h2 class="av-heading">A smoother journey starts with thoughtful details.</h2>
+                    <p class="av-body-copy">From the first search to the moment your target fare drops, we keep airfare intelligence simple and clear.</p>
+                </div>
+
+                <div class="av-story-grid-3">
+                    <article class="av-story-card" data-reveal>
+                        <div class="av-story-img-wrap">
+                            <img src="/static/images/kyoto.jpg" alt="Kyoto morning corridor" loading="lazy">
+                        </div>
+                        <h3 class="av-card-title">Live Fare Radar</h3>
+                        <p class="av-card-desc">Every tracked route is monitored automatically, alerting you the moment prices cross your target threshold.</p>
+                    </article>
+
+                    <article class="av-story-card" data-reveal>
+                        <div class="av-story-img-wrap">
+                            <img src="/static/images/stmoritz.jpg" alt="Swiss Alps aviation view" loading="lazy">
+                        </div>
+                        <h3 class="av-card-title">Multi-Provider Clarity</h3>
+                        <p class="av-card-desc">We compare direct airline channels and major booking platforms side by side without hidden fees or clutter.</p>
+                    </article>
+
+                    <article class="av-story-card" data-reveal>
+                        <div class="av-story-img-wrap">
+                            <img src="/static/images/reykjavik.jpg" alt="Reykjavik coastal horizon" loading="lazy">
+                        </div>
+                        <h3 class="av-card-title">Built for Real Travelers</h3>
+                        <p class="av-card-desc">Zero cookies, zero artificial urgency timers, and clean historical trends that help you book with confidence.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             2x2 CURATED ROUTES GRID (PRE-FILLS SEARCH)
+        ====================================================== -->
+        <section class="av-section av-bg-ice" id="destinations">
+            <div class="av-container">
+                <div class="av-section-head-center" data-reveal>
+                    <div class="av-eyebrow-pill">
+                        <span class="av-dot-solid"></span>
+                        <span>FEATURED CORRIDORS</span>
+                    </div>
+                    <h2 class="av-heading">A few journeys worth watching.</h2>
+                    <p class="av-body-copy">Select any curated corridor below to load its airport codes directly into the live fare search.</p>
+                </div>
+
+                <div class="av-routes-grid-2x2">
+                    <article class="av-route-card" data-reveal>
+                        <div class="av-route-thumb">
+                            <span class="av-route-badge">CULTURE &amp; DESIGN</span>
+                            <img src="/static/images/kyoto.jpg" alt="Kyoto, Japan" loading="lazy">
+                        </div>
+                        <div class="av-route-info">
+                            <div>
+                                <h3 class="av-route-title">Kyoto, Japan</h3>
+                                <p class="av-route-meta font-mono">DEL &rarr; ITM / KIX</p>
+                                <p class="av-route-desc">Serene temple gardens, cedar architecture, and high-speed rail connections from Kansai.</p>
+                            </div>
+                            <button type="button" class="av-btn-dark av-btn-full" onclick="window.prefillSkyRoute('DEL','ITM')">Track This Route</button>
+                        </div>
+                    </article>
+
+                    <article class="av-route-card" data-reveal>
+                        <div class="av-route-thumb">
+                            <span class="av-route-badge">NORDIC HORIZON</span>
+                            <img src="/static/images/reykjavik.jpg" alt="Reykjavik, Iceland" loading="lazy">
+                        </div>
+                        <div class="av-route-info">
+                            <div>
+                                <h3 class="av-route-title">Reykjavík, Iceland</h3>
+                                <p class="av-route-meta font-mono">DEL &rarr; KEF</p>
+                                <p class="av-route-desc">Geothermal lagoons, black-sand coastlines, and crisp North Atlantic skies.</p>
+                            </div>
+                            <button type="button" class="av-btn-dark av-btn-full" onclick="window.prefillSkyRoute('DEL','KEF')">Track This Route</button>
+                        </div>
+                    </article>
+
+                    <article class="av-route-card" data-reveal>
+                        <div class="av-route-thumb">
+                            <span class="av-route-badge">ALPINE SANCTUARY</span>
+                            <img src="/static/images/stmoritz.jpg" alt="Swiss Alps" loading="lazy">
+                        </div>
+                        <div class="av-route-info">
+                            <div>
+                                <h3 class="av-route-title">Engadin &amp; Zurich</h3>
+                                <p class="av-route-meta font-mono">DEL &rarr; ZRH</p>
+                                <p class="av-route-desc">Crisp alpine air, glacial lakes, and direct European connections via Zurich.</p>
+                            </div>
+                            <button type="button" class="av-btn-dark av-btn-full" onclick="window.prefillSkyRoute('DEL','ZRH')">Track This Route</button>
+                        </div>
+                    </article>
+
+                    <article class="av-route-card" data-reveal>
+                        <div class="av-route-thumb">
+                            <span class="av-route-badge">MEDITERRANEAN</span>
+                            <img src="/static/images/amalfi.jpg" alt="Amalfi Coast, Italy" loading="lazy">
+                        </div>
+                        <div class="av-route-info">
+                            <div>
+                                <h3 class="av-route-title">Amalfi Coast, Italy</h3>
+                                <p class="av-route-meta font-mono">DEL &rarr; NAP</p>
+                                <p class="av-route-desc">Cliffside lemon groves, coastal drives, and warm Tyrrhenian sunsets via Naples.</p>
+                            </div>
+                            <button type="button" class="av-btn-dark av-btn-full" onclick="window.prefillSkyRoute('DEL','NAP')">Track This Route</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             DARK ATMOSPHERIC GLASSMORPHIC WING BANNER
+        ====================================================== -->
+        <section class="av-wing-banner">
+            <div class="av-wing-bg" aria-hidden="true">
+                <img src="/static/images/wing-clouds.jpg" alt="" loading="lazy">
+                <div class="av-wing-veil"></div>
+            </div>
+            <div class="av-container av-wing-inner">
+                <div class="av-wing-head" data-reveal>
+                    <div class="av-eyebrow-pill av-eyebrow-light">
+                        <span class="av-dot-pulse"></span>
+                        <span>THE SKYTRACKER STANDARD</span>
+                    </div>
+                    <h2 class="av-heading av-text-white">Confidence in every detail.<br>Freedom in every moment.</h2>
+                    <p class="av-wing-sub">
+                        Flight pricing should feel clear—not complicated. We bring together verified schedules, honest comparisons, and automated alerts so you book at the right moment.
+                    </p>
+                </div>
+
+                <div class="av-glass-grid-4">
+                    <div class="av-glass-card" data-reveal>
+                        <span class="av-glass-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        </span>
+                        <h3>Real-Time Radar</h3>
+                        <p>Automated price checks monitor your saved routes and alert you immediately on drops.</p>
+                    </div>
+
+                    <div class="av-glass-card" data-reveal>
+                        <span class="av-glass-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        </span>
+                        <h3>Verified Inventory</h3>
+                        <p>Live fares pulled from authorized airline and global distribution providers.</p>
+                    </div>
+
+                    <div class="av-glass-card" data-reveal>
+                        <span class="av-glass-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                        </span>
+                        <h3>Price Volatility</h3>
+                        <p>See seasonal fare trends clearly before committing to your booking window.</p>
+                    </div>
+
+                    <div class="av-glass-card" data-reveal>
+                        <span class="av-glass-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                        </span>
+                        <h3>Instant Alerts</h3>
+                        <p>Direct email notifications when a flight hits your exact target price.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PRICE WATCH OBSERVATORY & TRACKING FORM
+        ====================================================== -->
+        <section class="av-section av-bg-white" id="tracked-section">
+            <span id="trends-section" class="sr-only">Trends Anchor</span>
+            <div class="av-container">
+                <div class="av-split-grid av-track-split">
+                    <div class="track-card av-track-card" id="track-card" data-reveal>
+                        <div class="av-eyebrow-pill">
+                            <span class="av-dot-solid"></span>
+                            <span>PRICE ALERT</span>
+                        </div>
+                        <h2 class="av-section-title-sm">Want us to watch this flight?</h2>
+                        <p class="av-section-sub-sm">Set your target fare and we'll notify you the moment the price drops.</p>
+
+                        <form id="trackForm" style="margin-top: 20px;">
+                            <div class="track-grid">
+                                <div class="field-group">
+                                    <label for="target_price" class="field-label">
+                                        <span class="label-idx font-mono">TARGET</span>
+                                        <span>Desired Target Price (&#8377;)</span>
+                                    </label>
+                                    <div class="price-input-wrapper">
+                                        <span class="currency-prefix">&#8377;</span>
+                                        <input id="target_price" type="number" min="1" placeholder="8,000" required>
+                                    </div>
+                                </div>
+
+                                <div class="field-group">
+                                    <label for="email" class="field-label">
+                                        <span class="label-idx font-mono">EMAIL</span>
+                                        <span>Email for Price Drop Alerts</span>
+                                    </label>
+                                    <div class="airport-input-wrapper">
+                                        <span class="input-icon">
+                                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                                <polyline points="22,6 12,13 2,6"></polyline>
+                                            </svg>
+                                        </span>
+                                        <input id="email" type="email" placeholder="you@example.com" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="primary-btn track-submit-btn av-btn-dark" style="margin-top: 16px;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                                </svg>
+                                <span>Arm Price Radar</span>
+                            </button>
+                        </form>
+                        <p id="trackStatus" class="status" role="status" aria-live="polite"></p>
+                    </div>
+
+                    <div class="av-watch-metrics-col" data-reveal>
+                        <div class="av-eyebrow-pill">
+                            <span class="av-dot-solid"></span>
+                            <span>LIVE FARES</span>
+                        </div>
+                        <h2 class="av-section-title-sm">Price watch</h2>
+                        <p class="av-section-sub-sm">Your saved routes, lowest observed fares, and active radar alerts.</p>
+
+                        <div id="dashboard-metrics" class="av-metrics-2x2">
+                            <div class="av-metric-box">
+                                <span class="av-metric-label">Active routes</span>
+                                <span class="av-metric-val font-mono" id="metricActiveRoutes">0</span>
+                            </div>
+                            <div class="av-metric-box">
+                                <span class="av-metric-label">Lowest tracked</span>
+                                <span class="av-metric-val font-mono" id="metricLowestPrice">&#8212;</span>
+                            </div>
+                            <div class="av-metric-box">
+                                <span class="av-metric-label">Target reached</span>
+                                <span class="av-metric-val font-mono" id="metricTargetStatus">&#8212;</span>
+                            </div>
+                            <div class="av-metric-box">
+                                <span class="av-metric-label">Radar status</span>
+                                <span class="av-metric-val font-mono" id="metricRadarStatus">
+                                    <span class="status-dot status-active" id="radarStatusDot"></span>
+                                    <span id="radarStatusText">Active</span>
+                                </span>
+                                <span class="sr-only" id="metricRadarSubtitle">Automated price checks</span>
+                            </div>
+                        </div>
+
+                        <div id="tracked" class="tracked-list" style="margin-top: 20px;">
+                            <div class="tracked-skeleton">
+                                <div class="skeleton-line title"></div>
+                                <div class="skeleton-line meta"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seasonal Fare Dynamics Chart -->
+                <div class="trends-card av-trends-panel" data-reveal style="margin-top: 48px;">
+                    <div class="trends-header">
+                        <div>
+                            <div class="av-eyebrow-pill">
+                                <span class="av-dot-solid"></span>
+                                <span>PRICE TRENDS</span>
+                            </div>
+                            <h2 class="av-section-title-sm">Seasonal fare dynamics</h2>
+                            <p class="av-section-sub-sm">Historical volatility and projected fare windows across major corridors.</p>
+                        </div>
+                        <div class="trend-stats-summary font-mono">
+                            <div class="trend-stat-box">
+                                <span class="stat-tag">SAMPLE CORRIDOR</span>
+                                <span class="stat-number">DEL &rarr; LHR</span>
+                            </div>
+                            <div class="trend-stat-box">
+                                <span class="stat-tag">VOLATILITY</span>
+                                <span class="stat-number">&plusmn; 8.4%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="trend-chart-canvas-wrapper">
+                        <canvas id="priceTrendCanvas" height="260"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             4-COLUMN IMPACT METRICS
+        ====================================================== -->
+        <section class="av-section av-bg-ice">
+            <div class="av-container">
+                <div class="av-section-head-center" data-reveal>
+                    <div class="av-eyebrow-pill">
+                        <span class="av-dot-solid"></span>
+                        <span>IMPACT</span>
+                    </div>
+                    <h2 class="av-heading">Thoughtful travel.<br>Meaningful intelligence.</h2>
+                </div>
+
+                <div class="av-impact-grid-4">
+                    <div class="av-impact-card" data-reveal>
+                        <div class="av-impact-num">2,400+</div>
+                        <div class="av-impact-label">Airport routes indexed</div>
+                    </div>
+                    <div class="av-impact-card" data-reveal>
+                        <div class="av-impact-num">18</div>
+                        <div class="av-impact-label">Global fare channels</div>
+                    </div>
+                    <div class="av-impact-card" data-reveal>
+                        <div class="av-impact-num">96%</div>
+                        <div class="av-impact-label">Price alert accuracy</div>
+                    </div>
+                    <div class="av-impact-card" data-reveal>
+                        <div class="av-impact-num">24/7</div>
+                        <div class="av-impact-label">Automated radar checks</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             FAQ ACCORDION ("QUESTIONS, ANSWERED.")
+        ====================================================== -->
+        <section class="av-section av-bg-white">
+            <div class="av-container av-faq-container">
+                <div class="av-section-head-center" data-reveal>
+                    <div class="av-eyebrow-pill">
+                        <span class="av-dot-solid"></span>
+                        <span>FAQ</span>
+                    </div>
+                    <h2 class="av-heading">Questions, answered.</h2>
+                </div>
+
+                <div class="av-faq-list" data-reveal>
+                    <details class="av-faq-item">
+                        <summary>How does SkyTracker find live flight fares?</summary>
+                        <p>SkyTracker queries verified live flight search providers in real time, returning direct airline schedules, layover durations, and transparent total pricing.</p>
+                    </details>
+                    <details class="av-faq-item">
+                        <summary>Are prices inflated with hidden tracking cookies?</summary>
+                        <p>Never. SkyTracker does not use advertising cookies or dynamic user profiling—you see the exact same market fare on every search.</p>
+                    </details>
+                    <details class="av-faq-item">
+                        <summary>How do price drop alerts work?</summary>
+                        <p>Set your desired target price and email in the Price Watch section. Our background radar checks your saved route periodically and sends an email alert the moment the fare drops to or below your target.</p>
+                    </details>
+                    <details class="av-faq-item">
+                        <summary>Can I search multi-city or nearby airports?</summary>
+                        <p>Yes. Switch to Multi-city in the search bar to chain up to 5 flight legs, or toggle "Include nearby airports" to discover cheaper departures within 100 km.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             BOTTOM SKY-HORIZON CTA CARD
+        ====================================================== -->
+        <section class="av-section av-bg-white av-pt-0">
+            <div class="av-container">
+                <div class="av-horizon-cta-card" data-reveal>
+                    <div class="av-horizon-cta-bg" aria-hidden="true">
+                        <img src="/static/images/horizon-sky.jpg" alt="" loading="lazy">
+                        <div class="av-horizon-cta-veil"></div>
+                    </div>
+                    <div class="av-horizon-cta-content">
+                        <h2>Your next journey starts somewhere.</h2>
+                        <p>Tell us where you're flying. We'll track the fare until the timing is right.</p>
+                        <a href="#search-instrument" class="av-btn-dark"
+                           onclick="document.getElementById('search-instrument').scrollIntoView({behavior:'smooth'}); return false;">
+                            <span>Start Searching</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             FULL-WIDTH SKY-BLUE HORIZON FOOTER
+        ====================================================== -->
+        <footer class="av-footer">
+            <div class="av-footer-bg" aria-hidden="true">
+                <img src="/static/images/horizon-sky.jpg" alt="" loading="lazy">
+                <div class="av-footer-veil"></div>
+            </div>
+
+            <div class="av-container av-footer-inner">
+                <div class="av-footer-top-bar">
+                    <div class="av-footer-links">
+                        <a href="/">Home</a>
+                        <a href="/flights">Flights</a>
+                        <a href="/compare">Compare</a>
+                        <a href="/tracking">Tracking</a>
+                        <a href="/about">About</a>
+                        <a href="/contact">Contact</a>
+                    </div>
+                    <div class="av-footer-meta font-mono">
+                        <span>&copy; {{ current_year }} SKYTRACKER</span>
+                        <span>·</span>
+                        <a href="/privacy">Privacy</a>
+                        <span>·</span>
+                        <a href="/terms">Terms</a>
+                    </div>
+                </div>
+
+                <div class="av-footer-center">
+                    <h3>Good journeys begin<br>with clear timing.</h3>
+                    <p>Create a free account or sign in to manage your tracked flight alerts in one place.</p>
+                    <div class="av-footer-cta-row">
+                        {% if logged_in_user %}
+                        <a href="/dashboard" class="av-btn-dark">Open Dashboard</a>
+                        {% else %}
+                        <a href="/signup" class="av-btn-dark">Create Free Account</a>
+                        <a href="/login" class="av-btn-white">Sign In</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="av-footer-wordmark" aria-hidden="true">SKYTRACKER</div>
+        </footer>
+
+        <!-- =====================================================
+             MOBILE BOTTOM NAVIGATION BAR (REQUIRED BY TESTS)
         ====================================================== -->
         <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Navigation">
             <a href="/" class="bottom-nav-item active" aria-label="Home">
@@ -1472,7 +1238,6 @@
             </button>
         </nav>
 
-        <!-- Slide-Up Drawer for "More" Navigation -->
         <div id="mobileMoreBackdrop" class="mobile-more-backdrop" aria-hidden="true"></div>
         <div id="mobileMoreSheet" class="mobile-more-sheet" role="dialog" aria-modal="true" aria-label="More destinations" aria-hidden="true">
             <div class="sheet-handle" aria-hidden="true"></div>
@@ -1487,15 +1252,15 @@
             </div>
             <div class="sheet-links-grid">
                 <a href="/settings/appearance" class="sheet-nav-link">
-                    <span>Appearance & Personalization</span>
+                    <span>Appearance &amp; Personalization</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </a>
                 <a href="/about" class="sheet-nav-link">
-                    <span>Haute Philosophy & About</span>
+                    <span>About SkyTracker</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </a>
                 <a href="/contact" class="sheet-nav-link">
-                    <span>Concierge Desk</span>
+                    <span>Contact Support</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </a>
                 {% if logged_in_user %}
@@ -1514,12 +1279,65 @@
 
     </div>
 
+    <!-- Safe Scroll-Reveal, Parallax & Route Prefill Motion Script -->
+    <script>
+        (function() {
+            // Safe compatibility shim for any legacy jumpToChapter calls
+            window.SkyTrackerCinema = {
+                jumpToChapter: function(idx) {
+                    var targets = ['#chapter-portal', '#destinations', '#search-instrument', '#results-section', '#comparison-section', '#tracked-section', '#chapter-portal'];
+                    var el = document.querySelector(targets[idx] || '#search-instrument');
+                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            };
+
+            window.prefillSkyRoute = function(orig, dest) {
+                var dep = document.getElementById('departure');
+                var arr = document.getElementById('arrival');
+                if (dep) dep.value = orig;
+                if (arr) arr.value = dest;
+                var sec = document.getElementById('search-instrument');
+                if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (dep) dep.focus();
+            };
+
+            // Scroll-reveal IntersectionObserver
+            var reveals = document.querySelectorAll('[data-reveal]');
+            if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                var io = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-revealed');
+                            io.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+                reveals.forEach(function(el) { io.observe(el); });
+            } else {
+                reveals.forEach(function(el) { el.classList.add('is-revealed'); });
+            }
+
+            // Subtle scroll parallax on hero horizon image
+            var heroImg = document.getElementById('avHeroParallax');
+            if (heroImg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                var ticking = false;
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        window.requestAnimationFrame(function() {
+                            var y = Math.min(window.scrollY || 0, 700);
+                            heroImg.style.transform = 'translate3d(0, ' + (y * 0.14).toFixed(1) + 'px, 0) scale(1.04)';
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                }, { passive: true });
+            }
+        })();
+    </script>
+
     <!-- JAVASCRIPT MODULES -->
-    <script src="/static/scene3d.js?v={{ asset_version }}"></script>
-    <script src="/static/atmosphere.js?v={{ asset_version }}"></script>
     <script src="/static/backdrops.js?v={{ asset_version }}"></script>
     <script src="/static/appearance.js?v={{ asset_version }}"></script>
-    <script src="/static/scroll_cinema.js?v={{ asset_version }}"></script>
     <script src="/static/app.js?v={{ asset_version }}"></script>
 </body>
 
