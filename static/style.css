@@ -12124,7 +12124,7 @@ body.aerovella-experience {
     top: 0;
     left: 0;
     right: 0;
-    height: 400px !important;
+    height: 560px !important;
     overflow: hidden;
     z-index: 0;
     pointer-events: none;
@@ -12132,15 +12132,16 @@ body.aerovella-experience {
 
 .page-hero .hero-backdrop-image {
     opacity: 1 !important;
-    filter: saturate(1.06) !important;
+    filter: saturate(1.06) brightness(0.76) !important;
     background-position: center bottom !important;
 }
 
 .page-hero .hero-backdrop-gradient {
     background: linear-gradient(
         180deg,
-        rgba(7, 8, 11, 0.90) 0%,
-        rgba(28, 22, 14, 0.68) 58%,
+        rgba(7, 8, 11, 0.88) 0%,
+        rgba(14, 17, 23, 0.78) 62%,
+        rgba(14, 17, 23, 0.45) 84%,
         var(--bg-base) 100%
     ) !important;
 }
@@ -12153,19 +12154,19 @@ body.aerovella-experience {
 .page-hero .page-header {
     position: relative;
     z-index: 2;
-    max-width: 780px;
-    margin: 0 auto 44px;
+    max-width: 820px;
+    margin: 0 auto 48px;
     text-align: center;
 }
 
 .page-hero .cinematic-hero-header .page-badge,
 .page-hero .cinematic-hero-header .hero-editorial-badge {
-    background: rgba(255, 255, 255, 0.18) !important;
-    border: 1px solid rgba(255, 255, 255, 0.34) !important;
-    color: #FFFFFF !important;
+    background: rgba(14, 17, 23, 0.62) !important;
+    border: 1px solid rgba(226, 190, 78, 0.55) !important;
+    color: #F8F5EE !important;
     border-radius: 999px !important;
-    padding: 6px 14px !important;
-    backdrop-filter: blur(8px);
+    padding: 6px 16px !important;
+    backdrop-filter: blur(10px);
 }
 
 .page-hero .cinematic-hero-header .page-title,
@@ -12174,30 +12175,40 @@ body.aerovella-experience {
     font-family: var(--font-display) !important;
     font-weight: 700 !important;
     letter-spacing: -0.03em !important;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55) !important;
 }
 
 .page-hero .cinematic-hero-header .hero-editorial-title .font-italic,
 .page-hero .cinematic-hero-header .hero-editorial-title .serif-display.font-italic {
     font-family: var(--font-serif) !important;
     font-weight: 400 !important;
-    color: #FFFFFF !important;
+    color: #F0D475 !important;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55) !important;
 }
 
 .page-hero .cinematic-hero-header .page-subtitle,
 .page-hero .cinematic-hero-header .hero-supporting-statement {
-    color: rgba(255, 255, 255, 0.90) !important;
+    color: #F8F5EE !important;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55) !important;
+    font-weight: 500 !important;
 }
 
 .page-hero .corridor-chip-btn {
-    background: rgba(255, 255, 255, 0.16) !important;
-    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    background: rgba(14, 17, 23, 0.72) !important;
+    border: 1px solid rgba(226, 190, 78, 0.45) !important;
     color: #FFFFFF !important;
     border-radius: 999px !important;
-    backdrop-filter: blur(8px);
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28) !important;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.page-hero .corridor-chip-btn .chip-iata {
+    color: #E2BE4E !important;
+    font-weight: 700 !important;
 }
 .page-hero .corridor-chip-btn:hover {
-    background: rgba(255, 255, 255, 0.28) !important;
+    background: rgba(226, 190, 78, 0.22) !important;
+    border-color: #E2BE4E !important;
     transform: translateY(-2px);
 }
 
@@ -12677,6 +12688,121 @@ body.aerovella-experience {
 @media (max-width: 480px) {
     .av-gallery-grid-4 { grid-template-columns: 1fr; }
 }
+
+/* ============================================================================
+   POPULAR INDIAN STATES ROUTES & FEATURED LADAKH BANNER
+   ============================================================================ */
+.av-india-feature {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 290px;
+    margin-bottom: 24px;
+    cursor: pointer;
+    border: 1px solid rgba(226, 190, 78, 0.35);
+    box-shadow: 0 22px 54px -18px rgba(7, 8, 11, 0.35);
+}
+.av-india-feature img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.av-india-feature:hover img {
+    transform: scale(1.04);
+}
+.av-india-feature-veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(7, 8, 11, 0.88) 0%, rgba(7, 8, 11, 0.52) 55%, rgba(7, 8, 11, 0.25) 100%);
+}
+.av-india-feature-content {
+    position: relative;
+    z-index: 2;
+    min-height: 290px;
+    padding: 36px 40px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    color: #FFFFFF;
+}
+.av-india-feature-content .av-route-badge {
+    position: static;
+    display: inline-block;
+    margin-bottom: 12px;
+    background: rgba(14, 17, 23, 0.65);
+    border: 1px solid rgba(226, 190, 78, 0.5);
+    color: #F0D475;
+}
+.av-india-feature-content h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: #FFFFFF;
+}
+.av-india-feature-content p {
+    margin: 0;
+    max-width: 440px;
+    font-size: 0.96rem;
+    color: rgba(248, 245, 238, 0.90);
+}
+.av-india-feature-content .av-btn-dark {
+    background: #E2BE4E !important;
+    color: #0B0A08 !important;
+    font-weight: 700 !important;
+}
+
+.av-india-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+.av-india-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 20px 22px;
+    border-radius: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-hairline);
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 8px 24px -14px rgba(10, 17, 32, 0.14);
+}
+.av-india-card:hover {
+    border-color: var(--accent-gold);
+}
+.av-india-state {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+}
+.av-india-route {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+}
+.av-india-city {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+@media (max-width: 1024px) {
+    .av-india-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+    .av-india-grid { grid-template-columns: 1fr; }
+    .av-india-feature-content { padding: 24px; }
+}
+
 
 
 

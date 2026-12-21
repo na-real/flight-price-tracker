@@ -181,7 +181,7 @@
     function init3DTilt() {
         if (prefersReduced || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) return;
 
-        var selectors = '.av-route-card, .av-glass-card, .av-story-card, .av-impact-card, .dash-stat-card, .principle-card, .av-3d-tilt';
+        var selectors = '.av-route-card, .av-glass-card, .av-story-card, .av-impact-card, .dash-stat-card, .principle-card, .av-india-card, .av-3d-tilt';
         var cards = document.querySelectorAll(selectors);
 
         cards.forEach(function (card) {
