@@ -12895,6 +12895,78 @@ body.aerovella-experience {
     .av-india-feature-content { padding: 24px; }
 }
 
+/* ============================================================================
+   3D DEPTH-POP LAYERING, ROUTE ARC & SEARCH CONSOLE RIM GLOW
+   ============================================================================ */
+.av-gallery-tile .av-gallery-caption,
+.av-india-card .av-india-route,
+.av-story-card .av-card-title {
+    transform: translateZ(0);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.av-gallery-tile:hover .av-gallery-caption,
+.av-india-card:hover .av-india-route,
+.av-story-card:hover .av-card-title {
+    transform: translateZ(24px) translateY(-2px);
+}
+
+.av-spot-arc-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    width: fit-content;
+    margin: 2px 0;
+}
+.av-spot-iata {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    letter-spacing: 0.06em;
+}
+.av-spot-arc-svg {
+    width: 120px;
+    height: 20px;
+    display: block;
+}
+
+.av-rim-glow {
+    position: relative;
+    overflow: hidden;
+}
+.av-rim-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(520px circle at var(--rx, 50%) var(--ry, 0%), rgba(226, 190, 78, 0.12), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+}
+.av-rim-glow:hover::before {
+    opacity: 1;
+}
+.av-rim-glow > * {
+    position: relative;
+    z-index: 1;
+}
+.av-hero {
+    cursor: grab;
+}
+.av-hero:active {
+    cursor: grabbing;
+}
+.av-hero a,
+.av-hero button {
+    cursor: pointer;
+}
+
+
 
 
 

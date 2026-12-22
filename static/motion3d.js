@@ -90,9 +90,32 @@
             };
         }
 
+        var dragVel = 0;
+        var isGlobeDragging = false;
+        var lastDragX = 0;
+        var heroSection = canvas.closest('.av-hero');
+        if (heroSection) {
+            heroSection.addEventListener('pointerdown', function (e) {
+                if (e.target.closest('a, button, input, select')) return;
+                isGlobeDragging = true;
+                lastDragX = e.clientX;
+            });
+            window.addEventListener('pointermove', function (e) {
+                if (!isGlobeDragging) return;
+                var dx = e.clientX - lastDragX;
+                lastDragX = e.clientX;
+                dragVel = dx * 0.004;
+                rotY += dragVel * 2.2;
+            }, { passive: true });
+            window.addEventListener('pointerup', function () {
+                isGlobeDragging = false;
+            });
+        }
+
         function draw(now) {
             ctx.clearRect(0, 0, width, height);
-            rotY += 0.0022;
+            rotY += 0.0022 + dragVel;
+            dragVel *= 0.94;
             currentTiltX += (targetTiltX - currentTiltX) * 0.06;
 
             var radius = Math.min(width, height) * 0.44;
@@ -181,7 +204,7 @@
     function init3DTilt() {
         if (prefersReduced || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) return;
 
-        var selectors = '.av-route-card, .av-glass-card, .av-story-card, .av-impact-card, .dash-stat-card, .principle-card, .av-india-card, .av-3d-tilt';
+        var selectors = '.av-route-card, .av-glass-card, .av-story-card, .av-impact-card, .dash-stat-card, .principle-card, .av-india-card, .av-gallery-tile, .av-3d-tilt';
         var cards = document.querySelectorAll(selectors);
 
         cards.forEach(function (card) {
@@ -608,7 +631,23 @@
                 card.style.display = 'none';
                 return;
             }
-            card.className = 'av-dest-spotlight' + (info.img ? '' : ' no-photo');
+            var depInput = document.getElementById('departure');
+            var origCode = depInput ? extractCode(depInput.value) : null;
+            var arcHtml = '';
+            if (origCode && origCode !== code) {
+                arcHtml =
+                    '<div class="av-spot-arc-bar">' +
+                        '<span class="av-spot-iata font-mono">' + origCode + '</span>' +
+                        '<svg class="av-spot-arc-svg" viewBox="0 0 180 28" fill="none" aria-hidden="true">' +
+                            '<path d="M 4 22 Q 90 -6 176 22" stroke="rgba(226,190,78,0.55)" stroke-width="1.5" stroke-dasharray="4 4" />' +
+                            '<circle r="3.5" fill="#E2BE4E">' +
+                                '<animateMotion dur="2.8s" repeatCount="indefinite" path="M 4 22 Q 90 -6 176 22" />' +
+                            '</circle>' +
+                        '</svg>' +
+                        '<span class="av-spot-iata font-mono">' + code + '</span>' +
+                    '</div>';
+            }
+            card.className = 'av-dest-spotlight av-3d-surface' + (info.img ? '' : ' no-photo');
             var imgHtml = info.img ? '<img class="av-spot-img" src="' + info.img + '" alt="' + info.city + '" loading="lazy">' : '';
             var tagsHtml = info.tags.map(function (t) { return '<span class="av-spot-chip">' + t + '</span>'; }).join('');
             card.innerHTML =
@@ -618,18 +657,40 @@
                         '<h3 class="av-spot-title">' + info.city + ' &middot; ' + info.region + '</h3>' +
                         '<span class="av-spot-meta">' + code + ' &bull; Best: ' + info.season + '</span>' +
                     '</div>' +
+                    arcHtml +
                     '<p class="av-spot-desc">' + info.desc + '</p>' +
                     '<div class="av-spot-chips">' + tagsHtml + '</div>' +
                 '</div>';
             card.style.display = 'grid';
         }
 
+        var depEl = document.getElementById('departure');
+        if (depEl) {
+            depEl.addEventListener('input', render);
+            depEl.addEventListener('change', render);
+        }
         arrivalInput.addEventListener('input', render);
         arrivalInput.addEventListener('change', render);
         document.addEventListener('click', function () {
             window.setTimeout(render, 80);
         });
         render();
+    }
+
+    /* -------------------------------------------------------------------------
+       10. INTERACTIVE 3D RIM GLOW ON SEARCH CONSOLE
+       ------------------------------------------------------------------------- */
+    function initSearchConsoleRim() {
+        var panels = document.querySelectorAll('.av-search-card, .search-console-card');
+        if (!panels.length || prefersReduced) return;
+        panels.forEach(function (panel) {
+            panel.classList.add('av-rim-glow');
+            panel.addEventListener('mousemove', function (e) {
+                var r = panel.getBoundingClientRect();
+                panel.style.setProperty('--rx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+                panel.style.setProperty('--ry', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+            }, { passive: true });
+        });
     }
 
     function boot() {
@@ -642,6 +703,7 @@
         initCounters();
         initCommandPalette();
         initDestinationSpotlight();
+        initSearchConsoleRim();
     }
 
     if (document.readyState === 'loading') {
