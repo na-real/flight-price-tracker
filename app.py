@@ -147,7 +147,7 @@ def inject_global_template_context():
         "logged_in_user": session.get("user_email"),
         "user_name": session.get("user_name"),
         "support_email": (os.getenv("SUPPORT_EMAIL") or "").strip(),
-        "asset_version": "11.0.0",
+        "asset_version": "12.0.0",
         "csrf_token": generate_csrf_token,
     }
 

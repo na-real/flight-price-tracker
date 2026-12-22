@@ -564,7 +564,7 @@
             trig.className = 'av-cmd-trigger font-mono';
             trig.title = 'Quick jump (Ctrl+K)';
             trig.setAttribute('aria-label', 'Open quick command palette');
-            trig.textContent = '⌘K';
+            trig.textContent = 'Search';
             trig.addEventListener('click', open);
             navActions.insertBefore(trig, navActions.firstChild);
         }
